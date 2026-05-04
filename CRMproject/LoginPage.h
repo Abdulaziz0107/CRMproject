@@ -76,6 +76,7 @@ namespace CRMproject {
 			this->RightToLeft = System::Windows::Forms::RightToLeft::No;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"LoginPage";
+			this->Load += gcnew System::EventHandler(this, &LoginPage::LoginPage_Load);
 			this->ResumeLayout(false);
 
 		}
@@ -89,5 +90,8 @@ namespace CRMproject {
 		this->Hide();
 		DashboardForm->Show();
 	}
+	private: System::Void LoginPage_Load(System::Object^ sender, System::EventArgs^ e) {
+	}
 	};
 }
+//soliyev
