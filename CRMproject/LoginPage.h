@@ -22,7 +22,7 @@ namespace CRMproject {
 			//TODO: добавьте код конструктора
 			//
 		}
-
+// 1234567890987654321234567890987654321
 	protected:
 		/// <summary>
 		/// Освободить все используемые ресурсы.
@@ -218,7 +218,7 @@ namespace CRMproject {
 	}
 	private: System::Void LoginPage_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
-
+	// Pull qilinsa shu text chiqadi
 };
 }
 //HGDM,GJD,JKGC,.KJGC.KJGX.KX
