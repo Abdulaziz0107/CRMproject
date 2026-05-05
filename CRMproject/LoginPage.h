@@ -75,9 +75,9 @@ namespace CRMproject {
 			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
 			this->textBox2 = (gcnew System::Windows::Forms::TextBox());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->adminBtn = (gcnew System::Windows::Forms::Button());
 			this->panel2 = (gcnew System::Windows::Forms::Panel());
 			this->panel3 = (gcnew System::Windows::Forms::Panel());
-			this->adminBtn = (gcnew System::Windows::Forms::Button());
 			this->panel1->SuspendLayout();
 			this->panel3->SuspendLayout();
 			this->SuspendLayout();
@@ -191,6 +191,22 @@ namespace CRMproject {
 			this->panel1->Size = System::Drawing::Size(580, 573);
 			this->panel1->TabIndex = 8;
 			// 
+			// adminBtn
+			// 
+			this->adminBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->adminBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->adminBtn->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"adminBtn.Image")));
+			this->adminBtn->Location = System::Drawing::Point(90, 143);
+			this->adminBtn->Name = L"adminBtn";
+			this->adminBtn->Size = System::Drawing::Size(257, 58);
+			this->adminBtn->TabIndex = 1;
+			this->adminBtn->Text = L" Admin";
+			this->adminBtn->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
+			this->adminBtn->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
+			this->adminBtn->UseVisualStyleBackColor = true;
+			this->adminBtn->Click += gcnew System::EventHandler(this, &LoginPage::adminBtn_Click);
+			// 
 			// panel2
 			// 
 			this->panel2->Dock = System::Windows::Forms::DockStyle::Top;
@@ -211,21 +227,6 @@ namespace CRMproject {
 			this->panel3->Name = L"panel3";
 			this->panel3->Size = System::Drawing::Size(602, 573);
 			this->panel3->TabIndex = 10;
-			// 
-			// adminBtn
-			// 
-			this->adminBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->adminBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->adminBtn->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"adminBtn.Image")));
-			this->adminBtn->Location = System::Drawing::Point(90, 143);
-			this->adminBtn->Name = L"adminBtn";
-			this->adminBtn->Size = System::Drawing::Size(257, 58);
-			this->adminBtn->TabIndex = 1;
-			this->adminBtn->Text = L" Admin";
-			this->adminBtn->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
-			this->adminBtn->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
-			this->adminBtn->UseVisualStyleBackColor = true;
 			// 
 			// LoginPage
 			// 
@@ -264,6 +265,8 @@ namespace CRMproject {
 	}
 	// Pull qilinsa shu text chiqadi
 
+private: System::Void adminBtn_Click(System::Object^ sender, System::EventArgs^ e) {
+}
 };
 }
 
