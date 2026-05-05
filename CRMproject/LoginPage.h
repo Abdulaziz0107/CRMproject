@@ -263,7 +263,7 @@ namespace CRMproject {
 	}
 	private: System::Void LoginPage_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
-	// Pull qilinsa shu text chiqadi
+	//dasssssssssssssssssssssssssssssssssssssssssssss
 
 private: System::Void adminBtn_Click(System::Object^ sender, System::EventArgs^ e) {
 }
