@@ -74,7 +74,7 @@ namespace CRMproject {
 			// loginBtn
 			// 
 			this->loginBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->loginBtn->Location = System::Drawing::Point(892, 522);
+			this->loginBtn->Location = System::Drawing::Point(815, 433);
 			this->loginBtn->Name = L"loginBtn";
 			this->loginBtn->Size = System::Drawing::Size(169, 51);
 			this->loginBtn->TabIndex = 0;
@@ -85,6 +85,8 @@ namespace CRMproject {
 			// adminBtn
 			// 
 			this->adminBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->adminBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
 			this->adminBtn->Location = System::Drawing::Point(105, 253);
 			this->adminBtn->Name = L"adminBtn";
 			this->adminBtn->Size = System::Drawing::Size(257, 58);
@@ -95,6 +97,8 @@ namespace CRMproject {
 			// teacherBtn
 			// 
 			this->teacherBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->teacherBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
 			this->teacherBtn->Location = System::Drawing::Point(105, 343);
 			this->teacherBtn->Name = L"teacherBtn";
 			this->teacherBtn->Size = System::Drawing::Size(257, 58);
@@ -105,6 +109,8 @@ namespace CRMproject {
 			// studentBtn
 			// 
 			this->studentBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->studentBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
 			this->studentBtn->Location = System::Drawing::Point(105, 433);
 			this->studentBtn->Name = L"studentBtn";
 			this->studentBtn->Size = System::Drawing::Size(257, 58);
@@ -126,44 +132,54 @@ namespace CRMproject {
 			// label2
 			// 
 			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(925, 195);
+			this->label2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label2->Location = System::Drawing::Point(789, 149);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(44, 16);
+			this->label2->Size = System::Drawing::Size(208, 38);
 			this->label2->TabIndex = 3;
-			this->label2->Text = L"label2";
+			this->label2->Text = L"Tizimga kirish.";
 			// 
 			// label3
 			// 
 			this->label3->AutoSize = true;
-			this->label3->Location = System::Drawing::Point(935, 250);
+			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label3->Location = System::Drawing::Point(810, 213);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(44, 16);
+			this->label3->Size = System::Drawing::Size(161, 26);
 			this->label3->TabIndex = 4;
-			this->label3->Text = L"label3";
+			this->label3->Text = L"Loginni kiriting:";
 			// 
 			// label4
 			// 
 			this->label4->AutoSize = true;
-			this->label4->Location = System::Drawing::Point(926, 380);
+			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label4->Location = System::Drawing::Point(812, 301);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(44, 16);
+			this->label4->Size = System::Drawing::Size(159, 26);
 			this->label4->TabIndex = 5;
-			this->label4->Text = L"label4";
+			this->label4->Text = L"Parolni kiriting:";
 			// 
 			// textBox1
 			// 
 			this->textBox1->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->textBox1->Location = System::Drawing::Point(928, 289);
+			this->textBox1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->textBox1->Location = System::Drawing::Point(815, 243);
 			this->textBox1->Name = L"textBox1";
-			this->textBox1->Size = System::Drawing::Size(100, 22);
+			this->textBox1->Size = System::Drawing::Size(169, 28);
 			this->textBox1->TabIndex = 6;
 			// 
 			// textBox2
 			// 
 			this->textBox2->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
-			this->textBox2->Location = System::Drawing::Point(895, 429);
+			this->textBox2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->textBox2->Location = System::Drawing::Point(815, 331);
 			this->textBox2->Name = L"textBox2";
-			this->textBox2->Size = System::Drawing::Size(100, 22);
+			this->textBox2->Size = System::Drawing::Size(169, 28);
 			this->textBox2->TabIndex = 7;
 			// 
 			// LoginPage
@@ -196,15 +212,13 @@ namespace CRMproject {
 
 #pragma endregion
 	private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ e) {
-
-
-
 		Dashboard^ DashboardForm = gcnew Dashboard();
 		this->Hide();
 		DashboardForm->Show();
 	}
 	private: System::Void LoginPage_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
-	};
+
+};
 }
 //HGDM,GJD,JKGC,.KJGC.KJGX.KX
