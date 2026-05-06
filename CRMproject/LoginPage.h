@@ -34,20 +34,44 @@ namespace CRMproject {
 				delete components;
 			}
 		}
-	private: System::Windows::Forms::Button^ loginBtn;
+	private: System::Windows::Forms::Button^ button1;
+	protected:
 
-	private: System::Windows::Forms::Button^ teacherBtn;
-	private: System::Windows::Forms::Button^ studentBtn;
-	private: System::Windows::Forms::Label^ label1;
-	private: System::Windows::Forms::Label^ label2;
-	private: System::Windows::Forms::Label^ label3;
-	private: System::Windows::Forms::Label^ label4;
-	private: System::Windows::Forms::TextBox^ textBox1;
-	private: System::Windows::Forms::TextBox^ textBox2;
-	private: System::Windows::Forms::Panel^ panel1;
-	private: System::Windows::Forms::Panel^ panel2;
-	private: System::Windows::Forms::Panel^ panel3;
-	private: System::Windows::Forms::Button^ adminBtn;
+
+
+	private: System::Windows::Forms::PictureBox^ pictureBox2;
+
+
+
+	private: System::Windows::Forms::TextBox^ log_input;
+
+	private: System::Windows::Forms::TextBox^ pass_input;
+
+
+	private: System::Windows::Forms::Label^ label5;
+	private: System::Windows::Forms::Label^ label6;
+	private: System::Windows::Forms::Label^ label7;
+	private: System::Windows::Forms::RadioButton^ radioButton4;
+	private: System::Windows::Forms::RadioButton^ radioButton5;
+	private: System::Windows::Forms::RadioButton^ radioButton6;
+	private: System::Windows::Forms::Label^ label8;
+	private: System::Windows::Forms::PictureBox^ show_password;
+	private: System::Windows::Forms::PictureBox^ hide_password;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 	protected:
 	
@@ -65,209 +89,304 @@ namespace CRMproject {
 		void InitializeComponent(void)
 		{
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(LoginPage::typeid));
-			this->loginBtn = (gcnew System::Windows::Forms::Button());
-			this->teacherBtn = (gcnew System::Windows::Forms::Button());
-			this->studentBtn = (gcnew System::Windows::Forms::Button());
-			this->label1 = (gcnew System::Windows::Forms::Label());
-			this->label2 = (gcnew System::Windows::Forms::Label());
-			this->label3 = (gcnew System::Windows::Forms::Label());
-			this->label4 = (gcnew System::Windows::Forms::Label());
-			this->textBox1 = (gcnew System::Windows::Forms::TextBox());
-			this->textBox2 = (gcnew System::Windows::Forms::TextBox());
-			this->panel1 = (gcnew System::Windows::Forms::Panel());
-			this->adminBtn = (gcnew System::Windows::Forms::Button());
-			this->panel2 = (gcnew System::Windows::Forms::Panel());
-			this->panel3 = (gcnew System::Windows::Forms::Panel());
-			this->panel1->SuspendLayout();
-			this->panel3->SuspendLayout();
+			this->button1 = (gcnew System::Windows::Forms::Button());
+			this->pictureBox2 = (gcnew System::Windows::Forms::PictureBox());
+			this->log_input = (gcnew System::Windows::Forms::TextBox());
+			this->pass_input = (gcnew System::Windows::Forms::TextBox());
+			this->label5 = (gcnew System::Windows::Forms::Label());
+			this->label6 = (gcnew System::Windows::Forms::Label());
+			this->label7 = (gcnew System::Windows::Forms::Label());
+			this->radioButton4 = (gcnew System::Windows::Forms::RadioButton());
+			this->radioButton5 = (gcnew System::Windows::Forms::RadioButton());
+			this->radioButton6 = (gcnew System::Windows::Forms::RadioButton());
+			this->label8 = (gcnew System::Windows::Forms::Label());
+			this->show_password = (gcnew System::Windows::Forms::PictureBox());
+			this->hide_password = (gcnew System::Windows::Forms::PictureBox());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->show_password))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->hide_password))->BeginInit();
 			this->SuspendLayout();
 			// 
-			// loginBtn
+			// button1
 			// 
-			this->loginBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->loginBtn->Location = System::Drawing::Point(255, 291);
-			this->loginBtn->Name = L"loginBtn";
-			this->loginBtn->Size = System::Drawing::Size(169, 51);
-			this->loginBtn->TabIndex = 0;
-			this->loginBtn->Text = L"Kirish";
-			this->loginBtn->UseVisualStyleBackColor = true;
-			this->loginBtn->Click += gcnew System::EventHandler(this, &LoginPage::loginBtn_Click);
-			// 
-			// teacherBtn
-			// 
-			this->teacherBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->teacherBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->button1->BackColor = System::Drawing::Color::Turquoise;
+			this->button1->FlatAppearance->BorderSize = 0;
+			this->button1->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(153)), static_cast<System::Int32>(static_cast<System::Byte>(128)));
+			this->button1->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(204)), static_cast<System::Int32>(static_cast<System::Byte>(170)));
+			this->button1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->button1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->teacherBtn->Location = System::Drawing::Point(90, 233);
-			this->teacherBtn->Name = L"teacherBtn";
-			this->teacherBtn->Size = System::Drawing::Size(257, 58);
-			this->teacherBtn->TabIndex = 1;
-			this->teacherBtn->Text = L"O\'qituvchi";
-			this->teacherBtn->UseVisualStyleBackColor = true;
+			this->button1->ForeColor = System::Drawing::SystemColors::ControlLight;
+			this->button1->Location = System::Drawing::Point(600, 379);
+			this->button1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->button1->Name = L"button1";
+			this->button1->Size = System::Drawing::Size(180, 38);
+			this->button1->TabIndex = 0;
+			this->button1->Text = L"Kirish";
+			this->button1->UseVisualStyleBackColor = false;
+			this->button1->Click += gcnew System::EventHandler(this, &LoginPage::button1_Click);
 			// 
-			// studentBtn
+			// pictureBox2
 			// 
-			this->studentBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->studentBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->pictureBox2->Dock = System::Windows::Forms::DockStyle::Left;
+			this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
+			this->pictureBox2->Location = System::Drawing::Point(0, 0);
+			this->pictureBox2->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->pictureBox2->Name = L"pictureBox2";
+			this->pictureBox2->Size = System::Drawing::Size(456, 452);
+			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
+			this->pictureBox2->TabIndex = 5;
+			this->pictureBox2->TabStop = false;
+			// 
+			// log_input
+			// 
+			this->log_input->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->log_input->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->log_input->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 11.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->studentBtn->Location = System::Drawing::Point(90, 323);
-			this->studentBtn->Name = L"studentBtn";
-			this->studentBtn->Size = System::Drawing::Size(257, 58);
-			this->studentBtn->TabIndex = 1;
-			this->studentBtn->Text = L"O\'quvchi";
-			this->studentBtn->UseVisualStyleBackColor = true;
+			this->log_input->ForeColor = System::Drawing::Color::Gray;
+			this->log_input->Location = System::Drawing::Point(651, 153);
+			this->log_input->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->log_input->Name = L"log_input";
+			this->log_input->Size = System::Drawing::Size(125, 29);
+			this->log_input->TabIndex = 9;
+			this->log_input->Text = L" login";
+			this->log_input->Enter += gcnew System::EventHandler(this, &LoginPage::TextBox1_Enter);
+			this->log_input->Leave += gcnew System::EventHandler(this, &LoginPage::TextBox1_Leave);
 			// 
-			// label1
+			// pass_input
 			// 
-			this->label1->AutoSize = true;
-			this->label1->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->label1->Location = System::Drawing::Point(52, 49);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(346, 38);
-			this->label1->TabIndex = 2;
-			this->label1->Text = L"Kim sifatida kirmoqchisiz\?";
-			// 
-			// label2
-			// 
-			this->label2->AutoSize = true;
-			this->label2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->label2->Location = System::Drawing::Point(482, 77);
-			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(200, 38);
-			this->label2->TabIndex = 3;
-			this->label2->Text = L"Tizimga kirish";
-			// 
-			// label3
-			// 
-			this->label3->AutoSize = true;
-			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->pass_input->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->pass_input->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->pass_input->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 11.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label3->Location = System::Drawing::Point(250, 71);
-			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(161, 26);
-			this->label3->TabIndex = 4;
-			this->label3->Text = L"Loginni kiriting:";
+			this->pass_input->ForeColor = System::Drawing::Color::Gray;
+			this->pass_input->Location = System::Drawing::Point(651, 206);
+			this->pass_input->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->pass_input->Name = L"pass_input";
+			this->pass_input->Size = System::Drawing::Size(125, 29);
+			this->pass_input->TabIndex = 10;
+			this->pass_input->Text = L"     ";
+			this->pass_input->UseSystemPasswordChar = true;
+			this->pass_input->Enter += gcnew System::EventHandler(this, &LoginPage::TextBox2_Enter);
+			this->pass_input->Leave += gcnew System::EventHandler(this, &LoginPage::TextBox2_Leave);
 			// 
-			// label4
+			// label5
 			// 
-			this->label4->AutoSize = true;
-			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->label5->AutoSize = true;
+			this->label5->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label4->Location = System::Drawing::Point(252, 159);
-			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(159, 26);
-			this->label4->TabIndex = 5;
-			this->label4->Text = L"Parolni kiriting:";
+			this->label5->ForeColor = System::Drawing::SystemColors::ControlLight;
+			this->label5->Location = System::Drawing::Point(544, 63);
+			this->label5->Name = L"label5";
+			this->label5->Size = System::Drawing::Size(212, 38);
+			this->label5->TabIndex = 1;
+			this->label5->Text = L"Tizimga kirish";
 			// 
-			// textBox1
+			// label6
 			// 
-			this->textBox1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->label6->AutoSize = true;
+			this->label6->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->textBox1->Location = System::Drawing::Point(255, 101);
-			this->textBox1->Name = L"textBox1";
-			this->textBox1->Size = System::Drawing::Size(169, 28);
-			this->textBox1->TabIndex = 6;
+			this->label6->ForeColor = System::Drawing::SystemColors::ControlLight;
+			this->label6->Location = System::Drawing::Point(563, 155);
+			this->label6->Name = L"label6";
+			this->label6->Size = System::Drawing::Size(69, 26);
+			this->label6->TabIndex = 2;
+			this->label6->Text = L"Login:";
 			// 
-			// textBox2
+			// label7
 			// 
-			this->textBox2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->label7->AutoSize = true;
+			this->label7->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->textBox2->Location = System::Drawing::Point(255, 189);
-			this->textBox2->Name = L"textBox2";
-			this->textBox2->Size = System::Drawing::Size(169, 28);
-			this->textBox2->TabIndex = 7;
+			this->label7->ForeColor = System::Drawing::SystemColors::ControlLight;
+			this->label7->Location = System::Drawing::Point(563, 209);
+			this->label7->Name = L"label7";
+			this->label7->Size = System::Drawing::Size(67, 26);
+			this->label7->TabIndex = 3;
+			this->label7->Text = L"Parol:";
 			// 
-			// panel1
+			// radioButton4
 			// 
-			this->panel1->Controls->Add(this->label1);
-			this->panel1->Controls->Add(this->studentBtn);
-			this->panel1->Controls->Add(this->adminBtn);
-			this->panel1->Controls->Add(this->teacherBtn);
-			this->panel1->Dock = System::Windows::Forms::DockStyle::Left;
-			this->panel1->Location = System::Drawing::Point(0, 100);
-			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(580, 573);
-			this->panel1->TabIndex = 8;
-			// 
-			// adminBtn
-			// 
-			this->adminBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->adminBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->radioButton4->AutoSize = true;
+			this->radioButton4->BackColor = System::Drawing::Color::Transparent;
+			this->radioButton4->FlatAppearance->BorderSize = 0;
+			this->radioButton4->FlatAppearance->CheckedBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(204)), static_cast<System::Int32>(static_cast<System::Byte>(170)));
+			this->radioButton4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->adminBtn->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"adminBtn.Image")));
-			this->adminBtn->Location = System::Drawing::Point(90, 143);
-			this->adminBtn->Name = L"adminBtn";
-			this->adminBtn->Size = System::Drawing::Size(257, 58);
-			this->adminBtn->TabIndex = 1;
-			this->adminBtn->Text = L" Admin";
-			this->adminBtn->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
-			this->adminBtn->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageBeforeText;
-			this->adminBtn->UseVisualStyleBackColor = true;
-			this->adminBtn->Click += gcnew System::EventHandler(this, &LoginPage::adminBtn_Click);
+			this->radioButton4->ForeColor = System::Drawing::SystemColors::ControlLight;
+			this->radioButton4->Location = System::Drawing::Point(531, 314);
+			this->radioButton4->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->radioButton4->Name = L"radioButton4";
+			this->radioButton4->Size = System::Drawing::Size(92, 22);
+			this->radioButton4->TabIndex = 6;
+			this->radioButton4->Text = L"O\'qituvchi";
+			this->radioButton4->UseVisualStyleBackColor = false;
 			// 
-			// panel2
+			// radioButton5
 			// 
-			this->panel2->Dock = System::Windows::Forms::DockStyle::Top;
-			this->panel2->Location = System::Drawing::Point(0, 0);
-			this->panel2->Name = L"panel2";
-			this->panel2->Size = System::Drawing::Size(1182, 100);
-			this->panel2->TabIndex = 9;
+			this->radioButton5->AutoSize = true;
+			this->radioButton5->BackColor = System::Drawing::Color::Transparent;
+			this->radioButton5->FlatAppearance->BorderSize = 0;
+			this->radioButton5->FlatAppearance->CheckedBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(204)), static_cast<System::Int32>(static_cast<System::Byte>(170)));
+			this->radioButton5->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->radioButton5->ForeColor = System::Drawing::SystemColors::ControlLight;
+			this->radioButton5->Location = System::Drawing::Point(648, 314);
+			this->radioButton5->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->radioButton5->Name = L"radioButton5";
+			this->radioButton5->Size = System::Drawing::Size(79, 22);
+			this->radioButton5->TabIndex = 7;
+			this->radioButton5->Text = L"Menejer";
+			this->radioButton5->UseVisualStyleBackColor = false;
 			// 
-			// panel3
+			// radioButton6
 			// 
-			this->panel3->Controls->Add(this->textBox2);
-			this->panel3->Controls->Add(this->textBox1);
-			this->panel3->Controls->Add(this->label4);
-			this->panel3->Controls->Add(this->label3);
-			this->panel3->Controls->Add(this->loginBtn);
-			this->panel3->Dock = System::Windows::Forms::DockStyle::Fill;
-			this->panel3->Location = System::Drawing::Point(580, 100);
-			this->panel3->Name = L"panel3";
-			this->panel3->Size = System::Drawing::Size(602, 573);
-			this->panel3->TabIndex = 10;
+			this->radioButton6->AutoSize = true;
+			this->radioButton6->BackColor = System::Drawing::Color::Transparent;
+			this->radioButton6->FlatAppearance->BorderSize = 0;
+			this->radioButton6->FlatAppearance->CheckedBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(204)), static_cast<System::Int32>(static_cast<System::Byte>(170)));
+			this->radioButton6->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->radioButton6->ForeColor = System::Drawing::SystemColors::ControlLight;
+			this->radioButton6->Location = System::Drawing::Point(752, 314);
+			this->radioButton6->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->radioButton6->Name = L"radioButton6";
+			this->radioButton6->Size = System::Drawing::Size(77, 22);
+			this->radioButton6->TabIndex = 8;
+			this->radioButton6->Text = L"Student";
+			this->radioButton6->UseVisualStyleBackColor = false;
+			// 
+			// label8
+			// 
+			this->label8->AutoSize = true;
+			this->label8->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label8->ForeColor = System::Drawing::SystemColors::ControlLight;
+			this->label8->Location = System::Drawing::Point(557, 281);
+			this->label8->Name = L"label8";
+			this->label8->Size = System::Drawing::Size(217, 23);
+			this->label8->TabIndex = 11;
+			this->label8->Text = L"Kim sifatida kirmoqchisiz\?";
+			// 
+			// show_password
+			// 
+			this->show_password->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"show_password.Image")));
+			this->show_password->Location = System::Drawing::Point(783, 206);
+			this->show_password->Margin = System::Windows::Forms::Padding(4);
+			this->show_password->Name = L"show_password";
+			this->show_password->Size = System::Drawing::Size(32, 30);
+			this->show_password->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
+			this->show_password->TabIndex = 12;
+			this->show_password->TabStop = false;
+			this->show_password->Visible = false;
+			this->show_password->MouseClick += gcnew System::Windows::Forms::MouseEventHandler(this, &LoginPage::show_hide_btn);
+			// 
+			// hide_password
+			// 
+			this->hide_password->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"hide_password.Image")));
+			this->hide_password->Location = System::Drawing::Point(783, 206);
+			this->hide_password->Margin = System::Windows::Forms::Padding(4);
+			this->hide_password->Name = L"hide_password";
+			this->hide_password->Size = System::Drawing::Size(32, 30);
+			this->hide_password->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
+			this->hide_password->TabIndex = 13;
+			this->hide_password->TabStop = false;
+			this->hide_password->MouseClick += gcnew System::Windows::Forms::MouseEventHandler(this, &LoginPage::show_hide_btn);
 			// 
 			// LoginPage
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::SystemColors::ControlLightLight;
-			this->ClientSize = System::Drawing::Size(1182, 673);
-			this->ControlBox = false;
-			this->Controls->Add(this->label2);
-			this->Controls->Add(this->panel3);
-			this->Controls->Add(this->panel1);
-			this->Controls->Add(this->panel2);
-			this->MaximumSize = System::Drawing::Size(1200, 720);
-			this->MinimumSize = System::Drawing::Size(1200, 720);
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(50)));
+			this->ClientSize = System::Drawing::Size(881, 452);
+			this->Controls->Add(this->hide_password);
+			this->Controls->Add(this->show_password);
+			this->Controls->Add(this->label8);
+			this->Controls->Add(this->pass_input);
+			this->Controls->Add(this->log_input);
+			this->Controls->Add(this->radioButton6);
+			this->Controls->Add(this->radioButton5);
+			this->Controls->Add(this->radioButton4);
+			this->Controls->Add(this->pictureBox2);
+			this->Controls->Add(this->label7);
+			this->Controls->Add(this->label6);
+			this->Controls->Add(this->label5);
+			this->Controls->Add(this->button1);
+			this->Cursor = System::Windows::Forms::Cursors::Arrow;
+			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->MaximumSize = System::Drawing::Size(899, 499);
+			this->MinimumSize = System::Drawing::Size(899, 499);
 			this->Name = L"LoginPage";
 			this->RightToLeft = System::Windows::Forms::RightToLeft::No;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"LoginPage";
 			this->Load += gcnew System::EventHandler(this, &LoginPage::LoginPage_Load);
-			this->panel1->ResumeLayout(false);
-			this->panel1->PerformLayout();
-			this->panel3->ResumeLayout(false);
-			this->panel3->PerformLayout();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->show_password))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->hide_password))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
 
 #pragma endregion
-	private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ e) {
-		Dashboard^ DashboardForm = gcnew Dashboard();
-		this->Hide();
-		DashboardForm->Show();
-	}
+	String^ parol = "     ";
 	private: System::Void LoginPage_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
-		   // test
-	 //efgsdfh
-
-private: System::Void adminBtn_Click(System::Object^ sender, System::EventArgs^ e) {
+	private: System::Void TextBox1_Enter(System::Object^ sender, System::EventArgs^ e) {
+		log_input->Text = L"";
+		log_input->ForeColor = System::Drawing::SystemColors::ControlLight;
+	}
+	private: System::Void TextBox1_Leave(System::Object^ sender, System::EventArgs^ e) {
+		log_input->Text = " login";
+		log_input->ForeColor = System::Drawing::Color::Gray;
+	}
+	private: System::Void TextBox2_Enter(System::Object^ sender, System::EventArgs^ e) {
+		if(pass_input->Text == parol){
+			pass_input->Text = L"";
+			pass_input->ForeColor = System::Drawing::SystemColors::ControlLight;
+		}
+		
+	}
+	private: System::Void TextBox2_Leave(System::Object^ sender, System::EventArgs^ e) {
+		if (pass_input->Text == parol) {
+		pass_input->Text = parol;
+		pass_input->ForeColor = System::Drawing::Color::Gray;	
+		}
+		else if (pass_input->Text == L"") {
+			pass_input->Text = parol;
+			pass_input->ForeColor = System::Drawing::Color::Gray;	
+		}
+	}
+private: System::Void show_hide_btn(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {
+	if (show_password->Visible) {
+		show_password->Visible = false;
+		hide_password->Visible = true;
+		pass_input->UseSystemPasswordChar = true;
+	}
+	else {
+		show_password->Visible = true;
+		hide_password->Visible = false;
+		pass_input->UseSystemPasswordChar = false;
+		
+	}
 }
+private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+	Dashboard^ form = gcnew Dashboard(this);
+	this->Close();
+	form->Show();
+}
+
 };
 }
 
