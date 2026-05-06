@@ -383,7 +383,7 @@ private: System::Void show_hide_btn(System::Object^ sender, System::Windows::For
 }
 private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
 	Dashboard^ form = gcnew Dashboard(this);
-	this->Close();
+	this->Hide();
 	form->Show();
 }
 
