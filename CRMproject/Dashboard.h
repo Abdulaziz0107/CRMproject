@@ -313,9 +313,9 @@ namespace CRMproject {
 				static_cast<System::Byte>(0)));
 			this->label1->Location = System::Drawing::Point(42, 9);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(114, 20);
+			this->label1->Size = System::Drawing::Size(14, 20);
 			this->label1->TabIndex = 22;
-			this->label1->Text = L"Admin Panel";
+			this->label1->Text = L"l";
 			// 
 			// label2
 			// 
