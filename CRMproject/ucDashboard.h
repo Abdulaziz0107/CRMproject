@@ -214,6 +214,7 @@ namespace CRMproject {
 			this->Controls->Add(this->dataGridView1);
 			this->Name = L"ucDashboard";
 			this->Size = System::Drawing::Size(1102, 633);
+			this->Load += gcnew System::EventHandler(this, &ucDashboard::ucDashboard_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart1))->EndInit();
 			this->panel7->ResumeLayout(false);
 			this->panel7->PerformLayout();
@@ -229,5 +230,7 @@ namespace CRMproject {
 
 		}
 #pragma endregion
-	};
+	private: System::Void ucDashboard_Load(System::Object^ sender, System::EventArgs^ e) {
+	}
+};
 }
