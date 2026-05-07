@@ -8,6 +8,7 @@ namespace CRMproject {
 	using namespace System::Collections;
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
+	using namespace System::Data::SqlClient;
 	using namespace System::Drawing;
 
 	/// <summary>
@@ -212,7 +213,7 @@ namespace CRMproject {
 			this->R_teacher->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_teacher->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_teacher->Location = System::Drawing::Point(19, 9);
+			this->R_teacher->Location = System::Drawing::Point(19, 14);
 			this->R_teacher->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->R_teacher->Name = L"R_teacher";
 			this->R_teacher->Size = System::Drawing::Size(92, 22);
@@ -230,7 +231,7 @@ namespace CRMproject {
 			this->R_manager->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_manager->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_manager->Location = System::Drawing::Point(136, 9);
+			this->R_manager->Location = System::Drawing::Point(136, 14);
 			this->R_manager->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->R_manager->Name = L"R_manager";
 			this->R_manager->Size = System::Drawing::Size(79, 22);
@@ -248,7 +249,7 @@ namespace CRMproject {
 			this->R_student->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_student->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_student->Location = System::Drawing::Point(240, 9);
+			this->R_student->Location = System::Drawing::Point(240, 14);
 			this->R_student->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->R_student->Name = L"R_student";
 			this->R_student->Size = System::Drawing::Size(77, 22);
@@ -304,7 +305,7 @@ namespace CRMproject {
 			this->roles->Controls->Add(this->R_teacher);
 			this->roles->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->roles->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->roles->Location = System::Drawing::Point(512, 305);
+			this->roles->Location = System::Drawing::Point(512, 303);
 			this->roles->Name = L"roles";
 			this->roles->Size = System::Drawing::Size(327, 45);
 			this->roles->TabIndex = 14;
@@ -409,6 +410,7 @@ private: System::Void show_hide_btn(System::Object^ sender, System::Windows::For
 private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ e) {
 	bool error = false;
 	errorProvider1->Clear();
+	// error start
 	if ((String::IsNullOrWhiteSpace(log_input->Text) || log_input->Text == login) && (String::IsNullOrWhiteSpace(pass_input->Text)||pass_input->Text == parol)) {
 		MessageBox::Show("Iltimos maydonlarni to'ldiring!", "Diqqat", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		error = true;
@@ -426,19 +428,58 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 			return;
 		}
 	}
-	if (!R_manager->Checked && !R_student->Checked && !R_teacher->Checked) {
-		errorProvider1->SetError(roles, "Iltimos, tizimga kirish uchun rol tanlang.");
-		return;
+	String^ table_name = "";
+	if (R_manager->Checked) {
+		table_name = "Manager";
 	}
+	else if (R_teacher->Checked) {
+		table_name = "Teachers";
+	}
+	else if (R_student->Checked) {
+		table_name = "Students";
+	}
+	else {
+		errorProvider1->SetError(roles, "Tizimga kirish uchun rolni tanlang!");
+		error = true;
+	}
+	// error end
 	
-
+	String^ LoginText = log_input->Text;
+	String^ PasswordText = pass_input->Text;
+	// success
 	if (!error) {
-	//Dashboard^ form = gcnew Dashboard(this);
-	//this->Hide();
-	//form->Show();
+		String^ conn = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+		SqlConnection^ sqlConn = gcnew SqlConnection(conn);
+		
+		try {
+			sqlConn->Open();
+			String^ query = "SELECT COUNT(*) FROM " + table_name + " Where Login = @login AND Password = @password";
+			SqlCommand^ command = gcnew SqlCommand(query, sqlConn);
+			command->Parameters->AddWithValue("@login", LoginText);
+			command->Parameters->AddWithValue("@password", PasswordText);
+			int result = Convert::ToInt32(command->ExecuteScalar());
+
+			if (result > 0) {
+				MessageBox::Show("Muvaffaqiyatli");
+				Dashboard^ form = gcnew Dashboard(this);
+				this->Hide();
+				form->Show();
+			}
+			else {
+				MessageBox::Show("Login yoki parol xato", "Diqqat", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				return;
+			}
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("MB xatosi" + ex->Message, "Tizimda xatolik", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
+		finally {
+			sqlConn->Close();
+		}
+
 	}
 
-
+	
 }
 
 };
