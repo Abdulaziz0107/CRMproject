@@ -113,7 +113,7 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->loginBtn->ForeColor = System::Drawing::SystemColors::ControlLight;
 			this->loginBtn->Location = System::Drawing::Point(450, 308);
-			this->loginBtn->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->loginBtn->Margin = System::Windows::Forms::Padding(2);
 			this->loginBtn->Name = L"loginBtn";
 			this->loginBtn->Size = System::Drawing::Size(135, 31);
 			this->loginBtn->TabIndex = 0;
@@ -126,9 +126,9 @@ namespace CRMproject {
 			this->pictureBox2->Dock = System::Windows::Forms::DockStyle::Left;
 			this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
 			this->pictureBox2->Location = System::Drawing::Point(0, 0);
-			this->pictureBox2->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->pictureBox2->Margin = System::Windows::Forms::Padding(2);
 			this->pictureBox2->Name = L"pictureBox2";
-			this->pictureBox2->Size = System::Drawing::Size(342, 374);
+			this->pictureBox2->Size = System::Drawing::Size(370, 374);
 			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox2->TabIndex = 5;
 			this->pictureBox2->TabStop = false;
@@ -142,7 +142,7 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->log_input->ForeColor = System::Drawing::Color::Gray;
 			this->log_input->Location = System::Drawing::Point(488, 124);
-			this->log_input->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->log_input->Margin = System::Windows::Forms::Padding(2);
 			this->log_input->Name = L"log_input";
 			this->log_input->Size = System::Drawing::Size(94, 25);
 			this->log_input->TabIndex = 9;
@@ -159,7 +159,7 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->pass_input->ForeColor = System::Drawing::Color::Gray;
 			this->pass_input->Location = System::Drawing::Point(488, 167);
-			this->pass_input->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->pass_input->Margin = System::Windows::Forms::Padding(2);
 			this->pass_input->Name = L"pass_input";
 			this->pass_input->Size = System::Drawing::Size(94, 25);
 			this->pass_input->TabIndex = 10;
@@ -218,7 +218,7 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->R_teacher->ForeColor = System::Drawing::SystemColors::ControlLight;
 			this->R_teacher->Location = System::Drawing::Point(14, 11);
-			this->R_teacher->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->R_teacher->Margin = System::Windows::Forms::Padding(2);
 			this->R_teacher->Name = L"R_teacher";
 			this->R_teacher->Size = System::Drawing::Size(80, 20);
 			this->R_teacher->TabIndex = 6;
@@ -236,7 +236,7 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->R_student->ForeColor = System::Drawing::SystemColors::ControlLight;
 			this->R_student->Location = System::Drawing::Point(180, 11);
-			this->R_student->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->R_student->Margin = System::Windows::Forms::Padding(2);
 			this->R_student->Name = L"R_student";
 			this->R_student->Size = System::Drawing::Size(67, 20);
 			this->R_student->TabIndex = 8;
@@ -291,9 +291,9 @@ namespace CRMproject {
 			this->roles->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->roles->ForeColor = System::Drawing::SystemColors::ControlLight;
 			this->roles->Location = System::Drawing::Point(384, 246);
-			this->roles->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->roles->Margin = System::Windows::Forms::Padding(2);
 			this->roles->Name = L"roles";
-			this->roles->Padding = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->roles->Padding = System::Windows::Forms::Padding(2);
 			this->roles->Size = System::Drawing::Size(245, 37);
 			this->roles->TabIndex = 14;
 			this->roles->TabStop = false;
@@ -335,7 +335,7 @@ namespace CRMproject {
 			this->Controls->Add(this->label5);
 			this->Controls->Add(this->loginBtn);
 			this->Cursor = System::Windows::Forms::Cursors::Arrow;
-			this->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->Margin = System::Windows::Forms::Padding(2);
 			this->MaximumSize = System::Drawing::Size(678, 413);
 			this->MinimumSize = System::Drawing::Size(678, 413);
 			this->Name = L"LoginPage";
@@ -434,14 +434,18 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 		}
 	}
 	String^ table_name = "";
+	String^ role = "";
 	if (R_manager->Checked) {
-		table_name = "Manager";
+		table_name = "Managers";
+		role = R_manager->Text;
 	}
 	else if (R_teacher->Checked) {
 		table_name = "Teachers";
+		role = R_teacher->Text;
 	}
 	else if (R_student->Checked) {
 		table_name = "Students";
+		role = R_student->Text;
 	}
 	else {
 		errorProvider1->SetError(roles, "Tizimga kirish uchun rolni tanlang!");
@@ -458,15 +462,16 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 		
 		try {
 			sqlConn->Open();
-			String^ query = "SELECT COUNT(*) FROM " + table_name + " Where Login = @login AND Password = @password";
+			String^ query = "SELECT Name FROM " + table_name + " Where Login = @login AND Password = @password";
 			SqlCommand^ command = gcnew SqlCommand(query, sqlConn);
 			command->Parameters->AddWithValue("@login", LoginText);
 			command->Parameters->AddWithValue("@password", PasswordText);
-			int result = Convert::ToInt32(command->ExecuteScalar());
+			Object^ result = command->ExecuteScalar();
 
-			if (result > 0) {
+			if (result != nullptr) {
+				String^ name = result->ToString();
 				MessageBox::Show("Muvaffaqiyatli");
-				Dashboard^ form = gcnew Dashboard(this);
+				Dashboard^ form = gcnew Dashboard(this, role, name);
 				this->Hide();
 				form->Show();
 			}
@@ -476,7 +481,7 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 			}
 		}
 		catch (Exception^ ex) {
-			MessageBox::Show("MB xatosi" + ex->Message, "Tizimda xatolik", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("MB xatosi: " + ex->Message, "Tizimda xatolik", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 		finally {
 			sqlConn->Close();

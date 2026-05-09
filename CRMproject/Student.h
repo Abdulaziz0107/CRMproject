@@ -2,11 +2,8 @@
 #include "Person.h"
 ref class Student : public Person
 {
-	System::String^ StudySubject;
-	System::String^ GroupName;
-	System::String^ Status;
-	System::String^ PaymentStatus;
-	System::String^ Level; // ?
-	
+public:
+	System::String^ Coins;
+	System::Collections::Generic::List<System::String^>^ Groups; // Student guruhlari(agar 2dan kop bo'lsa)
 };
 

@@ -11,12 +11,12 @@ using namespace System::Drawing;
 namespace CRMproject {
 
 	/// <summary>
-	/// Summary for ucTeachers
+	/// Summary for ucGroups
 	/// </summary>
-	public ref class ucTeachers : public System::Windows::Forms::UserControl
+	public ref class ucGroups : public System::Windows::Forms::UserControl
 	{
 	public:
-		ucTeachers(void)
+		ucGroups(void)
 		{
 			InitializeComponent();
 			//
@@ -28,7 +28,7 @@ namespace CRMproject {
 		/// <summary>
 		/// Clean up any resources being used.
 		/// </summary>
-		~ucTeachers()
+		~ucGroups()
 		{
 			if (components)
 			{
@@ -51,11 +51,11 @@ namespace CRMproject {
 		{
 			this->SuspendLayout();
 			// 
-			// ucTeachers
+			// ucGroups
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->Name = L"ucTeachers";
+			this->Name = L"ucGroups";
 			this->Size = System::Drawing::Size(826, 514);
 			this->ResumeLayout(false);
 

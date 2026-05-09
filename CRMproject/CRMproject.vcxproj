@@ -126,8 +126,8 @@
     <ClCompile Include="Person.cpp" />
     <ClCompile Include="Student.cpp" />
     <ClCompile Include="Teacher.cpp" />
+    <ClCompile Include="ucAdminDashboard.cpp" />
     <ClCompile Include="ucDashboard.cpp" />
-    <ClCompile Include="ucTeachers.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Dashboard.h">
@@ -139,10 +139,7 @@
     <ClInclude Include="Person.h" />
     <ClInclude Include="Student.h" />
     <ClInclude Include="Teacher.h" />
-    <ClInclude Include="ucDashboard.h">
-      <FileType>CppControl</FileType>
-    </ClInclude>
-    <ClInclude Include="ucTeachers.h">
+    <ClInclude Include="ucAdminDashboard.h">
       <FileType>CppControl</FileType>
     </ClInclude>
   </ItemGroup>
@@ -153,11 +150,8 @@
     <EmbeddedResource Include="LoginPage.resx">
       <DependentUpon>LoginPage.h</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="ucDashboard.resx">
-      <DependentUpon>ucDashboard.h</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ucTeachers.resx">
-      <DependentUpon>ucTeachers.h</DependentUpon>
+    <EmbeddedResource Include="ucAdminDashboard.resx">
+      <DependentUpon>ucAdminDashboard.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
