@@ -1,0 +1,298 @@
+#pragma once
+
+using namespace System;
+using namespace System::ComponentModel;
+using namespace System::Collections;
+using namespace System::Windows::Forms;
+using namespace System::Data;
+using namespace System::Drawing;
+
+
+namespace CRMproject {
+
+	/// <summary>
+	/// Summary for ucStudent_Finance
+	/// </summary>
+	public ref class ucStudent_Finance : public System::Windows::Forms::UserControl
+	{
+	public:
+		ucStudent_Finance(void)
+		{
+			InitializeComponent();
+			//
+			//TODO: Add the constructor code here
+			//
+		}
+
+	protected:
+		/// <summary>
+		/// Clean up any resources being used.
+		/// </summary>
+		~ucStudent_Finance()
+		{
+			if (components)
+			{
+				delete components;
+			}
+		}
+	private: System::Windows::Forms::DataGridView^ studentPaymentList;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ stdPayID;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ stdSubject;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ stdPaymentSum;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ stdPaymentDate;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ stdForMonth;
+	private: System::Windows::Forms::Panel^ panel1;
+	private: System::Windows::Forms::Label^ Label_isPaid;
+
+	private: System::Windows::Forms::Label^ label1;
+
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::Label^ label3;
+	private: System::Windows::Forms::Label^ lbl_PaymentAmount;
+	private: System::Windows::Forms::Label^ label2;
+	protected:
+
+	protected:
+
+
+
+
+
+
+
+	private:
+		/// <summary>
+		/// Required designer variable.
+		/// </summary>
+		System::ComponentModel::Container ^components;
+
+#pragma region Windows Form Designer generated code
+		/// <summary>
+		/// Required method for Designer support - do not modify
+		/// the contents of this method with the code editor.
+		/// </summary>
+		void InitializeComponent(void)
+		{
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			this->studentPaymentList = (gcnew System::Windows::Forms::DataGridView());
+			this->stdPayID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->stdSubject = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->stdPaymentSum = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->stdPaymentDate = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->stdForMonth = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->panel1 = (gcnew System::Windows::Forms::Panel());
+			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->Label_isPaid = (gcnew System::Windows::Forms::Label());
+			this->lbl_PaymentAmount = (gcnew System::Windows::Forms::Label());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->label3 = (gcnew System::Windows::Forms::Label());
+			this->label4 = (gcnew System::Windows::Forms::Label());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->studentPaymentList))->BeginInit();
+			this->panel1->SuspendLayout();
+			this->SuspendLayout();
+			// 
+			// studentPaymentList
+			// 
+			this->studentPaymentList->AllowUserToAddRows = false;
+			this->studentPaymentList->AllowUserToDeleteRows = false;
+			this->studentPaymentList->AllowUserToResizeColumns = false;
+			this->studentPaymentList->AllowUserToResizeRows = false;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
+				static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			this->studentPaymentList->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+			this->studentPaymentList->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->studentPaymentList->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
+				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->studentPaymentList->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->studentPaymentList->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
+			this->studentPaymentList->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
+			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
+				static_cast<System::Int32>(static_cast<System::Byte>(37)));
+			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
+			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->studentPaymentList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+			this->studentPaymentList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->studentPaymentList->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(5) {
+				this->stdPayID,
+					this->stdSubject, this->stdPaymentSum, this->stdPaymentDate, this->stdForMonth
+			});
+			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
+			dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
+				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
+			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
+			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->studentPaymentList->DefaultCellStyle = dataGridViewCellStyle3;
+			this->studentPaymentList->EnableHeadersVisualStyles = false;
+			this->studentPaymentList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
+			this->studentPaymentList->Location = System::Drawing::Point(2, 294);
+			this->studentPaymentList->Margin = System::Windows::Forms::Padding(2);
+			this->studentPaymentList->Name = L"studentPaymentList";
+			this->studentPaymentList->ReadOnly = true;
+			this->studentPaymentList->RowHeadersVisible = false;
+			this->studentPaymentList->RowHeadersWidth = 51;
+			this->studentPaymentList->RowTemplate->Height = 24;
+			this->studentPaymentList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->studentPaymentList->Size = System::Drawing::Size(826, 219);
+			this->studentPaymentList->TabIndex = 20;
+			// 
+			// stdPayID
+			// 
+			this->stdPayID->FillWeight = 103.9133F;
+			this->stdPayID->HeaderText = L"T/R";
+			this->stdPayID->MinimumWidth = 6;
+			this->stdPayID->Name = L"stdPayID";
+			this->stdPayID->ReadOnly = true;
+			// 
+			// stdSubject
+			// 
+			this->stdSubject->HeaderText = L"Fan nomi";
+			this->stdSubject->Name = L"stdSubject";
+			this->stdSubject->ReadOnly = true;
+			// 
+			// stdPaymentSum
+			// 
+			this->stdPaymentSum->HeaderText = L"To\'lov summasi";
+			this->stdPaymentSum->MinimumWidth = 6;
+			this->stdPaymentSum->Name = L"stdPaymentSum";
+			this->stdPaymentSum->ReadOnly = true;
+			// 
+			// stdPaymentDate
+			// 
+			this->stdPaymentDate->HeaderText = L"Sana";
+			this->stdPaymentDate->MinimumWidth = 6;
+			this->stdPaymentDate->Name = L"stdPaymentDate";
+			this->stdPaymentDate->ReadOnly = true;
+			// 
+			// stdForMonth
+			// 
+			this->stdForMonth->HeaderText = L"To\'langan oy";
+			this->stdForMonth->MinimumWidth = 6;
+			this->stdForMonth->Name = L"stdForMonth";
+			this->stdForMonth->ReadOnly = true;
+			// 
+			// panel1
+			// 
+			this->panel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
+				static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->panel1->Controls->Add(this->label4);
+			this->panel1->Controls->Add(this->label3);
+			this->panel1->Controls->Add(this->lbl_PaymentAmount);
+			this->panel1->Controls->Add(this->label2);
+			this->panel1->Controls->Add(this->Label_isPaid);
+			this->panel1->Controls->Add(this->label1);
+			this->panel1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->panel1->Location = System::Drawing::Point(68, 54);
+			this->panel1->Name = L"panel1";
+			this->panel1->Size = System::Drawing::Size(376, 127);
+			this->panel1->TabIndex = 21;
+			// 
+			// label1
+			// 
+			this->label1->AutoSize = true;
+			this->label1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label1->Location = System::Drawing::Point(15, 17);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(124, 27);
+			this->label1->TabIndex = 0;
+			this->label1->Text = L"Joriy holat:";
+			// 
+			// Label_isPaid
+			// 
+			this->Label_isPaid->AutoSize = true;
+			this->Label_isPaid->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->Label_isPaid->Location = System::Drawing::Point(145, 20);
+			this->Label_isPaid->Name = L"Label_isPaid";
+			this->Label_isPaid->Size = System::Drawing::Size(95, 24);
+			this->Label_isPaid->TabIndex = 1;
+			this->Label_isPaid->Text = L"To\'langan.";
+			// 
+			// lbl_PaymentAmount
+			// 
+			this->lbl_PaymentAmount->AutoSize = true;
+			this->lbl_PaymentAmount->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->lbl_PaymentAmount->Location = System::Drawing::Point(5, 53);
+			this->lbl_PaymentAmount->Name = L"lbl_PaymentAmount";
+			this->lbl_PaymentAmount->Size = System::Drawing::Size(206, 24);
+			this->lbl_PaymentAmount->TabIndex = 1;
+			this->lbl_PaymentAmount->Text = L"Jami to\'langan summa:";
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label2->Location = System::Drawing::Point(217, 53);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(118, 24);
+			this->label2->TabIndex = 1;
+			this->label2->Text = L"1000000 UZS";
+			// 
+			// label3
+			// 
+			this->label3->AutoSize = true;
+			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label3->Location = System::Drawing::Point(16, 86);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(47, 24);
+			this->label3->TabIndex = 1;
+			this->label3->Text = L"Fan:";
+			// 
+			// label4
+			// 
+			this->label4->AutoSize = true;
+			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label4->Location = System::Drawing::Point(69, 86);
+			this->label4->Name = L"label4";
+			this->label4->Size = System::Drawing::Size(87, 24);
+			this->label4->TabIndex = 1;
+			this->label4->Text = L"Fan nomi";
+			// 
+			// ucStudent_Finance
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->Controls->Add(this->panel1);
+			this->Controls->Add(this->studentPaymentList);
+			this->Name = L"ucStudent_Finance";
+			this->Size = System::Drawing::Size(830, 515);
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->studentPaymentList))->EndInit();
+			this->panel1->ResumeLayout(false);
+			this->panel1->PerformLayout();
+			this->ResumeLayout(false);
+
+		}
+#pragma endregion
+
+};
+}

@@ -129,4 +129,95 @@
   <metadata name="statusRolePlay.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        DAAACwwBP0AiyAAAAyJJREFUaEPtl7trFFEUxhdBS20SBS21FwTtU5sgBpc8CWggrVabWIVkExBtszZa
+        KYIrabTP4x8wiVXEzkc6H1kjgShk/J3x7HDnzt11ZndlNng/+Lgz53zncR8zs1vw8PDw8PDoJMbHg9Oj
+        o8HCyEiwCX8Iud9gLItPZd0JGi3S6HfGwEXxjY0FN1TeXaDBIjw0G27Aw66bhByNZitvE22tWAx6NTx/
+        0NSC1eQBLA0PB2eFXE+rzdTMa3j+YEW3rOam1RUBzYyl2VDXvwEFrsF1CodvErgGB9QdA/bY8ZFVV1cE
+        3YlIIzHqigFf6roNQYJ79UIOLqosgjRjalwTmJgIzpkaYmrqioA9U10nEMoKuBKY7Fd5CJrZNP3cz6gr
+        Ava7pgbGjhD3mes6gWjdCPhFM0tCua7buV9VeQjuy3Wf8kAmITuhKy/N2w/xnIaH4D5zXScQ7hkBS2oW
+        e8Wwx85v1tco3EXfo+EhsGWu6wTCKBGsqPmvieTjhC/VhwwOalgEbC3VTQDRWj0AyvZJAmG0lXBF5THI
+        JIivGTqbuzDRvKCdujGQaMAIcJKzfVXlCcgXFs08eV4zyqru6fUcY+zYmGi3bgyIF+3gOilUVlnHQf7O
+        1SWon6BVxnAV4UrqFWgDedX1yBVTU8FxtroPltj+Z4xv4A7cV+5g31JfCfZJjIbng9nZ4BiNDMIqlNej
+        8+FrQomp8uq9Lrk0bfvggTlD0jskfwU/wH1WTv7XbsNlfLcYJ7G9ZXQ1lpmaa1JzL8NtrSm138OX8Lb0
+        pm0mgaCHgIeMPxmdhfKm9laRXrXtP8BwBX6yAzJSzvkTeJOVvCwfNHhC2Ss2XeGnojXiMpMaHyVf2Dw/
+        xC5g/GKLUlIe0EckuxQmywCJoZHHmsOVuymJ/Tw0FJyXD8cL2wnfwRKTu8jqnaLYSQLsX5tVbA1/GqSF
+        7A65Yj1ILakptaUHbPKfWnoy64vuuRyfb5bjvmy75o9gaYJOvjn0jRbLr64I0hO9PrB0XxONqT6BtLpW
+        kTZ/QpcwNEBaXatImz+hsw1HjX4CefPoT8DDw8PD4z9GofAbevUIvsNGXaAAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="pictureBox2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        DAAACwwBP0AiyAAAAdRJREFUaEPtmjFOw0AURFMgISEqoEDiBnACrkDLPeg4BJciHcJiQ0CyTYgoaegg
+        u1DQGG8yBiNNMZHi+K+UJ71m/TU7K9tK4Qw2pMZ0Wm27wl+MSn/rSh9GZaj6FLWWY/z8eVSXf2CBfYlq
+        OvM7YewQUdTTWTxOPKxPUU+nficyFtS3qKfjyuBZUN+ing4LsSDq6bAQC6KeDgtpe5O/72F0pWTlxz7b
+        rxFjOiykLcY6ge3XiBEdFtIWY53A9mvEiA4LaYuxTmD7NWJEh4W0xVgnsP0aMaLDQtrGlxKjK2XtL3tf
+        op4OC7Eg6umwEAuing4LsSDq6bAQC6KeDguxIOrpsBALop4OC7Eg6umwEAuing4LsSDq6bAQC6KeDgux
+        IOrpsBALop4OC7Eg6umwEAuing4LsSDq6bAQC6KeDguxIOrpsBALop4OC7Eg6umwEAuing4LsSDq6bAQ
+        C6Kezv8An90V4cxNZge4nA6/hyjC9XBYbWE5PZqD3OezYyylSf04fceDxK+7WEqT+hAvi7vydYqlNHGl
+        v4oHcUV4dK7awXJ6xE9rrvCv87tShMnoaXae5eEQl9NiXPiTv0fMhqi2PHn+tls/XpfxtyTZP9VsWDuD
+        wQ9IFB/quVJlXAAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="pictureBox3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        DAAACwwBP0AiyAAAAtpJREFUaEPtl71rFEEYxtcP/CjFTs/bjQYEe7GwFBFs9B+IqbUW1CqNSAwImnAz
+        amG0PdHGWKUIeHg7u7bxilQ2sdFGOAKKer7v7DPxktu97IdmZ2F/MJB55p1559l9Z7Ln1NTUxOMGosMN
+        3erhBXLADd3qURsom9pA2dQGyqZUA4OZvZ4S3UL/h8o04PryMucmA2uQslOmAS8Qb3V+JW9Cyk5ZBpqh
+        OEkb/0W5N44FC0chZ6csA24g55D7GaR8pDYwGOzRH35KBI3ug8NQc+GuLB6ip/+V806ErbOQ85HWACcy
+        sWRiHnIuqPansU4AKT9pDVDSeyaWrr7ffINgKDOukmG0jrwGKT/pDcgex1HyN5iznufwbb5JKiEuJcj5
+        wWbGGvBCcdoknVx7dJAO4Dvu05l4iZAt8Ma4PCimN+HLi5A19PYWo7lyDlIx9MZ2MEAbva2TKvlc933p
+        0Qa+RXPFtA4aguJmzbp6Hhk9FbZO8Buj/gZfn3yNIrwYJgm6sdAGlI5T8gokmoeDSEbYEGTH85+co7Gf
+        3GjeQ3ri/Wiu6JOxZeRbQnhxsGCigUZXHudDyxvYfn3yk+W5XFJOu71PX49/z8osx/CTN3GmFbkARjCL
+        ojuCG8obOkaJV5A2QUms600peWeodHrbDyifBXqDq7ROlz/iIBcHCZMNmNeuxBSkLVCpXOI3RIf2uykd
+        LiMM/3/GGWh2xBHa2A9u/DfkEWh83qxjSmfXGGeAnzo2tQwpFj4bOOj+P7nbs7CDgdfaQCCuQ7KPJAP8
+        VMlAn+t7Uj1tQLaPJAOual3FmA/JThINBOJFNCZuQbKTWAMrM/vpZvmix+g7CKqdxBloBo8vRLr4CMle
+        4gxQ+SxoXYm7kOwl3oD8xFrhn3u7QbwB0aHvlvf8OxiSvcQZqBTVN6DEZzbQ/CDPQ6oWQ9/w1jU+i9hm
+        MmdW2wco8D5N0D9MbGqpDNTU1FQBx/kDr4QGQ3qQSf0AAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="pictureBox4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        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
+</value>
+  </data>
+  <metadata name="debtName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="debtPrice.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="activeStudent.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="lider_Coins.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
 </root>

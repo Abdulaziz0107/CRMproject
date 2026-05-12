@@ -122,15 +122,39 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Dashboard.cpp" />
+    <ClCompile Include="formAddEditGroup.cpp" />
+    <ClCompile Include="formAddEditStudent.cpp" />
+    <ClCompile Include="formAddEditTeacher.cpp" />
     <ClCompile Include="LoginPage.cpp" />
     <ClCompile Include="Person.cpp" />
     <ClCompile Include="Student.cpp" />
     <ClCompile Include="Teacher.cpp" />
     <ClCompile Include="ucAdminDashboard.cpp" />
+    <ClCompile Include="ucAdmin_Finance.cpp" />
+    <ClCompile Include="ucAdmin_Groups.cpp" />
+    <ClCompile Include="ucAdmin_Students.cpp" />
+    <ClCompile Include="ucAdmin_Teachers.cpp" />
     <ClCompile Include="ucDashboard.cpp" />
+    <ClCompile Include="ucProfile.cpp" />
+    <ClCompile Include="ucStudentDashboard.cpp" />
+    <ClCompile Include="ucStudent_Courses.cpp" />
+    <ClCompile Include="ucStudent_Finance.cpp" />
+    <ClCompile Include="ucStudent_Progress.cpp" />
+    <ClCompile Include="ucTeacherDashboard.cpp" />
+    <ClCompile Include="ucTeacher_Classes.cpp" />
+    <ClCompile Include="ucTeacher_Salary.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Dashboard.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="formAddEditGroup.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="formAddEditStudent.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="formAddEditTeacher.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="LoginPage.h">
@@ -140,6 +164,42 @@
     <ClInclude Include="Student.h" />
     <ClInclude Include="Teacher.h" />
     <ClInclude Include="ucAdminDashboard.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucAdmin_Finance.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucAdmin_Groups.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucAdmin_Students.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucAdmin_Teachers.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucProfile.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucStudentDashboard.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucStudent_Courses.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucStudent_Finance.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucStudent_Progress.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucTeacherDashboard.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucTeacher_Classes.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucTeacher_Salary.h">
       <FileType>CppControl</FileType>
     </ClInclude>
   </ItemGroup>
@@ -152,6 +212,42 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ucAdminDashboard.resx">
       <DependentUpon>ucAdminDashboard.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucAdmin_Finance.resx">
+      <DependentUpon>ucAdmin_Finance.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucAdmin_Groups.resx">
+      <DependentUpon>ucAdmin_Groups.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucAdmin_Students.resx">
+      <DependentUpon>ucAdmin_Students.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucAdmin_Teachers.resx">
+      <DependentUpon>ucAdmin_Teachers.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucProfile.resx">
+      <DependentUpon>ucProfile.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucStudentDashboard.resx">
+      <DependentUpon>ucStudentDashboard.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucStudent_Courses.resx">
+      <DependentUpon>ucStudent_Courses.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucStudent_Finance.resx">
+      <DependentUpon>ucStudent_Finance.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucStudent_Progress.resx">
+      <DependentUpon>ucStudent_Progress.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucTeacherDashboard.resx">
+      <DependentUpon>ucTeacherDashboard.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucTeacher_Classes.resx">
+      <DependentUpon>ucTeacher_Classes.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucTeacher_Salary.resx">
+      <DependentUpon>ucTeacher_Salary.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

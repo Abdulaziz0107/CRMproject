@@ -1,5 +1,17 @@
 #pragma once
-#include "ucDashboard.h"
+#include "ucAdminDashboard.h"
+#include "ucTeacherDashboard.h"
+#include "ucStudentDashboard.h"
+#include "ucAdmin_Teachers.h"
+#include "ucAdmin_Students.h"
+#include "ucAdmin_Groups.h"
+#include "ucAdmin_Finance.h"
+#include "ucTeacher_Classes.h"
+#include "ucTeacher_Salary.h"
+#include "ucStudent_Courses.h"
+#include "ucStudent_Progress.h"
+#include "ucStudent_Finance.h"
+#include "ucProfile.h"
 namespace CRMproject {
 
     using namespace System;
@@ -7,6 +19,7 @@ namespace CRMproject {
     using namespace System::Collections;
     using namespace System::Windows::Forms;
     using namespace System::Data;
+    using namespace System::Data::SqlClient;
     using namespace System::Drawing;
 
     /// <summary>
@@ -25,7 +38,26 @@ namespace CRMproject {
     public:
         Form^ form1;
         String^ currentRole;
-    private: System::Windows::Forms::Button^ exitBtn;
+    private: System::Windows::Forms::Button^ btnDashboard;
+    private: System::Windows::Forms::Button^ btnTeachers;
+    private: System::Windows::Forms::Button^ btnStudents;
+    private: System::Windows::Forms::Button^ btnGroups;
+    private: System::Windows::Forms::Button^ btnFinance;
+    private: System::Windows::Forms::Button^ btnMyGroup;
+    private: System::Windows::Forms::Button^ btnTeacherStat;
+    private: System::Windows::Forms::Button^ btnMyCourse;
+    private: System::Windows::Forms::Button^ btnAttend;
+
+    private: System::Windows::Forms::Button^ btnPayHistory;
+    private: System::Windows::Forms::Button^ btnProfile;
+
+    public:
+
+    private: System::Windows::Forms::Button^ btnExit;
+    private: System::Windows::Forms::Label^ lbl_time;
+
+
+    private: System::Windows::Forms::Label^ label3;
     public:
         String^ currentUser;
     public:
@@ -41,104 +73,27 @@ namespace CRMproject {
         }
     private:
         void AddUserControl(System::Windows::Forms::UserControl^ userControl) {
-            userControl->Dock = System::Windows::Forms::DockStyle::Fill; // Dock: Fill
             mainPanel->Controls->Clear(); // clears before adding
+            userControl->Dock = System::Windows::Forms::DockStyle::Fill; // Dock: Fill
             mainPanel->Controls->Add(userControl); // adds userControl
             mainPanel->BringToFront(); // z-index = 1
         }
-    private: System::Windows::Forms::FlowLayoutPanel^ flowLayoutPanel1;
-    private: System::Windows::Forms::Panel^ header;
-    public:
-
-    private: System::Windows::Forms::Panel^ mainPanel;
-
-
-
-
-
-
-
-
-
-
-    private: System::Windows::Forms::Label^ label6;
-    private: System::Windows::Forms::Label^ lblRole;
-
-    private: System::Windows::Forms::Label^ label1;
-
-    private: System::Windows::Forms::PictureBox^ pictureBox1;
-    private: System::Windows::Forms::Label^ label2;
-    private: System::Windows::Forms::PictureBox^ pictureBox2;
-    private: System::Windows::Forms::Label^ coins_balance;
-    private: System::Windows::Forms::Label^ label3;
-    private: System::Windows::Forms::PictureBox^ pictureBox3;
-
-
-    private: System::Windows::Forms::Label^ lblUser;
-
-
-
-
-
-
-    public:
-
-
-
-
-    
-    private: System::Windows::Forms::Button^ btnAdminDashb;
-    private: System::Windows::Forms::Button^ btnAdminTeachers;
-    private: System::Windows::Forms::Button^ btnAdminStudents;
-    private: System::Windows::Forms::Button^ btnAdminGroups;
-    private: System::Windows::Forms::Button^ btnAdminStat;
-    private: System::Windows::Forms::Button^ btnTeacherDash;
-
-    private: System::Windows::Forms::Button^ btnTeacherGroup;
-
-    private: System::Windows::Forms::Button^ btnTeacherSubject;
-
-    private: System::Windows::Forms::Button^ btnTeacherSalary;
-
-    private: System::Windows::Forms::Button^ btnStudentDash;
-    private: System::Windows::Forms::Button^ btnStudentCourses;
-    private: System::Windows::Forms::Button^ btnStudentGrList;
-    private: System::Windows::Forms::Button^ btnStudentTasks;
-    private: System::Windows::Forms::Button^ btnStudentLearning;
-
-    public:
-
-    public:
-
-    public:
-
-    private: System::Windows::Forms::Button^ btnProfile;
-        
     private:
-        void setupMenus() { // btn - w: 190, h: 80
-            btnProfile->Visible = true;
+        void setupMenus() {
             if (currentRole == "Menejer") {
-                btnAdminDashb->Visible = true;
-                btnAdminTeachers->Visible = true;
-                btnAdminStudents->Visible = true;
-                btnAdminGroups->Visible = true;
-                btnAdminStat->Visible = true;
+                btnTeachers->Visible = true;
+                btnStudents->Visible = true;
+                btnGroups->Visible = true;
+                btnFinance->Visible = true;
             }
             else if (currentRole == "O'qituvchi") {
-                btnTeacherDash->Visible = true;
-                btnTeacherGroup->Visible = true;
-                btnTeacherSubject->Visible = true;
-                btnTeacherSalary->Visible = true;
+                btnMyGroup->Visible = true;
+                btnTeacherStat->Visible = true;
             }
             else if (currentRole == "Student") {
-                label3->Visible = true;
-                pictureBox3->Visible = true;
-                coins_balance->Visible = true;
-                btnStudentDash->Visible = true;
-                btnStudentCourses->Visible = true;
-                btnStudentGrList->Visible = true;
-                btnStudentLearning->Visible = true;
-                btnStudentTasks->Visible = true;
+                btnMyCourse->Visible = true;
+                btnAttend->Visible = true;
+                btnPayHistory->Visible = true;
             }
         }
     private:
@@ -146,7 +101,7 @@ namespace CRMproject {
             for each (Control ^ ctrl in flowLayoutPanel1->Controls) {
                 if (ctrl->GetType() == System::Windows::Forms::Button::typeid) {
                     Button^ btn = safe_cast<Button^>(ctrl);
-                    btn->Size = System::Drawing::Size(143, 51);
+                    btn->Size = System::Drawing::Size(143, 51); // 143; 51
                     btn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                         static_cast<System::Byte>(204)));
                     btn->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
@@ -154,6 +109,26 @@ namespace CRMproject {
                 }
             }
         }
+    private: System::Windows::Forms::FlowLayoutPanel^ flowLayoutPanel1;
+    private: System::Windows::Forms::Panel^ header;
+    public:
+    private: System::Windows::Forms::Panel^ mainPanel;
+    private: System::Windows::Forms::Label^ bolim_nomi;
+
+    private: System::Windows::Forms::Label^ lblRole;
+    private: System::Windows::Forms::Label^ label1;
+    private: System::Windows::Forms::PictureBox^ pictureBox1;
+    private: System::Windows::Forms::Label^ label2;
+    private: System::Windows::Forms::PictureBox^ pictureBox2;
+
+
+
+    private: System::Windows::Forms::Label^ lblUser;
+
+    public:
+
+
+        
     protected:
         /// <summary>
         /// Освободить все используемые ресурсы.
@@ -181,37 +156,31 @@ namespace CRMproject {
         {
             System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(Dashboard::typeid));
             this->flowLayoutPanel1 = (gcnew System::Windows::Forms::FlowLayoutPanel());
-            this->btnAdminDashb = (gcnew System::Windows::Forms::Button());
-            this->btnAdminTeachers = (gcnew System::Windows::Forms::Button());
-            this->btnAdminStudents = (gcnew System::Windows::Forms::Button());
-            this->btnAdminGroups = (gcnew System::Windows::Forms::Button());
-            this->btnAdminStat = (gcnew System::Windows::Forms::Button());
-            this->btnTeacherDash = (gcnew System::Windows::Forms::Button());
-            this->btnTeacherGroup = (gcnew System::Windows::Forms::Button());
-            this->btnTeacherSubject = (gcnew System::Windows::Forms::Button());
-            this->btnTeacherSalary = (gcnew System::Windows::Forms::Button());
-            this->btnStudentDash = (gcnew System::Windows::Forms::Button());
-            this->btnStudentCourses = (gcnew System::Windows::Forms::Button());
-            this->btnStudentGrList = (gcnew System::Windows::Forms::Button());
-            this->btnStudentTasks = (gcnew System::Windows::Forms::Button());
-            this->btnStudentLearning = (gcnew System::Windows::Forms::Button());
+            this->btnDashboard = (gcnew System::Windows::Forms::Button());
+            this->btnTeachers = (gcnew System::Windows::Forms::Button());
+            this->btnStudents = (gcnew System::Windows::Forms::Button());
+            this->btnGroups = (gcnew System::Windows::Forms::Button());
+            this->btnFinance = (gcnew System::Windows::Forms::Button());
+            this->btnMyGroup = (gcnew System::Windows::Forms::Button());
+            this->btnTeacherStat = (gcnew System::Windows::Forms::Button());
+            this->btnMyCourse = (gcnew System::Windows::Forms::Button());
+            this->btnAttend = (gcnew System::Windows::Forms::Button());
+            this->btnPayHistory = (gcnew System::Windows::Forms::Button());
             this->btnProfile = (gcnew System::Windows::Forms::Button());
-            this->exitBtn = (gcnew System::Windows::Forms::Button());
+            this->btnExit = (gcnew System::Windows::Forms::Button());
             this->header = (gcnew System::Windows::Forms::Panel());
-            this->lblUser = (gcnew System::Windows::Forms::Label());
-            this->coins_balance = (gcnew System::Windows::Forms::Label());
+            this->lbl_time = (gcnew System::Windows::Forms::Label());
             this->label3 = (gcnew System::Windows::Forms::Label());
+            this->lblUser = (gcnew System::Windows::Forms::Label());
             this->label2 = (gcnew System::Windows::Forms::Label());
-            this->pictureBox3 = (gcnew System::Windows::Forms::PictureBox());
             this->pictureBox2 = (gcnew System::Windows::Forms::PictureBox());
             this->lblRole = (gcnew System::Windows::Forms::Label());
             this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
-            this->label6 = (gcnew System::Windows::Forms::Label());
+            this->bolim_nomi = (gcnew System::Windows::Forms::Label());
             this->label1 = (gcnew System::Windows::Forms::Label());
             this->mainPanel = (gcnew System::Windows::Forms::Panel());
             this->flowLayoutPanel1->SuspendLayout();
             this->header->SuspendLayout();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox3))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
             this->SuspendLayout();
@@ -220,22 +189,18 @@ namespace CRMproject {
             // 
             this->flowLayoutPanel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
                 static_cast<System::Int32>(static_cast<System::Byte>(37)));
-            this->flowLayoutPanel1->Controls->Add(this->btnAdminDashb);
-            this->flowLayoutPanel1->Controls->Add(this->btnAdminTeachers);
-            this->flowLayoutPanel1->Controls->Add(this->btnAdminStudents);
-            this->flowLayoutPanel1->Controls->Add(this->btnAdminGroups);
-            this->flowLayoutPanel1->Controls->Add(this->btnAdminStat);
-            this->flowLayoutPanel1->Controls->Add(this->btnTeacherDash);
-            this->flowLayoutPanel1->Controls->Add(this->btnTeacherGroup);
-            this->flowLayoutPanel1->Controls->Add(this->btnTeacherSubject);
-            this->flowLayoutPanel1->Controls->Add(this->btnTeacherSalary);
-            this->flowLayoutPanel1->Controls->Add(this->btnStudentDash);
-            this->flowLayoutPanel1->Controls->Add(this->btnStudentCourses);
-            this->flowLayoutPanel1->Controls->Add(this->btnStudentGrList);
-            this->flowLayoutPanel1->Controls->Add(this->btnStudentTasks);
-            this->flowLayoutPanel1->Controls->Add(this->btnStudentLearning);
+            this->flowLayoutPanel1->Controls->Add(this->btnDashboard);
+            this->flowLayoutPanel1->Controls->Add(this->btnTeachers);
+            this->flowLayoutPanel1->Controls->Add(this->btnStudents);
+            this->flowLayoutPanel1->Controls->Add(this->btnGroups);
+            this->flowLayoutPanel1->Controls->Add(this->btnFinance);
+            this->flowLayoutPanel1->Controls->Add(this->btnMyGroup);
+            this->flowLayoutPanel1->Controls->Add(this->btnTeacherStat);
+            this->flowLayoutPanel1->Controls->Add(this->btnMyCourse);
+            this->flowLayoutPanel1->Controls->Add(this->btnAttend);
+            this->flowLayoutPanel1->Controls->Add(this->btnPayHistory);
             this->flowLayoutPanel1->Controls->Add(this->btnProfile);
-            this->flowLayoutPanel1->Controls->Add(this->exitBtn);
+            this->flowLayoutPanel1->Controls->Add(this->btnExit);
             this->flowLayoutPanel1->Dock = System::Windows::Forms::DockStyle::Left;
             this->flowLayoutPanel1->FlowDirection = System::Windows::Forms::FlowDirection::TopDown;
             this->flowLayoutPanel1->Location = System::Drawing::Point(0, 81);
@@ -244,313 +209,234 @@ namespace CRMproject {
             this->flowLayoutPanel1->Size = System::Drawing::Size(146, 515);
             this->flowLayoutPanel1->TabIndex = 0;
             // 
-            // btnAdminDashb
+            // btnDashboard
             // 
-            this->btnAdminDashb->BackColor = System::Drawing::Color::Transparent;
-            this->btnAdminDashb->FlatAppearance->BorderSize = 0;
-            this->btnAdminDashb->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnDashboard->BackColor = System::Drawing::Color::Transparent;
+            this->btnDashboard->FlatAppearance->BorderSize = 0;
+            this->btnDashboard->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnAdminDashb->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnDashboard->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnAdminDashb->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnAdminDashb->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnDashboard->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnDashboard->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnAdminDashb->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->btnDashboard->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAdminDashb->Location = System::Drawing::Point(2, 2);
-            this->btnAdminDashb->Margin = System::Windows::Forms::Padding(2);
-            this->btnAdminDashb->Name = L"btnAdminDashb";
-            this->btnAdminDashb->Size = System::Drawing::Size(59, 21);
-            this->btnAdminDashb->TabIndex = 0;
-            this->btnAdminDashb->Text = L"Dashboard";
-            this->btnAdminDashb->UseVisualStyleBackColor = false;
-            this->btnAdminDashb->Visible = false;
+            this->btnDashboard->Location = System::Drawing::Point(2, 2);
+            this->btnDashboard->Margin = System::Windows::Forms::Padding(2);
+            this->btnDashboard->Name = L"btnDashboard";
+            this->btnDashboard->Size = System::Drawing::Size(140, 32);
+            this->btnDashboard->TabIndex = 19;
+            this->btnDashboard->Text = L"Dashboard";
+            this->btnDashboard->UseVisualStyleBackColor = false;
+            this->btnDashboard->Click += gcnew System::EventHandler(this, &Dashboard::btnDashboard_Click);
             // 
-            // btnAdminTeachers
+            // btnTeachers
             // 
-            this->btnAdminTeachers->BackColor = System::Drawing::Color::Transparent;
-            this->btnAdminTeachers->FlatAppearance->BorderSize = 0;
-            this->btnAdminTeachers->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnTeachers->BackColor = System::Drawing::Color::Transparent;
+            this->btnTeachers->FlatAppearance->BorderSize = 0;
+            this->btnTeachers->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnAdminTeachers->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnTeachers->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnAdminTeachers->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnAdminTeachers->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnTeachers->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnTeachers->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnAdminTeachers->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAdminTeachers->Location = System::Drawing::Point(2, 27);
-            this->btnAdminTeachers->Margin = System::Windows::Forms::Padding(2);
-            this->btnAdminTeachers->Name = L"btnAdminTeachers";
-            this->btnAdminTeachers->Size = System::Drawing::Size(59, 21);
-            this->btnAdminTeachers->TabIndex = 1;
-            this->btnAdminTeachers->Text = L"O\'qituvchilar";
-            this->btnAdminTeachers->UseVisualStyleBackColor = false;
-            this->btnAdminTeachers->Visible = false;
-            // 
-            // btnAdminStudents
-            // 
-            this->btnAdminStudents->BackColor = System::Drawing::Color::Transparent;
-            this->btnAdminStudents->FlatAppearance->BorderSize = 0;
-            this->btnAdminStudents->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnAdminStudents->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
-                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnAdminStudents->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnAdminStudents->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnAdminStudents->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAdminStudents->Location = System::Drawing::Point(2, 52);
-            this->btnAdminStudents->Margin = System::Windows::Forms::Padding(2);
-            this->btnAdminStudents->Name = L"btnAdminStudents";
-            this->btnAdminStudents->Size = System::Drawing::Size(59, 21);
-            this->btnAdminStudents->TabIndex = 2;
-            this->btnAdminStudents->Text = L"O\'quvchilar";
-            this->btnAdminStudents->UseVisualStyleBackColor = false;
-            this->btnAdminStudents->Visible = false;
-            // 
-            // btnAdminGroups
-            // 
-            this->btnAdminGroups->BackColor = System::Drawing::Color::Transparent;
-            this->btnAdminGroups->FlatAppearance->BorderSize = 0;
-            this->btnAdminGroups->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnAdminGroups->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
-                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnAdminGroups->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnAdminGroups->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnAdminGroups->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->btnTeachers->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAdminGroups->Location = System::Drawing::Point(2, 77);
-            this->btnAdminGroups->Margin = System::Windows::Forms::Padding(2);
-            this->btnAdminGroups->Name = L"btnAdminGroups";
-            this->btnAdminGroups->Size = System::Drawing::Size(59, 21);
-            this->btnAdminGroups->TabIndex = 3;
-            this->btnAdminGroups->Text = L"Guruhlar";
-            this->btnAdminGroups->UseVisualStyleBackColor = false;
-            this->btnAdminGroups->Visible = false;
+            this->btnTeachers->Location = System::Drawing::Point(2, 38);
+            this->btnTeachers->Margin = System::Windows::Forms::Padding(2);
+            this->btnTeachers->Name = L"btnTeachers";
+            this->btnTeachers->Size = System::Drawing::Size(140, 32);
+            this->btnTeachers->TabIndex = 19;
+            this->btnTeachers->Text = L"O\'qituvchilar";
+            this->btnTeachers->UseVisualStyleBackColor = false;
+            this->btnTeachers->Visible = false;
+            this->btnTeachers->Click += gcnew System::EventHandler(this, &Dashboard::btnTeachers_Click);
             // 
-            // btnAdminStat
+            // btnStudents
             // 
-            this->btnAdminStat->BackColor = System::Drawing::Color::Transparent;
-            this->btnAdminStat->FlatAppearance->BorderSize = 0;
-            this->btnAdminStat->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnStudents->BackColor = System::Drawing::Color::Transparent;
+            this->btnStudents->FlatAppearance->BorderSize = 0;
+            this->btnStudents->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnAdminStat->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnStudents->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnAdminStat->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnAdminStat->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnStudents->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnStudents->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnAdminStat->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->btnStudents->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAdminStat->Location = System::Drawing::Point(2, 102);
-            this->btnAdminStat->Margin = System::Windows::Forms::Padding(2);
-            this->btnAdminStat->Name = L"btnAdminStat";
-            this->btnAdminStat->Size = System::Drawing::Size(59, 21);
-            this->btnAdminStat->TabIndex = 4;
-            this->btnAdminStat->Text = L"Statistika";
-            this->btnAdminStat->UseVisualStyleBackColor = false;
-            this->btnAdminStat->Visible = false;
+            this->btnStudents->Location = System::Drawing::Point(2, 74);
+            this->btnStudents->Margin = System::Windows::Forms::Padding(2);
+            this->btnStudents->Name = L"btnStudents";
+            this->btnStudents->Size = System::Drawing::Size(140, 32);
+            this->btnStudents->TabIndex = 19;
+            this->btnStudents->Text = L"O\'quvchilar";
+            this->btnStudents->UseVisualStyleBackColor = false;
+            this->btnStudents->Visible = false;
+            this->btnStudents->Click += gcnew System::EventHandler(this, &Dashboard::btnStudents_Click);
             // 
-            // btnTeacherDash
+            // btnGroups
             // 
-            this->btnTeacherDash->BackColor = System::Drawing::Color::Transparent;
-            this->btnTeacherDash->FlatAppearance->BorderSize = 0;
-            this->btnTeacherDash->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnGroups->BackColor = System::Drawing::Color::Transparent;
+            this->btnGroups->FlatAppearance->BorderSize = 0;
+            this->btnGroups->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnTeacherDash->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnGroups->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnTeacherDash->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnTeacherDash->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnGroups->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnGroups->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnTeacherDash->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->btnGroups->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnTeacherDash->Location = System::Drawing::Point(2, 127);
-            this->btnTeacherDash->Margin = System::Windows::Forms::Padding(2);
-            this->btnTeacherDash->Name = L"btnTeacherDash";
-            this->btnTeacherDash->Size = System::Drawing::Size(59, 21);
-            this->btnTeacherDash->TabIndex = 5;
-            this->btnTeacherDash->Text = L"Dashboard";
-            this->btnTeacherDash->UseVisualStyleBackColor = false;
-            this->btnTeacherDash->Visible = false;
+            this->btnGroups->Location = System::Drawing::Point(2, 110);
+            this->btnGroups->Margin = System::Windows::Forms::Padding(2);
+            this->btnGroups->Name = L"btnGroups";
+            this->btnGroups->Size = System::Drawing::Size(140, 32);
+            this->btnGroups->TabIndex = 19;
+            this->btnGroups->Text = L"Guruhlar";
+            this->btnGroups->UseVisualStyleBackColor = false;
+            this->btnGroups->Visible = false;
+            this->btnGroups->Click += gcnew System::EventHandler(this, &Dashboard::btnGroups_Click);
             // 
-            // btnTeacherGroup
+            // btnFinance
             // 
-            this->btnTeacherGroup->BackColor = System::Drawing::Color::Transparent;
-            this->btnTeacherGroup->FlatAppearance->BorderSize = 0;
-            this->btnTeacherGroup->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnFinance->BackColor = System::Drawing::Color::Transparent;
+            this->btnFinance->FlatAppearance->BorderSize = 0;
+            this->btnFinance->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnTeacherGroup->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnFinance->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnTeacherGroup->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnTeacherGroup->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnFinance->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnFinance->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnTeacherGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->btnFinance->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnTeacherGroup->Location = System::Drawing::Point(2, 152);
-            this->btnTeacherGroup->Margin = System::Windows::Forms::Padding(2);
-            this->btnTeacherGroup->Name = L"btnTeacherGroup";
-            this->btnTeacherGroup->Size = System::Drawing::Size(59, 21);
-            this->btnTeacherGroup->TabIndex = 6;
-            this->btnTeacherGroup->Text = L"Mening Guruhim";
-            this->btnTeacherGroup->UseVisualStyleBackColor = false;
-            this->btnTeacherGroup->Visible = false;
+            this->btnFinance->Location = System::Drawing::Point(2, 146);
+            this->btnFinance->Margin = System::Windows::Forms::Padding(2);
+            this->btnFinance->Name = L"btnFinance";
+            this->btnFinance->Size = System::Drawing::Size(140, 32);
+            this->btnFinance->TabIndex = 19;
+            this->btnFinance->Text = L"Moliya";
+            this->btnFinance->UseVisualStyleBackColor = false;
+            this->btnFinance->Visible = false;
+            this->btnFinance->Click += gcnew System::EventHandler(this, &Dashboard::btnFinance_Click);
             // 
-            // btnTeacherSubject
+            // btnMyGroup
             // 
-            this->btnTeacherSubject->BackColor = System::Drawing::Color::Transparent;
-            this->btnTeacherSubject->FlatAppearance->BorderSize = 0;
-            this->btnTeacherSubject->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnMyGroup->BackColor = System::Drawing::Color::Transparent;
+            this->btnMyGroup->FlatAppearance->BorderSize = 0;
+            this->btnMyGroup->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnTeacherSubject->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnMyGroup->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnTeacherSubject->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnTeacherSubject->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnMyGroup->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnMyGroup->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnTeacherSubject->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnTeacherSubject->Location = System::Drawing::Point(2, 177);
-            this->btnTeacherSubject->Margin = System::Windows::Forms::Padding(2);
-            this->btnTeacherSubject->Name = L"btnTeacherSubject";
-            this->btnTeacherSubject->Size = System::Drawing::Size(59, 21);
-            this->btnTeacherSubject->TabIndex = 7;
-            this->btnTeacherSubject->Text = L"Mening fanim";
-            this->btnTeacherSubject->UseVisualStyleBackColor = false;
-            this->btnTeacherSubject->Visible = false;
-            // 
-            // btnTeacherSalary
-            // 
-            this->btnTeacherSalary->BackColor = System::Drawing::Color::Transparent;
-            this->btnTeacherSalary->FlatAppearance->BorderSize = 0;
-            this->btnTeacherSalary->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnTeacherSalary->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
-                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnTeacherSalary->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnTeacherSalary->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnTeacherSalary->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnTeacherSalary->Location = System::Drawing::Point(2, 202);
-            this->btnTeacherSalary->Margin = System::Windows::Forms::Padding(2);
-            this->btnTeacherSalary->Name = L"btnTeacherSalary";
-            this->btnTeacherSalary->Size = System::Drawing::Size(59, 21);
-            this->btnTeacherSalary->TabIndex = 8;
-            this->btnTeacherSalary->Text = L"Hisob";
-            this->btnTeacherSalary->UseVisualStyleBackColor = false;
-            this->btnTeacherSalary->Visible = false;
-            // 
-            // btnStudentDash
-            // 
-            this->btnStudentDash->BackColor = System::Drawing::Color::Transparent;
-            this->btnStudentDash->FlatAppearance->BorderSize = 0;
-            this->btnStudentDash->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnStudentDash->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
-                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnStudentDash->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnStudentDash->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnStudentDash->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->btnMyGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnStudentDash->Location = System::Drawing::Point(2, 227);
-            this->btnStudentDash->Margin = System::Windows::Forms::Padding(2);
-            this->btnStudentDash->Name = L"btnStudentDash";
-            this->btnStudentDash->Size = System::Drawing::Size(59, 21);
-            this->btnStudentDash->TabIndex = 9;
-            this->btnStudentDash->Text = L"Dashboard";
-            this->btnStudentDash->UseVisualStyleBackColor = false;
-            this->btnStudentDash->Visible = false;
+            this->btnMyGroup->Location = System::Drawing::Point(2, 182);
+            this->btnMyGroup->Margin = System::Windows::Forms::Padding(2);
+            this->btnMyGroup->Name = L"btnMyGroup";
+            this->btnMyGroup->Size = System::Drawing::Size(140, 32);
+            this->btnMyGroup->TabIndex = 19;
+            this->btnMyGroup->Text = L"Guruhlarim";
+            this->btnMyGroup->UseVisualStyleBackColor = false;
+            this->btnMyGroup->Visible = false;
+            this->btnMyGroup->Click += gcnew System::EventHandler(this, &Dashboard::btnMyGroup_Click);
             // 
-            // btnStudentCourses
+            // btnTeacherStat
             // 
-            this->btnStudentCourses->BackColor = System::Drawing::Color::Transparent;
-            this->btnStudentCourses->FlatAppearance->BorderSize = 0;
-            this->btnStudentCourses->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnTeacherStat->BackColor = System::Drawing::Color::Transparent;
+            this->btnTeacherStat->FlatAppearance->BorderSize = 0;
+            this->btnTeacherStat->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnStudentCourses->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnTeacherStat->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnStudentCourses->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnStudentCourses->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnTeacherStat->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnTeacherStat->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnStudentCourses->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnStudentCourses->Location = System::Drawing::Point(2, 252);
-            this->btnStudentCourses->Margin = System::Windows::Forms::Padding(2);
-            this->btnStudentCourses->Name = L"btnStudentCourses";
-            this->btnStudentCourses->Size = System::Drawing::Size(59, 21);
-            this->btnStudentCourses->TabIndex = 10;
-            this->btnStudentCourses->Text = L"Kurslarim";
-            this->btnStudentCourses->UseVisualStyleBackColor = false;
-            this->btnStudentCourses->Visible = false;
-            // 
-            // btnStudentGrList
-            // 
-            this->btnStudentGrList->BackColor = System::Drawing::Color::Transparent;
-            this->btnStudentGrList->FlatAppearance->BorderSize = 0;
-            this->btnStudentGrList->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnStudentGrList->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
-                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnStudentGrList->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnStudentGrList->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnStudentGrList->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnStudentGrList->Location = System::Drawing::Point(2, 277);
-            this->btnStudentGrList->Margin = System::Windows::Forms::Padding(2);
-            this->btnStudentGrList->Name = L"btnStudentGrList";
-            this->btnStudentGrList->Size = System::Drawing::Size(59, 21);
-            this->btnStudentGrList->TabIndex = 11;
-            this->btnStudentGrList->Text = L"Guruh ro\'yxati";
-            this->btnStudentGrList->UseVisualStyleBackColor = false;
-            this->btnStudentGrList->Visible = false;
-            // 
-            // btnStudentTasks
-            // 
-            this->btnStudentTasks->BackColor = System::Drawing::Color::Transparent;
-            this->btnStudentTasks->FlatAppearance->BorderSize = 0;
-            this->btnStudentTasks->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnStudentTasks->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
-                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnStudentTasks->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnStudentTasks->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnStudentTasks->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->btnTeacherStat->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnStudentTasks->Location = System::Drawing::Point(2, 302);
-            this->btnStudentTasks->Margin = System::Windows::Forms::Padding(2);
-            this->btnStudentTasks->Name = L"btnStudentTasks";
-            this->btnStudentTasks->Size = System::Drawing::Size(59, 21);
-            this->btnStudentTasks->TabIndex = 12;
-            this->btnStudentTasks->Text = L"Vazifalar";
-            this->btnStudentTasks->UseVisualStyleBackColor = false;
-            this->btnStudentTasks->Visible = false;
+            this->btnTeacherStat->Location = System::Drawing::Point(2, 218);
+            this->btnTeacherStat->Margin = System::Windows::Forms::Padding(2);
+            this->btnTeacherStat->Name = L"btnTeacherStat";
+            this->btnTeacherStat->Size = System::Drawing::Size(140, 32);
+            this->btnTeacherStat->TabIndex = 19;
+            this->btnTeacherStat->Text = L"Statistika";
+            this->btnTeacherStat->UseVisualStyleBackColor = false;
+            this->btnTeacherStat->Visible = false;
+            this->btnTeacherStat->Click += gcnew System::EventHandler(this, &Dashboard::btnTeacherStat_Click);
             // 
-            // btnStudentLearning
+            // btnMyCourse
             // 
-            this->btnStudentLearning->BackColor = System::Drawing::Color::Transparent;
-            this->btnStudentLearning->FlatAppearance->BorderSize = 0;
-            this->btnStudentLearning->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnMyCourse->BackColor = System::Drawing::Color::Transparent;
+            this->btnMyCourse->FlatAppearance->BorderSize = 0;
+            this->btnMyCourse->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->btnStudentLearning->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnMyCourse->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->btnStudentLearning->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnStudentLearning->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnMyCourse->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnMyCourse->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnStudentLearning->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnStudentLearning->Location = System::Drawing::Point(2, 327);
-            this->btnStudentLearning->Margin = System::Windows::Forms::Padding(2);
-            this->btnStudentLearning->Name = L"btnStudentLearning";
-            this->btnStudentLearning->Size = System::Drawing::Size(59, 21);
-            this->btnStudentLearning->TabIndex = 13;
-            this->btnStudentLearning->Text = L"O\'zlashtirish";
-            this->btnStudentLearning->UseVisualStyleBackColor = false;
-            this->btnStudentLearning->Visible = false;
+            this->btnMyCourse->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->btnMyCourse->Location = System::Drawing::Point(2, 254);
+            this->btnMyCourse->Margin = System::Windows::Forms::Padding(2);
+            this->btnMyCourse->Name = L"btnMyCourse";
+            this->btnMyCourse->Size = System::Drawing::Size(140, 32);
+            this->btnMyCourse->TabIndex = 19;
+            this->btnMyCourse->Text = L"Kurslarim";
+            this->btnMyCourse->UseVisualStyleBackColor = false;
+            this->btnMyCourse->Visible = false;
+            this->btnMyCourse->Click += gcnew System::EventHandler(this, &Dashboard::btnMyCourse_Click);
+            // 
+            // btnAttend
+            // 
+            this->btnAttend->BackColor = System::Drawing::Color::Transparent;
+            this->btnAttend->FlatAppearance->BorderSize = 0;
+            this->btnAttend->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+            this->btnAttend->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
+            this->btnAttend->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnAttend->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(204)));
+            this->btnAttend->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->btnAttend->Location = System::Drawing::Point(2, 290);
+            this->btnAttend->Margin = System::Windows::Forms::Padding(2);
+            this->btnAttend->Name = L"btnAttend";
+            this->btnAttend->Size = System::Drawing::Size(140, 32);
+            this->btnAttend->TabIndex = 19;
+            this->btnAttend->Text = L"O\'zlashtirish";
+            this->btnAttend->UseVisualStyleBackColor = false;
+            this->btnAttend->Visible = false;
+            this->btnAttend->Click += gcnew System::EventHandler(this, &Dashboard::btnAttend_Click);
+            // 
+            // btnPayHistory
+            // 
+            this->btnPayHistory->BackColor = System::Drawing::Color::Transparent;
+            this->btnPayHistory->FlatAppearance->BorderSize = 0;
+            this->btnPayHistory->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+            this->btnPayHistory->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
+            this->btnPayHistory->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnPayHistory->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(204)));
+            this->btnPayHistory->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->btnPayHistory->Location = System::Drawing::Point(2, 326);
+            this->btnPayHistory->Margin = System::Windows::Forms::Padding(2);
+            this->btnPayHistory->Name = L"btnPayHistory";
+            this->btnPayHistory->Size = System::Drawing::Size(140, 32);
+            this->btnPayHistory->TabIndex = 19;
+            this->btnPayHistory->Text = L"To\'lov tarixi";
+            this->btnPayHistory->UseVisualStyleBackColor = false;
+            this->btnPayHistory->Visible = false;
+            this->btnPayHistory->Click += gcnew System::EventHandler(this, &Dashboard::btnPayHistory_Click);
             // 
             // btnProfile
             // 
@@ -561,54 +447,53 @@ namespace CRMproject {
             this->btnProfile->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
             this->btnProfile->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnProfile->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 8.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnProfile->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
             this->btnProfile->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnProfile->Location = System::Drawing::Point(2, 352);
+            this->btnProfile->Location = System::Drawing::Point(2, 362);
             this->btnProfile->Margin = System::Windows::Forms::Padding(2);
             this->btnProfile->Name = L"btnProfile";
-            this->btnProfile->Size = System::Drawing::Size(59, 21);
-            this->btnProfile->TabIndex = 14;
+            this->btnProfile->Size = System::Drawing::Size(140, 32);
+            this->btnProfile->TabIndex = 19;
             this->btnProfile->Text = L"Profil";
             this->btnProfile->UseVisualStyleBackColor = false;
-            this->btnProfile->Visible = false;
+            this->btnProfile->Click += gcnew System::EventHandler(this, &Dashboard::btnProfile_Click);
             // 
-            // exitBtn
+            // btnExit
             // 
-            this->exitBtn->BackColor = System::Drawing::Color::Transparent;
-            this->exitBtn->FlatAppearance->BorderSize = 0;
-            this->exitBtn->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            this->btnExit->BackColor = System::Drawing::Color::Transparent;
+            this->btnExit->FlatAppearance->BorderSize = 0;
+            this->btnExit->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->exitBtn->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            this->btnExit->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->exitBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->exitBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->btnExit->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnExit->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->exitBtn->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->btnExit->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->exitBtn->Location = System::Drawing::Point(2, 377);
-            this->exitBtn->Margin = System::Windows::Forms::Padding(2);
-            this->exitBtn->Name = L"exitBtn";
-            this->exitBtn->Size = System::Drawing::Size(143, 51);
-            this->exitBtn->TabIndex = 19;
-            this->exitBtn->Text = L"Chiqish";
-            this->exitBtn->UseVisualStyleBackColor = false;
-            this->exitBtn->Click += gcnew System::EventHandler(this, &Dashboard::exitBtn_Click_1);
+            this->btnExit->Location = System::Drawing::Point(2, 398);
+            this->btnExit->Margin = System::Windows::Forms::Padding(2);
+            this->btnExit->Name = L"btnExit";
+            this->btnExit->Size = System::Drawing::Size(140, 32);
+            this->btnExit->TabIndex = 19;
+            this->btnExit->Text = L"Chiqish";
+            this->btnExit->UseVisualStyleBackColor = false;
+            this->btnExit->Click += gcnew System::EventHandler(this, &Dashboard::btnExit_Click);
             // 
             // header
             // 
             this->header->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
                 static_cast<System::Int32>(static_cast<System::Byte>(37)));
-            this->header->Controls->Add(this->lblUser);
-            this->header->Controls->Add(this->coins_balance);
+            this->header->Controls->Add(this->lbl_time);
             this->header->Controls->Add(this->label3);
+            this->header->Controls->Add(this->lblUser);
             this->header->Controls->Add(this->label2);
-            this->header->Controls->Add(this->pictureBox3);
             this->header->Controls->Add(this->pictureBox2);
             this->header->Controls->Add(this->lblRole);
             this->header->Controls->Add(this->pictureBox1);
-            this->header->Controls->Add(this->label6);
+            this->header->Controls->Add(this->bolim_nomi);
             this->header->Controls->Add(this->label1);
             this->header->Dock = System::Windows::Forms::DockStyle::Top;
             this->header->Location = System::Drawing::Point(0, 0);
@@ -617,79 +502,64 @@ namespace CRMproject {
             this->header->Size = System::Drawing::Size(976, 81);
             this->header->TabIndex = 1;
             // 
-            // lblUser
+            // lbl_time
             // 
-            this->lblUser->AutoSize = true;
-            this->lblUser->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->lbl_time->AutoSize = true;
+            this->lbl_time->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->lblUser->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->lbl_time->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->lblUser->Location = System::Drawing::Point(729, 49);
-            this->lblUser->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
-            this->lblUser->Name = L"lblUser";
-            this->lblUser->Size = System::Drawing::Size(39, 24);
-            this->lblUser->TabIndex = 8;
-            this->lblUser->Text = L"Ism";
-            // 
-            // coins_balance
-            // 
-            this->coins_balance->AutoSize = true;
-            this->coins_balance->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->coins_balance->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->coins_balance->Location = System::Drawing::Point(560, 35);
-            this->coins_balance->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
-            this->coins_balance->Name = L"coins_balance";
-            this->coins_balance->Size = System::Drawing::Size(36, 20);
-            this->coins_balance->TabIndex = 7;
-            this->coins_balance->Text = L"999";
-            this->coins_balance->Visible = false;
+            this->lbl_time->Location = System::Drawing::Point(540, 30);
+            this->lbl_time->Name = L"lbl_time";
+            this->lbl_time->Size = System::Drawing::Size(64, 27);
+            this->lbl_time->TabIndex = 10;
+            this->lbl_time->Text = L"12:34";
             // 
             // label3
             // 
             this->label3->AutoSize = true;
-            this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
             this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label3->Location = System::Drawing::Point(460, 32);
-            this->label3->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+            this->label3->Location = System::Drawing::Point(426, 30);
             this->label3->Name = L"label3";
-            this->label3->Size = System::Drawing::Size(73, 24);
-            this->label3->TabIndex = 6;
-            this->label3->Text = L"Balans:";
-            this->label3->Visible = false;
+            this->label3->Size = System::Drawing::Size(120, 27);
+            this->label3->TabIndex = 9;
+            this->label3->Text = L"Xozir vaqt:";
+            // 
+            // lblUser
+            // 
+            this->lblUser->AutoSize = true;
+            this->lblUser->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(204)));
+            this->lblUser->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->lblUser->Location = System::Drawing::Point(715, 45);
+            this->lblUser->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+            this->lblUser->Name = L"lblUser";
+            this->lblUser->Size = System::Drawing::Size(45, 27);
+            this->lblUser->TabIndex = 8;
+            this->lblUser->Text = L"Ism";
             // 
             // label2
             // 
             this->label2->AutoSize = true;
+            this->label2->BackColor = System::Drawing::Color::Transparent;
             this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 20.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
             this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label2->Location = System::Drawing::Point(714, 8);
+            this->label2->Location = System::Drawing::Point(714, 10);
             this->label2->Name = L"label2";
             this->label2->Size = System::Drawing::Size(103, 35);
             this->label2->TabIndex = 5;
             this->label2->Text = L"Status:";
             // 
-            // pictureBox3
-            // 
-            this->pictureBox3->BackColor = System::Drawing::Color::Transparent;
-            this->pictureBox3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox3.Image")));
-            this->pictureBox3->Location = System::Drawing::Point(534, 33);
-            this->pictureBox3->Name = L"pictureBox3";
-            this->pictureBox3->Size = System::Drawing::Size(21, 23);
-            this->pictureBox3->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
-            this->pictureBox3->TabIndex = 4;
-            this->pictureBox3->TabStop = false;
-            this->pictureBox3->Visible = false;
-            // 
             // pictureBox2
             // 
             this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
-            this->pictureBox2->Location = System::Drawing::Point(824, 12);
+            this->pictureBox2->Location = System::Drawing::Point(818, 14);
             this->pictureBox2->Name = L"pictureBox2";
             this->pictureBox2->Size = System::Drawing::Size(32, 30);
             this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
@@ -702,7 +572,7 @@ namespace CRMproject {
             this->lblRole->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14, System::Drawing::FontStyle::Bold));
             this->lblRole->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->lblRole->Location = System::Drawing::Point(860, 15);
+            this->lblRole->Location = System::Drawing::Point(854, 17);
             this->lblRole->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
             this->lblRole->Name = L"lblRole";
             this->lblRole->Size = System::Drawing::Size(66, 24);
@@ -719,18 +589,18 @@ namespace CRMproject {
             this->pictureBox1->TabIndex = 3;
             this->pictureBox1->TabStop = false;
             // 
-            // label6
+            // bolim_nomi
             // 
-            this->label6->AutoSize = true;
-            this->label6->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 20, System::Drawing::FontStyle::Bold));
-            this->label6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            this->bolim_nomi->AutoSize = true;
+            this->bolim_nomi->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 20, System::Drawing::FontStyle::Bold));
+            this->bolim_nomi->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label6->Location = System::Drawing::Point(198, 23);
-            this->label6->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
-            this->label6->Name = L"label6";
-            this->label6->Size = System::Drawing::Size(147, 35);
-            this->label6->TabIndex = 1;
-            this->label6->Text = L"Dashboard";
+            this->bolim_nomi->Location = System::Drawing::Point(198, 23);
+            this->bolim_nomi->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+            this->bolim_nomi->Name = L"bolim_nomi";
+            this->bolim_nomi->Size = System::Drawing::Size(147, 35);
+            this->bolim_nomi->TabIndex = 1;
+            this->bolim_nomi->Text = L"Dashboard";
             // 
             // label1
             // 
@@ -774,7 +644,6 @@ namespace CRMproject {
             this->flowLayoutPanel1->ResumeLayout(false);
             this->header->ResumeLayout(false);
             this->header->PerformLayout();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox3))->EndInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->EndInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
             this->ResumeLayout(false);
@@ -782,11 +651,89 @@ namespace CRMproject {
         }
 #pragma endregion
     private: System::Void Dashboard_Load(System::Object^ sender, System::EventArgs^ e) {
-        ucDashboard^ uc = gcnew ucDashboard();
-        AddUserControl(uc);
+        if (currentRole == "Menejer") {
+            ucAdminDashboard^ adminDash = gcnew ucAdminDashboard();
+            AddUserControl(adminDash);
+        }
+        else if (currentRole == "O'qituvchi") {
+            ucTeacherDashboard^ teacherDash = gcnew ucTeacherDashboard();
+            AddUserControl(teacherDash);
+        }
+        else if (currentRole == "Student") {
+            ucStudentDashboard^ studentDash = gcnew ucStudentDashboard();
+            AddUserControl(studentDash);
+        }
+        lbl_time->Text = System::DateTime::Now.ToString("HH:mm");
     }
-private: System::Void exitBtn_Click_1(System::Object^ sender, System::EventArgs^ e) {
+
+private: System::Void btnExit_Click(System::Object^ sender, System::EventArgs^ e) {
     Application::Exit();
 }
+private: System::Void btnDashboard_Click(System::Object^ sender, System::EventArgs^ e) {
+    if (currentRole == "Menejer") {
+        ucAdminDashboard^ adminDash = gcnew ucAdminDashboard();
+        AddUserControl(adminDash);
+    }
+    else if (currentRole == "O'qituvchi") {
+        ucTeacherDashboard^ teacherDash = gcnew ucTeacherDashboard();
+        AddUserControl(teacherDash);
+    }
+    else if (currentRole == "Student") {
+        ucStudentDashboard^ studentDash = gcnew ucStudentDashboard();
+        AddUserControl(studentDash);
+    }
+    bolim_nomi->Text = btnDashboard->Text;
+}
+private: System::Void btnTeachers_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucAdmin_Teachers^ ucAdTeachers = gcnew ucAdmin_Teachers();
+    AddUserControl(ucAdTeachers);
+    bolim_nomi->Text = btnTeachers->Text;
+}
+private: System::Void btnStudents_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucAdmin_Students^ ucAdStudents = gcnew ucAdmin_Students();
+    AddUserControl(ucAdStudents);
+    bolim_nomi->Text = btnStudents->Text;
+}
+private: System::Void btnGroups_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucAdmin_Groups^ ucAdGroups = gcnew ucAdmin_Groups();
+    AddUserControl(ucAdGroups);
+    bolim_nomi->Text = btnGroups->Text;
+}
+private: System::Void btnFinance_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucAdmin_Finance^ ucAdFinance = gcnew ucAdmin_Finance();
+    AddUserControl(ucAdFinance);
+    bolim_nomi->Text = btnFinance->Text;
+}
+private: System::Void btnMyGroup_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucTeacher_Classes^ ucTchClasses = gcnew ucTeacher_Classes();
+    AddUserControl(ucTchClasses);
+    bolim_nomi->Text = btnMyGroup->Text;
+}
+private: System::Void btnTeacherStat_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucTeacher_Salary^ ucTchStat = gcnew ucTeacher_Salary();
+    AddUserControl(ucTchStat);
+    bolim_nomi->Text = btnTeacherStat->Text;
+}
+private: System::Void btnMyCourse_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucStudent_Courses^ ucStdCourses = gcnew ucStudent_Courses();
+    AddUserControl(ucStdCourses);
+    bolim_nomi->Text = btnMyCourse->Text;
+}
+private: System::Void btnAttend_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucStudent_Progress^ ucStdProg = gcnew ucStudent_Progress();
+    AddUserControl(ucStdProg);
+    bolim_nomi->Text = btnAttend->Text;
+}
+private: System::Void btnPayHistory_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucStudent_Finance^ ucStdPay = gcnew ucStudent_Finance();
+    AddUserControl(ucStdPay);
+    bolim_nomi->Text = btnPayHistory->Text;
+}
+private: System::Void btnProfile_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucProfile^ ucProf = gcnew ucProfile();
+    AddUserControl(ucProf);
+    bolim_nomi->Text = btnProfile->Text;
+}
+
 };
 }

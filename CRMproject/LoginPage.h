@@ -1,5 +1,4 @@
 #pragma once
-// SQL ulash: Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30
 #include "Dashboard.h"
 namespace CRMproject {
 
@@ -17,6 +16,7 @@ namespace CRMproject {
 	public ref class LoginPage : public System::Windows::Forms::Form
 	{
 	public:
+		String^ conn = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
 		LoginPage(void)
 		{
 			InitializeComponent();
@@ -24,7 +24,6 @@ namespace CRMproject {
 			//TODO: добавьте код конструктора
 			//
 		}
-// 1234567890987654321234567890987654321
 	protected:
 		/// <summary>
 		/// Освободить все используемые ресурсы.
@@ -59,6 +58,9 @@ namespace CRMproject {
 	private: System::Windows::Forms::ErrorProvider^ errorProvider1;
 	private: System::Windows::Forms::GroupBox^ roles;
 	private: System::Windows::Forms::RadioButton^ R_manager;
+	private: System::Windows::Forms::Label^ lbl_succes;
+
+
 	private: System::ComponentModel::IContainer^ components;
 
 	protected:
@@ -93,6 +95,7 @@ namespace CRMproject {
 			this->errorProvider1 = (gcnew System::Windows::Forms::ErrorProvider(this->components));
 			this->roles = (gcnew System::Windows::Forms::GroupBox());
 			this->R_manager = (gcnew System::Windows::Forms::RadioButton());
+			this->lbl_succes = (gcnew System::Windows::Forms::Label());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->show_password))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->hide_password))->BeginInit();
@@ -112,7 +115,7 @@ namespace CRMproject {
 			this->loginBtn->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->loginBtn->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->loginBtn->Location = System::Drawing::Point(450, 308);
+			this->loginBtn->Location = System::Drawing::Point(450, 311);
 			this->loginBtn->Margin = System::Windows::Forms::Padding(2);
 			this->loginBtn->Name = L"loginBtn";
 			this->loginBtn->Size = System::Drawing::Size(135, 31);
@@ -128,7 +131,7 @@ namespace CRMproject {
 			this->pictureBox2->Location = System::Drawing::Point(0, 0);
 			this->pictureBox2->Margin = System::Windows::Forms::Padding(2);
 			this->pictureBox2->Name = L"pictureBox2";
-			this->pictureBox2->Size = System::Drawing::Size(370, 374);
+			this->pictureBox2->Size = System::Drawing::Size(370, 370);
 			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox2->TabIndex = 5;
 			this->pictureBox2->TabStop = false;
@@ -217,7 +220,7 @@ namespace CRMproject {
 			this->R_teacher->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_teacher->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_teacher->Location = System::Drawing::Point(14, 11);
+			this->R_teacher->Location = System::Drawing::Point(85, 11);
 			this->R_teacher->Margin = System::Windows::Forms::Padding(2);
 			this->R_teacher->Name = L"R_teacher";
 			this->R_teacher->Size = System::Drawing::Size(80, 20);
@@ -235,7 +238,7 @@ namespace CRMproject {
 			this->R_student->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_student->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_student->Location = System::Drawing::Point(180, 11);
+			this->R_student->Location = System::Drawing::Point(173, 11);
 			this->R_student->Margin = System::Windows::Forms::Padding(2);
 			this->R_student->Name = L"R_student";
 			this->R_student->Size = System::Drawing::Size(67, 20);
@@ -290,7 +293,7 @@ namespace CRMproject {
 			this->roles->Controls->Add(this->R_teacher);
 			this->roles->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->roles->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->roles->Location = System::Drawing::Point(384, 246);
+			this->roles->Location = System::Drawing::Point(385, 246);
 			this->roles->Margin = System::Windows::Forms::Padding(2);
 			this->roles->Name = L"roles";
 			this->roles->Padding = System::Windows::Forms::Padding(2);
@@ -308,7 +311,7 @@ namespace CRMproject {
 			this->R_manager->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_manager->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_manager->Location = System::Drawing::Point(102, 11);
+			this->R_manager->Location = System::Drawing::Point(9, 11);
 			this->R_manager->Margin = System::Windows::Forms::Padding(2);
 			this->R_manager->Name = L"R_manager";
 			this->R_manager->Size = System::Drawing::Size(70, 20);
@@ -316,13 +319,28 @@ namespace CRMproject {
 			this->R_manager->Text = L"Menejer";
 			this->R_manager->UseVisualStyleBackColor = false;
 			// 
+			// lbl_succes
+			// 
+			this->lbl_succes->AutoSize = true;
+			this->lbl_succes->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->lbl_succes->ForeColor = System::Drawing::Color::Lime;
+			this->lbl_succes->Location = System::Drawing::Point(448, 288);
+			this->lbl_succes->Name = L"lbl_succes";
+			this->lbl_succes->Size = System::Drawing::Size(168, 18);
+			this->lbl_succes->TabIndex = 15;
+			this->lbl_succes->Text = L"Muvaffaqiyatli! Biroz kuting...";
+			this->lbl_succes->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			this->lbl_succes->Visible = false;
+			// 
 			// LoginPage
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->ClientSize = System::Drawing::Size(662, 374);
+			this->ClientSize = System::Drawing::Size(662, 370);
+			this->Controls->Add(this->lbl_succes);
 			this->Controls->Add(this->roles);
 			this->Controls->Add(this->hide_password);
 			this->Controls->Add(this->show_password);
@@ -336,8 +354,8 @@ namespace CRMproject {
 			this->Controls->Add(this->loginBtn);
 			this->Cursor = System::Windows::Forms::Cursors::Arrow;
 			this->Margin = System::Windows::Forms::Padding(2);
-			this->MaximumSize = System::Drawing::Size(678, 413);
-			this->MinimumSize = System::Drawing::Size(678, 413);
+			this->MaximumSize = System::Drawing::Size(678, 409);
+			this->MinimumSize = System::Drawing::Size(678, 409);
 			this->Name = L"LoginPage";
 			this->RightToLeft = System::Windows::Forms::RightToLeft::No;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
@@ -455,28 +473,32 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 	
 	String^ LoginText = log_input->Text;
 	String^ PasswordText = pass_input->Text;
-	// success
 	if (!error) {
-		String^ conn = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+		lbl_succes->Text = "Biroz kuting...";
+		lbl_succes->Visible = true;
+		lbl_succes->ForeColor = System::Drawing::Color::Gold;
+		//String^ conn = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;"; // key
 		SqlConnection^ sqlConn = gcnew SqlConnection(conn);
-		
 		try {
 			sqlConn->Open();
-			String^ query = "SELECT Name FROM " + table_name + " Where Login = @login AND Password = @password";
+			String^ query = "SELECT Name FROM " + table_name + " WHERE Login = @login AND Password COLLATE Latin1_General_CS_AS = @password";
 			SqlCommand^ command = gcnew SqlCommand(query, sqlConn);
 			command->Parameters->AddWithValue("@login", LoginText);
 			command->Parameters->AddWithValue("@password", PasswordText);
 			Object^ result = command->ExecuteScalar();
 
 			if (result != nullptr) {
+				lbl_succes->Visible = true;
+				lbl_succes->ForeColor = System::Drawing::Color::Lime;
 				String^ name = result->ToString();
-				MessageBox::Show("Muvaffaqiyatli");
 				Dashboard^ form = gcnew Dashboard(this, role, name);
 				this->Hide();
 				form->Show();
 			}
 			else {
-				MessageBox::Show("Login yoki parol xato", "Diqqat", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+				lbl_succes->Text = "Login yoki parol xato!";
+				lbl_succes->ForeColor = System::Drawing::Color::Red;
+				this->lbl_succes->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 				return;
 			}
 		}
@@ -486,12 +508,8 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 		finally {
 			sqlConn->Close();
 		}
-
 	}
-
-	
 }
-
 };
 }
 
