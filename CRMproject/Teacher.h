@@ -2,6 +2,8 @@
 #include "Person.h"
 ref class Teacher : public Person
 {
-	System::String^ Subject;
+public:
+	property int Salary;
+	property System::String^ Subject;
 };
 

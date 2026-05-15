@@ -22,7 +22,12 @@ namespace CRMproject {
 			//TODO: Add the constructor code here
 			//
 		}
-
+	public:
+		Form^ form1;
+		formAddEditGroup(Form^ form2) {
+			InitializeComponent();
+			this->form1 = form2;
+		}
 	protected:
 		/// <summary>
 		/// Clean up any resources being used.
@@ -48,11 +53,17 @@ namespace CRMproject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			this->components = gcnew System::ComponentModel::Container();
-			this->Size = System::Drawing::Size(300,300);
-			this->Text = L"formAddEditGroup";
-			this->Padding = System::Windows::Forms::Padding(0);
+			this->SuspendLayout();
+			// 
+			// formAddEditGroup
+			// 
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->ClientSize = System::Drawing::Size(574, 472);
+			this->Name = L"formAddEditGroup";
+			this->Text = L"formAddEditGroup";
+			this->ResumeLayout(false);
+
 		}
 #pragma endregion
 	};

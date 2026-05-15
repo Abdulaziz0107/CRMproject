@@ -3,8 +3,10 @@
 using namespace System;
 using namespace System::ComponentModel;
 using namespace System::Collections;
+using namespace System::Collections::Generic;
 using namespace System::Windows::Forms;
 using namespace System::Data;
+using namespace System::Data::SqlClient;
 using namespace System::Drawing;
 
 
@@ -60,16 +62,17 @@ namespace CRMproject {
 	private: System::Windows::Forms::Label^ lbl_income;
 
 	private: System::Windows::Forms::Label^ label1;
-	private: System::Windows::Forms::Label^ label7;
-	private: System::Windows::Forms::Label^ label6;
-	private: System::Windows::Forms::Label^ label8;
-	private: System::Windows::Forms::Label^ label5;
+
+
+
+
 	private: System::Windows::Forms::Label^ label2;
 	private: System::Windows::Forms::DataVisualization::Charting::Chart^ chart1;
-	private: System::Windows::Forms::Label^ label11;
+
 	private: System::Windows::Forms::Label^ label9;
-	private: System::Windows::Forms::Label^ label10;
-	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::Label^ lblDaromadFoiz;
+
+
 
 
 
@@ -89,12 +92,12 @@ namespace CRMproject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea1 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle5 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle6 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea2 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend2 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series2 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
 			this->payment_list = (gcnew System::Windows::Forms::DataGridView());
 			this->colID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colStudent = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
@@ -106,17 +109,11 @@ namespace CRMproject {
 			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->chart1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Chart());
 			this->panel3 = (gcnew System::Windows::Forms::Panel());
-			this->label11 = (gcnew System::Windows::Forms::Label());
 			this->label9 = (gcnew System::Windows::Forms::Label());
-			this->label7 = (gcnew System::Windows::Forms::Label());
-			this->label6 = (gcnew System::Windows::Forms::Label());
 			this->lbl_expence = (gcnew System::Windows::Forms::Label());
 			this->label3 = (gcnew System::Windows::Forms::Label());
 			this->panel2 = (gcnew System::Windows::Forms::Panel());
-			this->label10 = (gcnew System::Windows::Forms::Label());
-			this->label4 = (gcnew System::Windows::Forms::Label());
-			this->label8 = (gcnew System::Windows::Forms::Label());
-			this->label5 = (gcnew System::Windows::Forms::Label());
+			this->lblDaromadFoiz = (gcnew System::Windows::Forms::Label());
 			this->lbl_income = (gcnew System::Windows::Forms::Label());
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->payment_list))->BeginInit();
@@ -132,63 +129,63 @@ namespace CRMproject {
 			this->payment_list->AllowUserToDeleteRows = false;
 			this->payment_list->AllowUserToResizeColumns = false;
 			this->payment_list->AllowUserToResizeRows = false;
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
+			dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
 				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			this->payment_list->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+			this->payment_list->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
 			this->payment_list->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->payment_list->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
 			this->payment_list->BorderStyle = System::Windows::Forms::BorderStyle::None;
 			this->payment_list->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
 			this->payment_list->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
-			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
+			dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
 				static_cast<System::Int32>(static_cast<System::Byte>(37)));
-			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			dataGridViewCellStyle5->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			dataGridViewCellStyle5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+			dataGridViewCellStyle5->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
 				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
-			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->payment_list->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+			dataGridViewCellStyle5->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->payment_list->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
 			this->payment_list->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->payment_list->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(6) {
 				this->colID, this->colStudent,
 					this->colGroup, this->colPaymentSum, this->colPaymentDate, this->colForMonth
 			});
-			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+			dataGridViewCellStyle6->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
+			dataGridViewCellStyle6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
-			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
-				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			dataGridViewCellStyle6->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			dataGridViewCellStyle6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+			dataGridViewCellStyle6->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
 				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle6->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->payment_list->DefaultCellStyle = dataGridViewCellStyle3;
+			dataGridViewCellStyle6->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->payment_list->DefaultCellStyle = dataGridViewCellStyle6;
 			this->payment_list->EnableHeadersVisualStyles = false;
 			this->payment_list->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->payment_list->Location = System::Drawing::Point(2, 294);
-			this->payment_list->Margin = System::Windows::Forms::Padding(2);
+			this->payment_list->Location = System::Drawing::Point(3, 362);
+			this->payment_list->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->payment_list->Name = L"payment_list";
 			this->payment_list->ReadOnly = true;
 			this->payment_list->RowHeadersVisible = false;
 			this->payment_list->RowHeadersWidth = 51;
 			this->payment_list->RowTemplate->Height = 24;
 			this->payment_list->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->payment_list->Size = System::Drawing::Size(826, 219);
+			this->payment_list->Size = System::Drawing::Size(1101, 270);
 			this->payment_list->TabIndex = 19;
 			// 
 			// colID
@@ -244,9 +241,10 @@ namespace CRMproject {
 			this->panel1->Controls->Add(this->chart1);
 			this->panel1->Controls->Add(this->panel3);
 			this->panel1->Controls->Add(this->panel2);
-			this->panel1->Location = System::Drawing::Point(2, 0);
+			this->panel1->Location = System::Drawing::Point(3, 0);
+			this->panel1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(825, 289);
+			this->panel1->Size = System::Drawing::Size(1100, 356);
 			this->panel1->TabIndex = 20;
 			this->panel1->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &ucAdmin_Finance::panel1_Paint);
 			// 
@@ -257,9 +255,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label2->Location = System::Drawing::Point(19, 27);
+			this->label2->Location = System::Drawing::Point(25, 33);
+			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(157, 27);
+			this->label2->Size = System::Drawing::Size(205, 35);
 			this->label2->TabIndex = 42;
 			this->label2->Text = L"Kurslar asosida";
 			// 
@@ -269,108 +268,74 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
 			this->chart1->BorderlineDashStyle = System::Windows::Forms::DataVisualization::Charting::ChartDashStyle::Dash;
 			this->chart1->BorderlineWidth = 0;
-			chartArea1->AxisX->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			chartArea2->AxisX->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisX->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->AxisX->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisX->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+			chartArea2->AxisX->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			chartArea1->AxisX2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->AxisX2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisX2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			chartArea2->AxisX2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisY->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			chartArea2->AxisY->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisY->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->AxisY->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisY->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+			chartArea2->AxisY->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			chartArea1->AxisY2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->AxisY2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisY2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			chartArea2->AxisY2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+			chartArea2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
-			chartArea1->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->Name = L"ChartArea1";
-			this->chart1->ChartAreas->Add(chartArea1);
-			legend1->Name = L"Legend1";
-			this->chart1->Legends->Add(legend1);
-			this->chart1->Location = System::Drawing::Point(14, 56);
-			this->chart1->Margin = System::Windows::Forms::Padding(2);
+			chartArea2->Name = L"ChartArea1";
+			this->chart1->ChartAreas->Add(chartArea2);
+			legend2->Name = L"Legend1";
+			this->chart1->Legends->Add(legend2);
+			this->chart1->Location = System::Drawing::Point(19, 69);
+			this->chart1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->chart1->Name = L"chart1";
 			this->chart1->Palette = System::Windows::Forms::DataVisualization::Charting::ChartColorPalette::Pastel;
-			series1->BorderWidth = 3;
-			series1->ChartArea = L"ChartArea1";
-			series1->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::Pie;
-			series1->Color = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
+			series2->BorderWidth = 3;
+			series2->ChartArea = L"ChartArea1";
+			series2->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::Pie;
+			series2->Color = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
 				static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			series1->Legend = L"Legend1";
-			series1->Name = L"Series1";
-			series1->YValuesPerPoint = 3;
-			this->chart1->Series->Add(series1);
-			this->chart1->Size = System::Drawing::Size(420, 225);
+			series2->Legend = L"Legend1";
+			series2->Name = L"Series1";
+			series2->YValuesPerPoint = 3;
+			this->chart1->Series->Add(series2);
+			this->chart1->Size = System::Drawing::Size(560, 277);
 			this->chart1->TabIndex = 41;
 			this->chart1->Text = L"chart1";
 			// 
 			// panel3
 			// 
-			this->panel3->Controls->Add(this->label11);
 			this->panel3->Controls->Add(this->label9);
-			this->panel3->Controls->Add(this->label7);
-			this->panel3->Controls->Add(this->label6);
 			this->panel3->Controls->Add(this->lbl_expence);
 			this->panel3->Controls->Add(this->label3);
-			this->panel3->Location = System::Drawing::Point(514, 157);
+			this->panel3->Location = System::Drawing::Point(685, 193);
+			this->panel3->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->panel3->Name = L"panel3";
-			this->panel3->Size = System::Drawing::Size(273, 124);
+			this->panel3->Size = System::Drawing::Size(364, 153);
 			this->panel3->TabIndex = 1;
-			// 
-			// label11
-			// 
-			this->label11->AutoSize = true;
-			this->label11->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label11->Location = System::Drawing::Point(33, 75);
-			this->label11->Name = L"label11";
-			this->label11->Size = System::Drawing::Size(38, 13);
-			this->label11->TabIndex = 5;
-			this->label11->Text = L"% kam";
 			// 
 			// label9
 			// 
 			this->label9->AutoSize = true;
+			this->label9->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
 			this->label9->ForeColor = System::Drawing::Color::Red;
-			this->label9->Location = System::Drawing::Point(14, 75);
+			this->label9->Location = System::Drawing::Point(19, 89);
+			this->label9->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label9->Name = L"label9";
-			this->label9->Size = System::Drawing::Size(19, 13);
+			this->label9->Size = System::Drawing::Size(32, 26);
 			this->label9->TabIndex = 4;
 			this->label9->Text = L"20";
-			// 
-			// label7
-			// 
-			this->label7->AutoSize = true;
-			this->label7->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->label7->ForeColor = System::Drawing::Color::Red;
-			this->label7->Location = System::Drawing::Point(18, 40);
-			this->label7->Name = L"label7";
-			this->label7->Size = System::Drawing::Size(16, 24);
-			this->label7->TabIndex = 3;
-			this->label7->Text = L"-";
-			// 
-			// label6
-			// 
-			this->label6->AutoSize = true;
-			this->label6->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->label6->ForeColor = System::Drawing::Color::Red;
-			this->label6->Location = System::Drawing::Point(131, 40);
-			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(47, 24);
-			this->label6->TabIndex = 2;
-			this->label6->Text = L"UZS";
 			// 
 			// lbl_expence
 			// 
@@ -378,9 +343,10 @@ namespace CRMproject {
 			this->lbl_expence->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->lbl_expence->ForeColor = System::Drawing::Color::Red;
-			this->lbl_expence->Location = System::Drawing::Point(32, 40);
+			this->lbl_expence->Location = System::Drawing::Point(17, 51);
+			this->lbl_expence->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lbl_expence->Name = L"lbl_expence";
-			this->lbl_expence->Size = System::Drawing::Size(100, 24);
+			this->lbl_expence->Size = System::Drawing::Size(130, 29);
 			this->lbl_expence->TabIndex = 1;
 			this->lbl_expence->Text = L"100000000";
 			// 
@@ -391,72 +357,37 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label3->Location = System::Drawing::Point(12, 13);
+			this->label3->Location = System::Drawing::Point(16, 16);
+			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(90, 27);
+			this->label3->Size = System::Drawing::Size(115, 35);
 			this->label3->TabIndex = 0;
 			this->label3->Text = L"Xarajat:";
 			// 
 			// panel2
 			// 
-			this->panel2->Controls->Add(this->label10);
-			this->panel2->Controls->Add(this->label4);
-			this->panel2->Controls->Add(this->label8);
-			this->panel2->Controls->Add(this->label5);
+			this->panel2->Controls->Add(this->lblDaromadFoiz);
 			this->panel2->Controls->Add(this->lbl_income);
 			this->panel2->Controls->Add(this->label1);
-			this->panel2->Location = System::Drawing::Point(514, 18);
+			this->panel2->Location = System::Drawing::Point(685, 22);
+			this->panel2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->panel2->Name = L"panel2";
-			this->panel2->Size = System::Drawing::Size(273, 124);
+			this->panel2->Size = System::Drawing::Size(364, 153);
 			this->panel2->TabIndex = 1;
 			// 
-			// label10
+			// lblDaromadFoiz
 			// 
-			this->label10->AutoSize = true;
-			this->label10->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label10->Location = System::Drawing::Point(33, 74);
-			this->label10->Name = L"label10";
-			this->label10->Size = System::Drawing::Size(38, 13);
-			this->label10->TabIndex = 5;
-			this->label10->Text = L"% ko\'p";
-			// 
-			// label4
-			// 
-			this->label4->AutoSize = true;
-			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->lblDaromadFoiz->AutoSize = true;
+			this->lblDaromadFoiz->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(128)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
+			this->lblDaromadFoiz->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(128)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
 				static_cast<System::Int32>(static_cast<System::Byte>(128)));
-			this->label4->Location = System::Drawing::Point(14, 72);
-			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(20, 18);
-			this->label4->TabIndex = 4;
-			this->label4->Text = L"14";
-			// 
-			// label8
-			// 
-			this->label8->AutoSize = true;
-			this->label8->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->label8->ForeColor = System::Drawing::Color::Lime;
-			this->label8->Location = System::Drawing::Point(18, 38);
-			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(21, 24);
-			this->label8->TabIndex = 3;
-			this->label8->Text = L"+";
-			// 
-			// label5
-			// 
-			this->label5->AutoSize = true;
-			this->label5->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->label5->ForeColor = System::Drawing::Color::Lime;
-			this->label5->Location = System::Drawing::Point(131, 38);
-			this->label5->Name = L"label5";
-			this->label5->Size = System::Drawing::Size(47, 24);
-			this->label5->TabIndex = 2;
-			this->label5->Text = L"UZS";
+			this->lblDaromadFoiz->Location = System::Drawing::Point(19, 86);
+			this->lblDaromadFoiz->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->lblDaromadFoiz->Name = L"lblDaromadFoiz";
+			this->lblDaromadFoiz->Size = System::Drawing::Size(32, 26);
+			this->lblDaromadFoiz->TabIndex = 4;
+			this->lblDaromadFoiz->Text = L"14";
 			// 
 			// lbl_income
 			// 
@@ -464,9 +395,10 @@ namespace CRMproject {
 			this->lbl_income->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->lbl_income->ForeColor = System::Drawing::Color::Lime;
-			this->lbl_income->Location = System::Drawing::Point(32, 38);
+			this->lbl_income->Location = System::Drawing::Point(18, 49);
+			this->lbl_income->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lbl_income->Name = L"lbl_income";
-			this->lbl_income->Size = System::Drawing::Size(100, 24);
+			this->lbl_income->Size = System::Drawing::Size(130, 29);
 			this->lbl_income->TabIndex = 1;
 			this->lbl_income->Text = L"100000000";
 			// 
@@ -477,22 +409,24 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label1->Location = System::Drawing::Point(12, 11);
+			this->label1->Location = System::Drawing::Point(16, 14);
+			this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(107, 27);
+			this->label1->Size = System::Drawing::Size(136, 35);
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Daromad:";
 			// 
 			// ucAdmin_Finance
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->payment_list);
+			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->Name = L"ucAdmin_Finance";
-			this->Size = System::Drawing::Size(830, 515);
+			this->Size = System::Drawing::Size(1107, 634);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->payment_list))->EndInit();
 			this->panel1->ResumeLayout(false);
 			this->panel1->PerformLayout();
@@ -506,7 +440,49 @@ namespace CRMproject {
 		}
 #pragma endregion
 	private: System::Void panel1_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+		String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+		SqlConnection^ conn = gcnew SqlConnection(connString);
+		try {
+			conn->Open();
+			String^ queryJoriyDaromad = "SELECT ISNULL(SUM(Amount), 0) FROM Payments " +
+				"WHERE MONTH(PaymentDate) = MONTH(GETDATE())  AND YEAR(PaymentDate) = YEAR(GETDATE())";
+			String^ queryOtganDaromad = "SELECT ISNULL(SUM(Amount), 0) FROM Payments " +
+				"WHERE MONTH(PaymentDate) = MONTH(DATEADD(month, -1, GETDATE())) AND YEAR(PaymentDate) = YEAR(DATEADD(month, -1, GETDATE()))";
+			SqlCommand^ cmdJoriy = gcnew SqlCommand(queryJoriyDaromad, conn);
+			SqlCommand^ cmdOtgan = gcnew SqlCommand(queryOtganDaromad, conn);
 
+			double joriySumma = Convert::ToDouble(cmdJoriy->ExecuteScalar());
+			double otganSumma = Convert::ToDouble(cmdOtgan->ExecuteScalar());
+			lbl_income->Text = "+ " + joriySumma.ToString("N0")->Replace(",", " ") + " UZS";
+			double daromadFoiz = 0;
+			if (otganSumma > 0) {
+				daromadFoiz = ((joriySumma - otganSumma) / otganSumma) * 100.0;
+			}
+			else if (joriySumma > 0) {
+				daromadFoiz = 100.0; // O'tgan oy hech narsa tushmagan bo'lsa, bu oy 100% o'sish bo'ladi
+			}
+
+			// Foiz hisbolash
+			if (daromadFoiz >= 0) {
+				lblDaromadFoiz->Text = Math::Round(daromadFoiz, 1).ToString() + " % ko'p";
+				lblDaromadFoiz->ForeColor = System::Drawing::Color::LimeGreen; // Yashil rang
+			}
+			else {
+				// Manfiy bo'lsa, minus olib tashlanadi
+				lblDaromadFoiz->Text = Math::Round(Math::Abs(daromadFoiz), 1).ToString() + " % kam";
+				lblDaromadFoiz->ForeColor = System::Drawing::Color::Crimson; // Qizil rang
+			}
+
+			String^ JamiSum = "SELECT ISNULL(SUM(Salary), 0) FROM Teachers";
+
+
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Tizimda xatolik: " + ex->Message, "Error", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+		}
+		finally {
+			conn->Close();
+		}
 	}
 };
 }

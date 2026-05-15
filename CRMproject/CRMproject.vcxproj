@@ -207,6 +207,15 @@
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.h</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="formAddEditGroup.resx">
+      <DependentUpon>formAddEditGroup.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="formAddEditStudent.resx">
+      <DependentUpon>formAddEditStudent.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="formAddEditTeacher.resx">
+      <DependentUpon>formAddEditTeacher.h</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LoginPage.resx">
       <DependentUpon>LoginPage.h</DependentUpon>
     </EmbeddedResource>

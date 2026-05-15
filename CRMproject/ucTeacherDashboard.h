@@ -5,6 +5,7 @@ using namespace System::ComponentModel;
 using namespace System::Collections;
 using namespace System::Windows::Forms;
 using namespace System::Data;
+using namespace System::Data::SqlClient;
 using namespace System::Drawing;
 
 
@@ -23,7 +24,6 @@ namespace CRMproject {
 			//TODO: Add the constructor code here
 			//
 		}
-
 	protected:
 		/// <summary>
 		/// Clean up any resources being used.
@@ -35,6 +35,9 @@ namespace CRMproject {
 				delete components;
 			}
 		}
+	public:
+		System::String^ teacherName;
+		
 	private: System::Windows::Forms::Panel^ panel5;
 	protected:
 
@@ -42,7 +45,8 @@ namespace CRMproject {
 	private: System::Windows::Forms::Label^ label2;
 	private: System::Windows::Forms::Panel^ panel1;
 	private: System::Windows::Forms::PictureBox^ pictureBox1;
-	private: System::Windows::Forms::Label^ label1;
+	private: System::Windows::Forms::Label^ totalLessons;
+
 	private: System::Windows::Forms::Label^ label3;
 
 
@@ -58,11 +62,11 @@ namespace CRMproject {
 	private: System::Windows::Forms::Label^ label8;
 	private: System::Windows::Forms::Label^ label6;
 	private: System::Windows::Forms::Label^ label7;
-	private: System::Windows::Forms::GroupBox^ LessonBox3;
 
-	private: System::Windows::Forms::Label^ label9;
-	private: System::Windows::Forms::Label^ label10;
-	private: System::Windows::Forms::Label^ label11;
+
+
+
+
 	private: System::Windows::Forms::Label^ LessonGroup1;
 	private: System::Windows::Forms::Label^ LessonRoom1;
 
@@ -73,13 +77,13 @@ namespace CRMproject {
 
 	private: System::Windows::Forms::Label^ LessonDate2;
 	private: System::Windows::Forms::Label^ LessonRoom2;
-	private: System::Windows::Forms::Label^ LessonGroup3;
-	private: System::Windows::Forms::Label^ LessonRoom3;
 
 
 
 
-	private: System::Windows::Forms::Label^ LessonDate3;
+
+
+
 
 
 	private: System::Windows::Forms::Label^ label22;
@@ -91,6 +95,13 @@ namespace CRMproject {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ ActiveStudentsGroup;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ activeStudentAbsence;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ ActiveStudentsCoins;
+	private: System::Windows::Forms::GroupBox^ LessonBox3;
+	private: System::Windows::Forms::Label^ LessonGroup3;
+	private: System::Windows::Forms::Label^ LessonRoom3;
+	private: System::Windows::Forms::Label^ label9;
+	private: System::Windows::Forms::Label^ LessonDate3;
+	private: System::Windows::Forms::Label^ label10;
+	private: System::Windows::Forms::Label^ label11;
 
 
 
@@ -107,7 +118,7 @@ namespace CRMproject {
 		/// <summary>
 		/// Required designer variable.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -147,7 +158,7 @@ namespace CRMproject {
 			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
 			this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
-			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->totalLessons = (gcnew System::Windows::Forms::Label());
 			this->label3 = (gcnew System::Windows::Forms::Label());
 			this->label22 = (gcnew System::Windows::Forms::Label());
 			this->activeStudentsList = (gcnew System::Windows::Forms::DataGridView());
@@ -175,10 +186,10 @@ namespace CRMproject {
 			this->panel5->Controls->Add(this->flowLayoutPanel1);
 			this->panel5->Controls->Add(this->pictureBox2);
 			this->panel5->Controls->Add(this->label2);
-			this->panel5->Location = System::Drawing::Point(16, 10);
-			this->panel5->Margin = System::Windows::Forms::Padding(2);
+			this->panel5->Location = System::Drawing::Point(21, 12);
+			this->panel5->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->panel5->Name = L"panel5";
-			this->panel5->Size = System::Drawing::Size(260, 487);
+			this->panel5->Size = System::Drawing::Size(346, 599);
 			this->panel5->TabIndex = 21;
 			// 
 			// flowLayoutPanel1
@@ -188,9 +199,10 @@ namespace CRMproject {
 			this->flowLayoutPanel1->Controls->Add(this->LessonBox3);
 			this->flowLayoutPanel1->Dock = System::Windows::Forms::DockStyle::Bottom;
 			this->flowLayoutPanel1->FlowDirection = System::Windows::Forms::FlowDirection::TopDown;
-			this->flowLayoutPanel1->Location = System::Drawing::Point(0, 55);
+			this->flowLayoutPanel1->Location = System::Drawing::Point(0, 68);
+			this->flowLayoutPanel1->Margin = System::Windows::Forms::Padding(4);
 			this->flowLayoutPanel1->Name = L"flowLayoutPanel1";
-			this->flowLayoutPanel1->Size = System::Drawing::Size(258, 430);
+			this->flowLayoutPanel1->Size = System::Drawing::Size(344, 529);
 			this->flowLayoutPanel1->TabIndex = 4;
 			// 
 			// LessonBox1
@@ -204,20 +216,24 @@ namespace CRMproject {
 			this->LessonBox1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->LessonBox1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->LessonBox1->Location = System::Drawing::Point(3, 3);
+			this->LessonBox1->Location = System::Drawing::Point(4, 4);
+			this->LessonBox1->Margin = System::Windows::Forms::Padding(4);
 			this->LessonBox1->Name = L"LessonBox1";
-			this->LessonBox1->Size = System::Drawing::Size(252, 136);
+			this->LessonBox1->Padding = System::Windows::Forms::Padding(4);
+			this->LessonBox1->Size = System::Drawing::Size(336, 167);
 			this->LessonBox1->TabIndex = 0;
 			this->LessonBox1->TabStop = false;
+			this->LessonBox1->Visible = false;
 			// 
 			// LessonGroup1
 			// 
 			this->LessonGroup1->AutoSize = true;
 			this->LessonGroup1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonGroup1->Location = System::Drawing::Point(75, 50);
+			this->LessonGroup1->Location = System::Drawing::Point(100, 62);
+			this->LessonGroup1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonGroup1->Name = L"LessonGroup1";
-			this->LessonGroup1->Size = System::Drawing::Size(62, 23);
+			this->LessonGroup1->Size = System::Drawing::Size(80, 27);
 			this->LessonGroup1->TabIndex = 2;
 			this->LessonGroup1->Text = L"Guruh:";
 			// 
@@ -226,9 +242,10 @@ namespace CRMproject {
 			this->LessonRoom1->AutoSize = true;
 			this->LessonRoom1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonRoom1->Location = System::Drawing::Point(75, 82);
+			this->LessonRoom1->Location = System::Drawing::Point(100, 101);
+			this->LessonRoom1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonRoom1->Name = L"LessonRoom1";
-			this->LessonRoom1->Size = System::Drawing::Size(52, 23);
+			this->LessonRoom1->Size = System::Drawing::Size(68, 27);
 			this->LessonRoom1->TabIndex = 1;
 			this->LessonRoom1->Text = L"Xona:";
 			// 
@@ -237,9 +254,10 @@ namespace CRMproject {
 			this->label12->AutoSize = true;
 			this->label12->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label12->Location = System::Drawing::Point(10, 50);
+			this->label12->Location = System::Drawing::Point(13, 62);
+			this->label12->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label12->Name = L"label12";
-			this->label12->Size = System::Drawing::Size(71, 24);
+			this->label12->Size = System::Drawing::Size(90, 29);
 			this->label12->TabIndex = 2;
 			this->label12->Text = L"Guruh:";
 			// 
@@ -248,9 +266,10 @@ namespace CRMproject {
 			this->LessonDate1->AutoSize = true;
 			this->LessonDate1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonDate1->Location = System::Drawing::Point(75, 18);
+			this->LessonDate1->Location = System::Drawing::Point(100, 22);
+			this->LessonDate1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonDate1->Name = L"LessonDate1";
-			this->LessonDate1->Size = System::Drawing::Size(50, 23);
+			this->LessonDate1->Size = System::Drawing::Size(64, 27);
 			this->LessonDate1->TabIndex = 0;
 			this->LessonDate1->Text = L"Vaqt:";
 			// 
@@ -259,9 +278,10 @@ namespace CRMproject {
 			this->label5->AutoSize = true;
 			this->label5->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label5->Location = System::Drawing::Point(10, 82);
+			this->label5->Location = System::Drawing::Point(13, 101);
+			this->label5->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label5->Name = L"label5";
-			this->label5->Size = System::Drawing::Size(60, 24);
+			this->label5->Size = System::Drawing::Size(77, 29);
 			this->label5->TabIndex = 1;
 			this->label5->Text = L"Xona:";
 			// 
@@ -270,9 +290,10 @@ namespace CRMproject {
 			this->label4->AutoSize = true;
 			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label4->Location = System::Drawing::Point(10, 18);
+			this->label4->Location = System::Drawing::Point(13, 22);
+			this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(57, 24);
+			this->label4->Size = System::Drawing::Size(72, 29);
 			this->label4->TabIndex = 0;
 			this->label4->Text = L"Vaqt:";
 			// 
@@ -287,20 +308,24 @@ namespace CRMproject {
 			this->LessonBox2->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->LessonBox2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->LessonBox2->Location = System::Drawing::Point(3, 145);
+			this->LessonBox2->Location = System::Drawing::Point(4, 179);
+			this->LessonBox2->Margin = System::Windows::Forms::Padding(4);
 			this->LessonBox2->Name = L"LessonBox2";
-			this->LessonBox2->Size = System::Drawing::Size(252, 136);
+			this->LessonBox2->Padding = System::Windows::Forms::Padding(4);
+			this->LessonBox2->Size = System::Drawing::Size(336, 167);
 			this->LessonBox2->TabIndex = 1;
 			this->LessonBox2->TabStop = false;
+			this->LessonBox2->Visible = false;
 			// 
 			// LessonGroup2
 			// 
 			this->LessonGroup2->AutoSize = true;
 			this->LessonGroup2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonGroup2->Location = System::Drawing::Point(75, 50);
+			this->LessonGroup2->Location = System::Drawing::Point(100, 62);
+			this->LessonGroup2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonGroup2->Name = L"LessonGroup2";
-			this->LessonGroup2->Size = System::Drawing::Size(62, 23);
+			this->LessonGroup2->Size = System::Drawing::Size(80, 27);
 			this->LessonGroup2->TabIndex = 2;
 			this->LessonGroup2->Text = L"Guruh:";
 			// 
@@ -309,9 +334,10 @@ namespace CRMproject {
 			this->label8->AutoSize = true;
 			this->label8->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label8->Location = System::Drawing::Point(10, 50);
+			this->label8->Location = System::Drawing::Point(13, 62);
+			this->label8->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(71, 24);
+			this->label8->Size = System::Drawing::Size(90, 29);
 			this->label8->TabIndex = 2;
 			this->label8->Text = L"Guruh:";
 			// 
@@ -320,9 +346,10 @@ namespace CRMproject {
 			this->LessonDate2->AutoSize = true;
 			this->LessonDate2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonDate2->Location = System::Drawing::Point(75, 18);
+			this->LessonDate2->Location = System::Drawing::Point(100, 22);
+			this->LessonDate2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonDate2->Name = L"LessonDate2";
-			this->LessonDate2->Size = System::Drawing::Size(50, 23);
+			this->LessonDate2->Size = System::Drawing::Size(64, 27);
 			this->LessonDate2->TabIndex = 0;
 			this->LessonDate2->Text = L"Vaqt:";
 			// 
@@ -331,9 +358,10 @@ namespace CRMproject {
 			this->LessonRoom2->AutoSize = true;
 			this->LessonRoom2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonRoom2->Location = System::Drawing::Point(75, 82);
+			this->LessonRoom2->Location = System::Drawing::Point(100, 101);
+			this->LessonRoom2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonRoom2->Name = L"LessonRoom2";
-			this->LessonRoom2->Size = System::Drawing::Size(52, 23);
+			this->LessonRoom2->Size = System::Drawing::Size(68, 27);
 			this->LessonRoom2->TabIndex = 1;
 			this->LessonRoom2->Text = L"Xona:";
 			// 
@@ -342,9 +370,10 @@ namespace CRMproject {
 			this->label6->AutoSize = true;
 			this->label6->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label6->Location = System::Drawing::Point(10, 18);
+			this->label6->Location = System::Drawing::Point(13, 22);
+			this->label6->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(57, 24);
+			this->label6->Size = System::Drawing::Size(72, 29);
 			this->label6->TabIndex = 0;
 			this->label6->Text = L"Vaqt:";
 			// 
@@ -353,9 +382,10 @@ namespace CRMproject {
 			this->label7->AutoSize = true;
 			this->label7->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label7->Location = System::Drawing::Point(10, 82);
+			this->label7->Location = System::Drawing::Point(13, 101);
+			this->label7->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label7->Name = L"label7";
-			this->label7->Size = System::Drawing::Size(60, 24);
+			this->label7->Size = System::Drawing::Size(77, 29);
 			this->label7->TabIndex = 1;
 			this->label7->Text = L"Xona:";
 			// 
@@ -370,20 +400,24 @@ namespace CRMproject {
 			this->LessonBox3->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->LessonBox3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->LessonBox3->Location = System::Drawing::Point(3, 287);
+			this->LessonBox3->Location = System::Drawing::Point(4, 354);
+			this->LessonBox3->Margin = System::Windows::Forms::Padding(4);
 			this->LessonBox3->Name = L"LessonBox3";
-			this->LessonBox3->Size = System::Drawing::Size(252, 136);
+			this->LessonBox3->Padding = System::Windows::Forms::Padding(4);
+			this->LessonBox3->Size = System::Drawing::Size(336, 167);
 			this->LessonBox3->TabIndex = 0;
 			this->LessonBox3->TabStop = false;
+			this->LessonBox3->Visible = false;
 			// 
 			// LessonGroup3
 			// 
 			this->LessonGroup3->AutoSize = true;
 			this->LessonGroup3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonGroup3->Location = System::Drawing::Point(75, 50);
+			this->LessonGroup3->Location = System::Drawing::Point(100, 62);
+			this->LessonGroup3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonGroup3->Name = L"LessonGroup3";
-			this->LessonGroup3->Size = System::Drawing::Size(62, 23);
+			this->LessonGroup3->Size = System::Drawing::Size(80, 27);
 			this->LessonGroup3->TabIndex = 2;
 			this->LessonGroup3->Text = L"Guruh:";
 			// 
@@ -392,9 +426,10 @@ namespace CRMproject {
 			this->LessonRoom3->AutoSize = true;
 			this->LessonRoom3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonRoom3->Location = System::Drawing::Point(75, 82);
+			this->LessonRoom3->Location = System::Drawing::Point(100, 101);
+			this->LessonRoom3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonRoom3->Name = L"LessonRoom3";
-			this->LessonRoom3->Size = System::Drawing::Size(52, 23);
+			this->LessonRoom3->Size = System::Drawing::Size(68, 27);
 			this->LessonRoom3->TabIndex = 1;
 			this->LessonRoom3->Text = L"Xona:";
 			// 
@@ -403,9 +438,10 @@ namespace CRMproject {
 			this->label9->AutoSize = true;
 			this->label9->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label9->Location = System::Drawing::Point(10, 50);
+			this->label9->Location = System::Drawing::Point(13, 62);
+			this->label9->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label9->Name = L"label9";
-			this->label9->Size = System::Drawing::Size(71, 24);
+			this->label9->Size = System::Drawing::Size(90, 29);
 			this->label9->TabIndex = 2;
 			this->label9->Text = L"Guruh:";
 			// 
@@ -414,9 +450,10 @@ namespace CRMproject {
 			this->LessonDate3->AutoSize = true;
 			this->LessonDate3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->LessonDate3->Location = System::Drawing::Point(75, 18);
+			this->LessonDate3->Location = System::Drawing::Point(100, 22);
+			this->LessonDate3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->LessonDate3->Name = L"LessonDate3";
-			this->LessonDate3->Size = System::Drawing::Size(50, 23);
+			this->LessonDate3->Size = System::Drawing::Size(64, 27);
 			this->LessonDate3->TabIndex = 0;
 			this->LessonDate3->Text = L"Vaqt:";
 			// 
@@ -425,9 +462,10 @@ namespace CRMproject {
 			this->label10->AutoSize = true;
 			this->label10->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label10->Location = System::Drawing::Point(10, 82);
+			this->label10->Location = System::Drawing::Point(13, 101);
+			this->label10->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label10->Name = L"label10";
-			this->label10->Size = System::Drawing::Size(60, 24);
+			this->label10->Size = System::Drawing::Size(77, 29);
 			this->label10->TabIndex = 1;
 			this->label10->Text = L"Xona:";
 			// 
@@ -436,19 +474,20 @@ namespace CRMproject {
 			this->label11->AutoSize = true;
 			this->label11->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label11->Location = System::Drawing::Point(10, 18);
+			this->label11->Location = System::Drawing::Point(13, 22);
+			this->label11->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label11->Name = L"label11";
-			this->label11->Size = System::Drawing::Size(57, 24);
+			this->label11->Size = System::Drawing::Size(72, 29);
 			this->label11->TabIndex = 0;
 			this->label11->Text = L"Vaqt:";
 			// 
 			// pictureBox2
 			// 
 			this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
-			this->pictureBox2->Location = System::Drawing::Point(9, 8);
-			this->pictureBox2->Margin = System::Windows::Forms::Padding(2);
+			this->pictureBox2->Location = System::Drawing::Point(12, 10);
+			this->pictureBox2->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->pictureBox2->Name = L"pictureBox2";
-			this->pictureBox2->Size = System::Drawing::Size(39, 37);
+			this->pictureBox2->Size = System::Drawing::Size(52, 46);
 			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox2->TabIndex = 3;
 			this->pictureBox2->TabStop = false;
@@ -460,10 +499,9 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label2->Location = System::Drawing::Point(52, 12);
-			this->label2->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+			this->label2->Location = System::Drawing::Point(69, 15);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(200, 30);
+			this->label2->Size = System::Drawing::Size(260, 37);
 			this->label2->TabIndex = 0;
 			this->label2->Text = L"Bugungi darslarim:";
 			// 
@@ -473,37 +511,38 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(56)));
 			this->panel1->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->panel1->Controls->Add(this->pictureBox1);
-			this->panel1->Controls->Add(this->label1);
+			this->panel1->Controls->Add(this->totalLessons);
 			this->panel1->Controls->Add(this->label3);
-			this->panel1->Location = System::Drawing::Point(306, 10);
-			this->panel1->Margin = System::Windows::Forms::Padding(2);
+			this->panel1->Location = System::Drawing::Point(408, 12);
+			this->panel1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(263, 89);
+			this->panel1->Size = System::Drawing::Size(350, 109);
 			this->panel1->TabIndex = 21;
 			// 
 			// pictureBox1
 			// 
 			this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
-			this->pictureBox1->Location = System::Drawing::Point(8, 8);
-			this->pictureBox1->Margin = System::Windows::Forms::Padding(2);
+			this->pictureBox1->Location = System::Drawing::Point(11, 10);
+			this->pictureBox1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->pictureBox1->Name = L"pictureBox1";
-			this->pictureBox1->Size = System::Drawing::Size(51, 54);
+			this->pictureBox1->Size = System::Drawing::Size(68, 66);
 			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox1->TabIndex = 2;
 			this->pictureBox1->TabStop = false;
 			// 
-			// label1
+			// totalLessons
 			// 
-			this->label1->AutoSize = true;
-			this->label1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->totalLessons->AutoSize = true;
+			this->totalLessons->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			this->totalLessons->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label1->Location = System::Drawing::Point(64, 33);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(39, 20);
-			this->label1->TabIndex = 1;
-			this->label1->Text = L"24ta";
+			this->totalLessons->Location = System::Drawing::Point(85, 41);
+			this->totalLessons->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->totalLessons->Name = L"totalLessons";
+			this->totalLessons->Size = System::Drawing::Size(44, 23);
+			this->totalLessons->TabIndex = 1;
+			this->totalLessons->Text = L"24ta";
 			// 
 			// label3
 			// 
@@ -512,10 +551,9 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label3->Location = System::Drawing::Point(63, 8);
-			this->label3->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+			this->label3->Location = System::Drawing::Point(84, 10);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(171, 25);
+			this->label3->Size = System::Drawing::Size(220, 32);
 			this->label3->TabIndex = 0;
 			this->label3->Text = L"O\'tilgan darslarim";
 			// 
@@ -526,9 +564,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label22->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label22->Location = System::Drawing::Point(310, 191);
+			this->label22->Location = System::Drawing::Point(413, 235);
+			this->label22->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label22->Name = L"label22";
-			this->label22->Size = System::Drawing::Size(318, 27);
+			this->label22->Size = System::Drawing::Size(412, 35);
 			this->label22->TabIndex = 23;
 			this->label22->Text = L"Guruhdagi top aktiv o\'quvchilar";
 			// 
@@ -586,16 +625,17 @@ namespace CRMproject {
 			this->activeStudentsList->EnableHeadersVisualStyles = false;
 			this->activeStudentsList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->activeStudentsList->Location = System::Drawing::Point(306, 229);
-			this->activeStudentsList->Margin = System::Windows::Forms::Padding(2);
+			this->activeStudentsList->Location = System::Drawing::Point(408, 282);
+			this->activeStudentsList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->activeStudentsList->Name = L"activeStudentsList";
 			this->activeStudentsList->ReadOnly = true;
 			this->activeStudentsList->RowHeadersVisible = false;
 			this->activeStudentsList->RowHeadersWidth = 51;
 			this->activeStudentsList->RowTemplate->Height = 24;
 			this->activeStudentsList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->activeStudentsList->Size = System::Drawing::Size(504, 268);
+			this->activeStudentsList->Size = System::Drawing::Size(672, 330);
 			this->activeStudentsList->TabIndex = 24;
+			this->activeStudentsList->CellFormatting += gcnew System::Windows::Forms::DataGridViewCellFormattingEventHandler(this, &ucTeacherDashboard::activeStudentsList_CellFormatting);
 			// 
 			// ActiveStudentsID
 			// 
@@ -631,12 +671,13 @@ namespace CRMproject {
 			// ActiveStudentsCoins
 			// 
 			this->ActiveStudentsCoins->HeaderText = L"Tangalar soni";
+			this->ActiveStudentsCoins->MinimumWidth = 6;
 			this->ActiveStudentsCoins->Name = L"ActiveStudentsCoins";
 			this->ActiveStudentsCoins->ReadOnly = true;
 			// 
 			// ucTeacherDashboard
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
@@ -644,8 +685,9 @@ namespace CRMproject {
 			this->Controls->Add(this->label22);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->panel5);
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->Name = L"ucTeacherDashboard";
-			this->Size = System::Drawing::Size(830, 515);
+			this->Size = System::Drawing::Size(1107, 634);
 			this->Load += gcnew System::EventHandler(this, &ucTeacherDashboard::ucTeacherDashboard_Load);
 			this->panel5->ResumeLayout(false);
 			this->panel5->PerformLayout();
@@ -667,9 +709,115 @@ namespace CRMproject {
 		}
 #pragma endregion
 	private: System::Void ucTeacherDashboard_Load(System::Object^ sender, System::EventArgs^ e) {
+		String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+		SqlConnection^ conn = gcnew SqlConnection(connString);
+		try {
+			conn->Open();
+			String^ queryTopStudents =
+				"SELECT TOP 10 " +
+				" s.Name + ' ' + s.Surname AS FullName, " +
+				" g.Name AS GroupName, " +
+				" ISNULL(SUM(CASE WHEN a.IsAttendance = 0 THEN 1 ELSE 0 END), 0) AS QoldirganDars, " +
+				" s.Coins AS Tangalar " +
+				"FROM Students s " +
+				"INNER JOIN GroupStudents gs ON s.Id = gs.StudentId " +
+				"INNER JOIN Groups g ON gs.GroupId = g.Id " +
+				"LEFT JOIN Attendance a ON s.Id = a.StudentId AND g.Id = a.GroupId " +
+				"WHERE g.TeacherId = (SELECT TOP 1 Id FROM Teachers WHERE Name = @TeacherName) " +
+				"GROUP BY s.Id, s.Name, s.Surname, g.Name, s.Coins " +
+				"ORDER BY s.Coins DESC";
+			SqlCommand^ cmdTop = gcnew SqlCommand(queryTopStudents, conn);
+			cmdTop->Parameters->AddWithValue("@TeacherName", teacherName);
+			SqlDataAdapter^ daTop = gcnew SqlDataAdapter(cmdTop);
+			DataTable^ dtTop = gcnew DataTable();
+			daTop->Fill(dtTop);
+			activeStudentsList->AutoGenerateColumns = false;
+			activeStudentsList->DataSource = dtTop;
+			activeStudentsList->Columns[1]->DataPropertyName = "FullName";
+			activeStudentsList->Columns[2]->DataPropertyName = "GroupName";
+			activeStudentsList->Columns[3]->DataPropertyName = "QoldirganDars";
+			activeStudentsList->Columns[4]->DataPropertyName = "Tangalar";
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Tizimda xatolik: " + ex->Message, "Error", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+		}
+		finally {
+			conn->Close();
+		}
 
+		String^ bugungiKunTuri = "";
+		DayOfWeek bugun = DateTime::Now.DayOfWeek;
+
+		if (bugun == DayOfWeek::Monday || bugun == DayOfWeek::Wednesday || bugun == DayOfWeek::Friday) {
+			bugungiKunTuri = "Toq kunlar";
+		}
+		else if (bugun == DayOfWeek::Tuesday || bugun == DayOfWeek::Thursday || bugun == DayOfWeek::Saturday) {
+			bugungiKunTuri = "Juft kunlar";
+		}
+		else {
+			bugungiKunTuri = "Dam olish kuni";
+		}
+
+		if (bugungiKunTuri != "Dam olish kuni") {
+			String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True";
+			SqlConnection^ conn = gcnew SqlConnection(connString);
+			String^ query = "SELECT g.Time, g.Name AS GuruhNomi, g.Room " +
+				"FROM dbo.Groups g " +
+				"INNER JOIN dbo.Teachers t ON g.TeacherId = t.Id " +
+				"WHERE t.Name = @OqituvchiIsmi AND g.Days = @KunTuri " +
+				"ORDER BY g.Time ASC";
+
+			SqlCommand^ cmd = gcnew SqlCommand(query, conn);
+			cmd->Parameters->AddWithValue("@OqituvchiIsmi", teacherName);
+			cmd->Parameters->AddWithValue("@KunTuri", bugungiKunTuri);
+
+			try {
+				conn->Open();
+				SqlDataReader^ reader = cmd->ExecuteReader();
+
+				int card = 1;
+
+				while (reader->Read() && card <= 3) {
+
+					String^ darsVaqti = reader["Time"]->ToString();
+					String^ guruhNomi = reader["GuruhNomi"]->ToString();
+					String^ xonaRaqami = reader["Room"]->ToString();
+
+					if (card == 1) {
+						LessonDate1->Text = darsVaqti;
+						LessonGroup1->Text = guruhNomi;
+						LessonRoom1->Text = xonaRaqami;
+						LessonBox1->Visible = true;
+					}
+					else if (card == 2) {
+						LessonDate2->Text = darsVaqti;
+						LessonGroup2->Text = guruhNomi;
+						LessonRoom2->Text = xonaRaqami;
+						LessonBox2->Visible = true;
+					}
+					else if (card == 3) {
+						LessonDate3->Text = darsVaqti;
+						LessonGroup3->Text = guruhNomi;
+						LessonRoom3->Text = xonaRaqami;
+						LessonBox3->Visible = true;
+					}
+
+					card++;
+				}
+				reader->Close();
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Xatolik yuz berdi: " + ex->Message);
+			}
+			finally {
+				conn->Close();
+			}
+		}
 	}
-
-
+private: System::Void activeStudentsList_CellFormatting(System::Object^ sender, System::Windows::Forms::DataGridViewCellFormattingEventArgs^ e) {
+	if (e->ColumnIndex == 0 && e->RowIndex >= 0) {
+		e->Value = (e->RowIndex + 1).ToString();
+	}
+}
 };
 }

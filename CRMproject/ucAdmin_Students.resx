@@ -129,6 +129,9 @@
   <metadata name="studentBirthDate.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
+  <metadata name="studentGender.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
   <metadata name="studentLogin.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
@@ -139,7 +142,7 @@
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DQAACw0B7QfALAAAA9RJREFUaEPtWUtrU0EUrhsf+AARUbcq6taN4MJn8Re4tIooiIL/waKLPvbdtwVB
+        DAAACwwBP0AiyAAAA9RJREFUaEPtWUtrU0EUrhsf+AARUbcq6taN4MJn8Re4tIooiIL/waKLPvbdtwVB
         XNZS25WgYpvk3lDqfbRZKOhKW6HN3LZaxet3bk507vSaxslMmmI+ODTJN3O+OTNz5tWONtpoQThBdKTo
         R7edQAy7vnBdP1pwA7GWmB/N4zfH8cUQPt/KedFhrtY6KITiIho5CvvhBlFcn4nvKP/M9cvn2c3mwfUW
         j6Mx49kNrd8wgmPO28Vj7La5KAbRDTQgymqYjmFaCnRKF7tvDiD4MKsxZGhQAL4H1pkPl05OT8e7yZzZ

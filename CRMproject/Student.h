@@ -3,7 +3,7 @@
 ref class Student : public Person
 {
 public:
-	System::String^ Coins;
-	System::Collections::Generic::List<System::String^>^ Groups; // Student guruhlari(agar 2dan kop bo'lsa)
+	property System::String^ Coins;
+	property System::Collections::Generic::List<System::String^>^ Groups; // Student guruhlari(agar 2dan kop bo'lsa)
 };
 

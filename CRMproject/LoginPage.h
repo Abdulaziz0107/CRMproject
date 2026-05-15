@@ -481,17 +481,23 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 		SqlConnection^ sqlConn = gcnew SqlConnection(conn);
 		try {
 			sqlConn->Open();
-			String^ query = "SELECT Name FROM " + table_name + " WHERE Login = @login AND Password COLLATE Latin1_General_CS_AS = @password";
+			String^ query = "SELECT Id as ID, Name FROM " + table_name + " WHERE Login = @login AND Password COLLATE Latin1_General_CS_AS = @password";
 			SqlCommand^ command = gcnew SqlCommand(query, sqlConn);
 			command->Parameters->AddWithValue("@login", LoginText);
 			command->Parameters->AddWithValue("@password", PasswordText);
-			Object^ result = command->ExecuteScalar();
+			SqlDataReader^ reader = command->ExecuteReader();
 
-			if (result != nullptr) {
+			if (reader->Read()) { // Agar bunday login va parol topilsa
+
+				// 1. Ham ID ni, ham Ismni alohida-alohida o'qib olamiz
+				int id = Convert::ToInt32(reader["ID"]);
+				String^ name = reader["Name"]->ToString();
+
 				lbl_succes->Visible = true;
 				lbl_succes->ForeColor = System::Drawing::Color::Lime;
-				String^ name = result->ToString();
-				Dashboard^ form = gcnew Dashboard(this, role, name);
+
+				// 2. Dashboard formaga endi ID ni ham qo'shib yuboramiz!
+				Dashboard^ form = gcnew Dashboard(this, role, name, id); // <--- DIQQAT: id qo'shildi
 				this->Hide();
 				form->Show();
 			}
@@ -501,6 +507,7 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 				this->lbl_succes->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 				return;
 			}
+			reader->Close();
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("MB xatosi: " + ex->Message, "Tizimda xatolik", MessageBoxButtons::OK, MessageBoxIcon::Error);

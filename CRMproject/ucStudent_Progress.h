@@ -5,6 +5,7 @@ using namespace System::ComponentModel;
 using namespace System::Collections;
 using namespace System::Windows::Forms;
 using namespace System::Data;
+using namespace System::Data::SqlClient;
 using namespace System::Drawing;
 
 
@@ -35,6 +36,8 @@ namespace CRMproject {
 				delete components;
 			}
 		}
+	public:
+		System::String^ studentName;
 	private: System::Windows::Forms::ProgressBar^ pbCoins1;
 	protected:
 
@@ -58,8 +61,10 @@ namespace CRMproject {
 
 
 	private: System::Windows::Forms::ProgressBar^ pbCoins2;
-	private: System::Windows::Forms::Label^ label6;
-	private: System::Windows::Forms::Label^ label8;
+	private: System::Windows::Forms::Label^ labelToTop;
+	private: System::Windows::Forms::Label^ labelToNext;
+
+
 	private: System::Windows::Forms::DataGridView^ GroupsList;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colCoinsID;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ coinsDate;
@@ -107,8 +112,8 @@ namespace CRMproject {
 			this->label4 = (gcnew System::Windows::Forms::Label());
 			this->davomat = (gcnew System::Windows::Forms::Label());
 			this->pbCoins2 = (gcnew System::Windows::Forms::ProgressBar());
-			this->label6 = (gcnew System::Windows::Forms::Label());
-			this->label8 = (gcnew System::Windows::Forms::Label());
+			this->labelToTop = (gcnew System::Windows::Forms::Label());
+			this->labelToNext = (gcnew System::Windows::Forms::Label());
 			this->GroupsList = (gcnew System::Windows::Forms::DataGridView());
 			this->colCoinsID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->coinsDate = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
@@ -134,10 +139,11 @@ namespace CRMproject {
 			// 
 			// pbCoins1
 			// 
-			this->pbCoins1->Location = System::Drawing::Point(478, 49);
+			this->pbCoins1->Location = System::Drawing::Point(637, 60);
+			this->pbCoins1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->pbCoins1->Maximum = 5000;
 			this->pbCoins1->Name = L"pbCoins1";
-			this->pbCoins1->Size = System::Drawing::Size(332, 27);
+			this->pbCoins1->Size = System::Drawing::Size(443, 33);
 			this->pbCoins1->Style = System::Windows::Forms::ProgressBarStyle::Continuous;
 			this->pbCoins1->TabIndex = 0;
 			this->pbCoins1->Value = 400;
@@ -149,17 +155,19 @@ namespace CRMproject {
 			this->panel1->Controls->Add(this->pictureBox1);
 			this->panel1->Controls->Add(this->label2);
 			this->panel1->Controls->Add(this->label1);
-			this->panel1->Location = System::Drawing::Point(32, 25);
+			this->panel1->Location = System::Drawing::Point(43, 31);
+			this->panel1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(174, 69);
+			this->panel1->Size = System::Drawing::Size(232, 85);
 			this->panel1->TabIndex = 1;
 			// 
 			// pictureBox1
 			// 
 			this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
-			this->pictureBox1->Location = System::Drawing::Point(11, 37);
+			this->pictureBox1->Location = System::Drawing::Point(15, 46);
+			this->pictureBox1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->pictureBox1->Name = L"pictureBox1";
-			this->pictureBox1->Size = System::Drawing::Size(27, 25);
+			this->pictureBox1->Size = System::Drawing::Size(36, 31);
 			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox1->TabIndex = 2;
 			this->pictureBox1->TabStop = false;
@@ -171,9 +179,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label2->Location = System::Drawing::Point(42, 37);
+			this->label2->Location = System::Drawing::Point(56, 46);
+			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(42, 26);
+			this->label2->Size = System::Drawing::Size(53, 32);
 			this->label2->TabIndex = 0;
 			this->label2->Text = L"999";
 			// 
@@ -184,9 +193,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label1->Location = System::Drawing::Point(3, 8);
+			this->label1->Location = System::Drawing::Point(4, 10);
+			this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(157, 27);
+			this->label1->Size = System::Drawing::Size(203, 35);
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Jami tanglalar:";
 			// 
@@ -199,17 +209,19 @@ namespace CRMproject {
 			this->panel2->Controls->Add(this->pictureBox4);
 			this->panel2->Controls->Add(this->label3);
 			this->panel2->Controls->Add(this->label4);
-			this->panel2->Location = System::Drawing::Point(242, 25);
+			this->panel2->Location = System::Drawing::Point(323, 31);
+			this->panel2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->panel2->Name = L"panel2";
-			this->panel2->Size = System::Drawing::Size(180, 69);
+			this->panel2->Size = System::Drawing::Size(240, 85);
 			this->panel2->TabIndex = 1;
 			// 
 			// pictureBox3
 			// 
 			this->pictureBox3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox3.Image")));
-			this->pictureBox3->Location = System::Drawing::Point(64, 38);
+			this->pictureBox3->Location = System::Drawing::Point(85, 47);
+			this->pictureBox3->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->pictureBox3->Name = L"pictureBox3";
-			this->pictureBox3->Size = System::Drawing::Size(27, 25);
+			this->pictureBox3->Size = System::Drawing::Size(36, 31);
 			this->pictureBox3->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox3->TabIndex = 2;
 			this->pictureBox3->TabStop = false;
@@ -218,9 +230,10 @@ namespace CRMproject {
 			// pictureBox2
 			// 
 			this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
-			this->pictureBox2->Location = System::Drawing::Point(64, 38);
+			this->pictureBox2->Location = System::Drawing::Point(85, 47);
+			this->pictureBox2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->pictureBox2->Name = L"pictureBox2";
-			this->pictureBox2->Size = System::Drawing::Size(27, 25);
+			this->pictureBox2->Size = System::Drawing::Size(36, 31);
 			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox2->TabIndex = 2;
 			this->pictureBox2->TabStop = false;
@@ -228,9 +241,10 @@ namespace CRMproject {
 			// pictureBox4
 			// 
 			this->pictureBox4->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox4.Image")));
-			this->pictureBox4->Location = System::Drawing::Point(64, 38);
+			this->pictureBox4->Location = System::Drawing::Point(85, 47);
+			this->pictureBox4->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->pictureBox4->Name = L"pictureBox4";
-			this->pictureBox4->Size = System::Drawing::Size(27, 25);
+			this->pictureBox4->Size = System::Drawing::Size(36, 31);
 			this->pictureBox4->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox4->TabIndex = 2;
 			this->pictureBox4->TabStop = false;
@@ -243,9 +257,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label3->Location = System::Drawing::Point(6, 37);
+			this->label3->Location = System::Drawing::Point(8, 46);
+			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(60, 26);
+			this->label3->Size = System::Drawing::Size(76, 32);
 			this->label3->TabIndex = 0;
 			this->label3->Text = L"100 %";
 			// 
@@ -256,9 +271,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label4->Location = System::Drawing::Point(3, 8);
+			this->label4->Location = System::Drawing::Point(4, 10);
+			this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(106, 27);
+			this->label4->Size = System::Drawing::Size(133, 35);
 			this->label4->TabIndex = 0;
 			this->label4->Text = L"Davomat:";
 			// 
@@ -270,47 +286,51 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->davomat->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->davomat->Location = System::Drawing::Point(27, 97);
+			this->davomat->Location = System::Drawing::Point(36, 119);
+			this->davomat->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->davomat->Name = L"davomat";
-			this->davomat->Size = System::Drawing::Size(301, 27);
+			this->davomat->Size = System::Drawing::Size(389, 35);
 			this->davomat->TabIndex = 2;
 			this->davomat->Text = L"Xozircha yaxshi ketmoqdasiz.";
 			// 
 			// pbCoins2
 			// 
-			this->pbCoins2->Location = System::Drawing::Point(478, 114);
+			this->pbCoins2->Location = System::Drawing::Point(637, 140);
+			this->pbCoins2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->pbCoins2->Maximum = 1000;
 			this->pbCoins2->Name = L"pbCoins2";
-			this->pbCoins2->Size = System::Drawing::Size(332, 27);
+			this->pbCoins2->Size = System::Drawing::Size(443, 33);
 			this->pbCoins2->Style = System::Windows::Forms::ProgressBarStyle::Continuous;
 			this->pbCoins2->TabIndex = 0;
 			this->pbCoins2->Value = 400;
 			// 
-			// label6
+			// labelToTop
 			// 
-			this->label6->AutoSize = true;
-			this->label6->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->labelToTop->AutoSize = true;
+			this->labelToTop->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			this->labelToTop->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label6->Location = System::Drawing::Point(474, 22);
-			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(282, 24);
-			this->label6->TabIndex = 31;
-			this->label6->Text = L"Top 1 darajasigacha: 150/5000";
+			this->labelToTop->Location = System::Drawing::Point(632, 27);
+			this->labelToTop->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->labelToTop->Name = L"labelToTop";
+			this->labelToTop->Size = System::Drawing::Size(356, 29);
+			this->labelToTop->TabIndex = 31;
+			this->labelToTop->Text = L"Top 1 darajasigacha: 150/5000";
 			// 
-			// label8
+			// labelToNext
 			// 
-			this->label8->AutoSize = true;
-			this->label8->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->labelToNext->AutoSize = true;
+			this->labelToNext->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label8->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			this->labelToNext->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label8->Location = System::Drawing::Point(474, 87);
-			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(285, 24);
-			this->label8->TabIndex = 32;
-			this->label8->Text = L"Keyingi darajagacha: 150/1000";
+			this->labelToNext->Location = System::Drawing::Point(632, 107);
+			this->labelToNext->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->labelToNext->Name = L"labelToNext";
+			this->labelToNext->Size = System::Drawing::Size(360, 29);
+			this->labelToNext->TabIndex = 32;
+			this->labelToNext->Text = L"Keyingi darajagacha: 150/1000";
 			// 
 			// GroupsList
 			// 
@@ -366,15 +386,15 @@ namespace CRMproject {
 			this->GroupsList->EnableHeadersVisualStyles = false;
 			this->GroupsList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->GroupsList->Location = System::Drawing::Point(456, 326);
-			this->GroupsList->Margin = System::Windows::Forms::Padding(2);
+			this->GroupsList->Location = System::Drawing::Point(608, 401);
+			this->GroupsList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->GroupsList->Name = L"GroupsList";
 			this->GroupsList->ReadOnly = true;
 			this->GroupsList->RowHeadersVisible = false;
 			this->GroupsList->RowHeadersWidth = 51;
 			this->GroupsList->RowTemplate->Height = 24;
 			this->GroupsList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->GroupsList->Size = System::Drawing::Size(366, 179);
+			this->GroupsList->Size = System::Drawing::Size(488, 220);
 			this->GroupsList->TabIndex = 33;
 			// 
 			// colCoinsID
@@ -462,15 +482,15 @@ namespace CRMproject {
 			this->dataGridView1->EnableHeadersVisualStyles = false;
 			this->dataGridView1->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->dataGridView1->Location = System::Drawing::Point(20, 192);
-			this->dataGridView1->Margin = System::Windows::Forms::Padding(2);
+			this->dataGridView1->Location = System::Drawing::Point(27, 236);
+			this->dataGridView1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->dataGridView1->Name = L"dataGridView1";
 			this->dataGridView1->ReadOnly = true;
 			this->dataGridView1->RowHeadersVisible = false;
 			this->dataGridView1->RowHeadersWidth = 51;
 			this->dataGridView1->RowTemplate->Height = 24;
 			this->dataGridView1->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dataGridView1->Size = System::Drawing::Size(424, 315);
+			this->dataGridView1->Size = System::Drawing::Size(565, 388);
 			this->dataGridView1->TabIndex = 33;
 			// 
 			// dataGridViewTextBoxColumn1
@@ -512,9 +532,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label7->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label7->Location = System::Drawing::Point(27, 160);
+			this->label7->Location = System::Drawing::Point(36, 197);
+			this->label7->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label7->Name = L"label7";
-			this->label7->Size = System::Drawing::Size(281, 27);
+			this->label7->Size = System::Drawing::Size(366, 35);
 			this->label7->TabIndex = 2;
 			this->label7->Text = L"Guruhdagi top 5 o\'quvchilar";
 			// 
@@ -526,9 +547,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label9->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label9->Location = System::Drawing::Point(456, 286);
+			this->label9->Location = System::Drawing::Point(608, 352);
+			this->label9->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label9->Name = L"label9";
-			this->label9->Size = System::Drawing::Size(248, 27);
+			this->label9->Size = System::Drawing::Size(319, 35);
 			this->label9->TabIndex = 2;
 			this->label9->Text = L"Tangalar va faollik tarixi";
 			// 
@@ -539,23 +561,24 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->topCoins_label->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->topCoins_label->Location = System::Drawing::Point(482, 163);
+			this->topCoins_label->Location = System::Drawing::Point(643, 201);
+			this->topCoins_label->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->topCoins_label->Name = L"topCoins_label";
-			this->topCoins_label->Size = System::Drawing::Size(76, 24);
+			this->topCoins_label->Size = System::Drawing::Size(96, 29);
 			this->topCoins_label->TabIndex = 34;
 			this->topCoins_label->Text = L"label10";
 			// 
 			// ucStudent_Progress
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
 			this->Controls->Add(this->topCoins_label);
 			this->Controls->Add(this->dataGridView1);
 			this->Controls->Add(this->GroupsList);
-			this->Controls->Add(this->label8);
-			this->Controls->Add(this->label6);
+			this->Controls->Add(this->labelToNext);
+			this->Controls->Add(this->labelToTop);
 			this->Controls->Add(this->label9);
 			this->Controls->Add(this->label7);
 			this->Controls->Add(this->davomat);
@@ -563,8 +586,9 @@ namespace CRMproject {
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->pbCoins2);
 			this->Controls->Add(this->pbCoins1);
+			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->Name = L"ucStudent_Progress";
-			this->Size = System::Drawing::Size(830, 515);
+			this->Size = System::Drawing::Size(1107, 634);
 			this->Load += gcnew System::EventHandler(this, &ucStudent_Progress::ucStudent_Progress_Load);
 			this->panel1->ResumeLayout(false);
 			this->panel1->PerformLayout();
@@ -582,6 +606,22 @@ namespace CRMproject {
 		}
 #pragma endregion
 private: System::Void ucStudent_Progress_Load(System::Object^ sender, System::EventArgs^ e) {
+	String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+	SqlConnection^ conn = gcnew SqlConnection(connString);
+	try {
+		String^ query = "SELECT TOP 1 Coins FROM Students";
+		String^ MYquery = "SELECT TOP 1 Coins FROM Students WHERE Id = (SELECT Id FROM Students WHERE Name = @StudentName)";
+		SqlCommand^ cmd = gcnew SqlCommand(query, conn);
+		cmd->Parameters->AddWithValue("@StudentName", this->studentName);
+	}
+	catch (Exception^ ex) {
+		MessageBox::Show("Tizimda xatolik: " + ex->Message);
+	}
+	finally {
+		conn->Close();
+	}
+
+
 	// Top 3lar uchun gaplar
 	// 1-orin: Siz markaz yetakchisisiz!
 	// 2-orin: Ajoyib natija! 1-o'ringa oz qoldi!

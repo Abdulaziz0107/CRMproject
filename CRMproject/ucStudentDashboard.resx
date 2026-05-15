@@ -117,20 +117,17 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="colName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="FullName.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
-  <metadata name="topStudentFullname.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="topTotalCoins.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="Coins.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DQAACw0B7QfALAAACQ1JREFUaEPtmAlQk2cexrPDTThDAiiiFo/aHbVqt8te1e3YVXe2rdPd2t3u1d2t
+        DAAACwwBP0AiyAAACQ1JREFUaEPtmAlQk2cexrPDTThDAiiiFo/aHbVqt8te1e3YVXe2rdPd2t3u1d2t
         u1OrFcRFUFQUlWKRQ0CpIiqKosilVq1XseqyHhCSQLhEMYGQBAgJ5E6AZ9/vy6fjgRAE25kdnpkMAzN5
         3+f3fe/7/z9/WKMa1ahG9f8hc/XSWSbBnyKM/PcLjLfeERlvLug0lM216q+FWg2ls1X6y68IdRdCTmjP
         jY3Qnea9ynzt+xUaYr0sd6IjLA2rai21y2Gu/hhm4Z9h4i+B6fa7MN5cCGPZPBiu/QSGK7Ohv/xDEAjo

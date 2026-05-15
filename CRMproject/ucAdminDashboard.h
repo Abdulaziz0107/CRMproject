@@ -41,7 +41,8 @@ namespace CRMproject {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ dateTime;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Surname;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colName;
-	private: System::Windows::Forms::DataGridView^ new_joined_list;
+	private: System::Windows::Forms::DataGridView^ active_user_list;
+
 
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ statusRolePlay;
 	private: System::Windows::Forms::Label^ lblAllStudent;
@@ -73,14 +74,20 @@ namespace CRMproject {
 
 
 	private: System::Windows::Forms::Panel^ panel2;
-	private: System::Windows::Forms::DataGridView^ active_user_list;
+
 
 	private: System::Windows::Forms::Label^ label7;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ activeStudent;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ lider_Coins;
+
+
 	private: System::Windows::Forms::Label^ label8;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ debtName;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ debtPrice;
+	private: System::Windows::Forms::DataGridView^ top_liders;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ activeStdName;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ lider_coins;
+
+
+
 
 
 	private:
@@ -96,17 +103,23 @@ namespace CRMproject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle10 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle11 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle12 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(ucAdminDashboard::typeid));
-			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea1 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-			System::Windows::Forms::DataVisualization::Charting::Legend^ legend1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-			System::Windows::Forms::DataVisualization::Charting::Series^ series1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea2 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+			System::Windows::Forms::DataVisualization::Charting::Legend^ legend2 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+			System::Windows::Forms::DataVisualization::Charting::Series^ series2 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle13 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle14 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle15 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle16 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle17 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle18 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->dateTime = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->Surname = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->new_joined_list = (gcnew System::Windows::Forms::DataGridView());
+			this->active_user_list = (gcnew System::Windows::Forms::DataGridView());
 			this->statusRolePlay = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->lblAllStudent = (gcnew System::Windows::Forms::Label());
 			this->label1 = (gcnew System::Windows::Forms::Label());
@@ -127,16 +140,16 @@ namespace CRMproject {
 			this->chart1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Chart());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
 			this->debt_list = (gcnew System::Windows::Forms::DataGridView());
-			this->label6 = (gcnew System::Windows::Forms::Label());
-			this->panel2 = (gcnew System::Windows::Forms::Panel());
-			this->active_user_list = (gcnew System::Windows::Forms::DataGridView());
-			this->activeStudent = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->lider_Coins = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->label7 = (gcnew System::Windows::Forms::Label());
-			this->label8 = (gcnew System::Windows::Forms::Label());
 			this->debtName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->debtPrice = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->new_joined_list))->BeginInit();
+			this->label6 = (gcnew System::Windows::Forms::Label());
+			this->panel2 = (gcnew System::Windows::Forms::Panel());
+			this->top_liders = (gcnew System::Windows::Forms::DataGridView());
+			this->label7 = (gcnew System::Windows::Forms::Label());
+			this->label8 = (gcnew System::Windows::Forms::Label());
+			this->activeStdName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->lider_coins = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->active_user_list))->BeginInit();
 			this->panel4->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->panel5->SuspendLayout();
@@ -149,7 +162,7 @@ namespace CRMproject {
 			this->panel1->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->debt_list))->BeginInit();
 			this->panel2->SuspendLayout();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->active_user_list))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->top_liders))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// dateTime
@@ -176,70 +189,71 @@ namespace CRMproject {
 			this->colName->Name = L"colName";
 			this->colName->ReadOnly = true;
 			// 
-			// new_joined_list
+			// active_user_list
 			// 
-			this->new_joined_list->AllowUserToAddRows = false;
-			this->new_joined_list->AllowUserToDeleteRows = false;
-			this->new_joined_list->AllowUserToResizeColumns = false;
-			this->new_joined_list->AllowUserToResizeRows = false;
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
-				static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			this->new_joined_list->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-			this->new_joined_list->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-			this->new_joined_list->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
+			this->active_user_list->AllowUserToAddRows = false;
+			this->active_user_list->AllowUserToDeleteRows = false;
+			this->active_user_list->AllowUserToResizeColumns = false;
+			this->active_user_list->AllowUserToResizeRows = false;
+			dataGridViewCellStyle10->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			this->new_joined_list->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			this->new_joined_list->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
-			this->new_joined_list->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
-			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
-				static_cast<System::Int32>(static_cast<System::Byte>(37)));
-			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			dataGridViewCellStyle10->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F));
+			dataGridViewCellStyle10->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+			dataGridViewCellStyle10->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
+			dataGridViewCellStyle10->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			this->active_user_list->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle10;
+			this->active_user_list->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->active_user_list->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
+				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->active_user_list->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->active_user_list->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
+			this->active_user_list->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
+			dataGridViewCellStyle11->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle11->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
 				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
-			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->new_joined_list->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-			this->new_joined_list->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->new_joined_list->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(4) {
+			dataGridViewCellStyle11->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			dataGridViewCellStyle11->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle11->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
+			dataGridViewCellStyle11->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle11->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->active_user_list->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
+			this->active_user_list->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->active_user_list->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(4) {
 				this->colName,
 					this->Surname, this->dateTime, this->statusRolePlay
 			});
-			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-				static_cast<System::Int32>(static_cast<System::Byte>(46)));
-			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
+			dataGridViewCellStyle12->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle12->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)),
+				static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			dataGridViewCellStyle12->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
 				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			dataGridViewCellStyle12->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+			dataGridViewCellStyle12->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
 				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+			dataGridViewCellStyle12->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->new_joined_list->DefaultCellStyle = dataGridViewCellStyle3;
-			this->new_joined_list->EnableHeadersVisualStyles = false;
-			this->new_joined_list->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
+			dataGridViewCellStyle12->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->active_user_list->DefaultCellStyle = dataGridViewCellStyle12;
+			this->active_user_list->EnableHeadersVisualStyles = false;
+			this->active_user_list->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->new_joined_list->Location = System::Drawing::Point(13, 357);
-			this->new_joined_list->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
-			this->new_joined_list->Name = L"new_joined_list";
-			this->new_joined_list->ReadOnly = true;
-			this->new_joined_list->RowHeadersVisible = false;
-			this->new_joined_list->RowHeadersWidth = 51;
-			this->new_joined_list->RowTemplate->Height = 24;
-			this->new_joined_list->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->new_joined_list->Size = System::Drawing::Size(713, 270);
-			this->new_joined_list->TabIndex = 18;
+			this->active_user_list->Location = System::Drawing::Point(13, 357);
+			this->active_user_list->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->active_user_list->Name = L"active_user_list";
+			this->active_user_list->ReadOnly = true;
+			this->active_user_list->RowHeadersVisible = false;
+			this->active_user_list->RowHeadersWidth = 51;
+			this->active_user_list->RowTemplate->Height = 24;
+			this->active_user_list->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->active_user_list->Size = System::Drawing::Size(713, 270);
+			this->active_user_list->TabIndex = 18;
 			// 
 			// statusRolePlay
 			// 
@@ -458,50 +472,50 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
 			this->chart1->BorderlineDashStyle = System::Windows::Forms::DataVisualization::Charting::ChartDashStyle::Dash;
 			this->chart1->BorderlineWidth = 0;
-			chartArea1->AxisX->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			chartArea2->AxisX->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisX->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->AxisX->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisX->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+			chartArea2->AxisX->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			chartArea1->AxisX2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->AxisX2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisX2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			chartArea2->AxisX2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisY->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			chartArea2->AxisY->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisY->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->AxisY->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisY->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+			chartArea2->AxisY->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			chartArea1->AxisY2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->AxisY2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->AxisY2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+			chartArea2->AxisY2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+			chartArea2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
-			chartArea1->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			chartArea2->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			chartArea1->Name = L"ChartArea1";
-			this->chart1->ChartAreas->Add(chartArea1);
-			legend1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
+			chartArea2->Name = L"ChartArea1";
+			this->chart1->ChartAreas->Add(chartArea2);
+			legend2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
 				static_cast<System::Int32>(static_cast<System::Byte>(37)));
-			legend1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+			legend2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			legend1->Name = L"Legend1";
-			this->chart1->Legends->Add(legend1);
+			legend2->Name = L"Legend1";
+			this->chart1->Legends->Add(legend2);
 			this->chart1->Location = System::Drawing::Point(160, 110);
 			this->chart1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->chart1->Name = L"chart1";
-			series1->BorderWidth = 3;
-			series1->ChartArea = L"ChartArea1";
-			series1->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::Spline;
-			series1->Color = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
+			series2->BorderWidth = 3;
+			series2->ChartArea = L"ChartArea1";
+			series2->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::Spline;
+			series2->Color = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
 				static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			series1->IsVisibleInLegend = false;
-			series1->Legend = L"Legend1";
-			series1->Name = L"Series1";
-			this->chart1->Series->Add(series1);
+			series2->IsVisibleInLegend = false;
+			series2->Legend = L"Legend1";
+			series2->Name = L"Series1";
+			this->chart1->Series->Add(series2);
 			this->chart1->Size = System::Drawing::Size(492, 238);
 			this->chart1->TabIndex = 24;
 			this->chart1->Text = L"chart1";
@@ -524,12 +538,50 @@ namespace CRMproject {
 			this->debt_list->AllowUserToDeleteRows = false;
 			this->debt_list->AllowUserToResizeColumns = false;
 			this->debt_list->AllowUserToResizeRows = false;
+			dataGridViewCellStyle13->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
+				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			dataGridViewCellStyle13->Font = (gcnew System::Drawing::Font(L"Segoe UI", 8));
+			dataGridViewCellStyle13->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle13->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
+			dataGridViewCellStyle13->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			this->debt_list->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
 			this->debt_list->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->debt_list->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->debt_list->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->debt_list->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
+			this->debt_list->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
+			dataGridViewCellStyle14->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle14->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
+			dataGridViewCellStyle14->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold));
+			dataGridViewCellStyle14->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle14->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
+			dataGridViewCellStyle14->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle14->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->debt_list->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
 			this->debt_list->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->debt_list->ColumnHeadersVisible = false;
 			this->debt_list->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(2) { this->debtName, this->debtPrice });
+			dataGridViewCellStyle15->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle15->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)),
+				static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			dataGridViewCellStyle15->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F));
+			dataGridViewCellStyle15->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle15->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
+			dataGridViewCellStyle15->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			dataGridViewCellStyle15->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->debt_list->DefaultCellStyle = dataGridViewCellStyle15;
+			this->debt_list->EnableHeadersVisualStyles = false;
+			this->debt_list->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(61)));
 			this->debt_list->Location = System::Drawing::Point(0, 32);
 			this->debt_list->Margin = System::Windows::Forms::Padding(4);
 			this->debt_list->Name = L"debt_list";
@@ -538,6 +590,22 @@ namespace CRMproject {
 			this->debt_list->RowHeadersWidth = 51;
 			this->debt_list->Size = System::Drawing::Size(427, 207);
 			this->debt_list->TabIndex = 1;
+			// 
+			// debtName
+			// 
+			this->debtName->DataPropertyName = L"Name";
+			this->debtName->HeaderText = L"Ism";
+			this->debtName->MinimumWidth = 6;
+			this->debtName->Name = L"debtName";
+			this->debtName->ReadOnly = true;
+			// 
+			// debtPrice
+			// 
+			this->debtPrice->DataPropertyName = L"Amount";
+			this->debtPrice->HeaderText = L"Qarz miqdori";
+			this->debtPrice->MinimumWidth = 6;
+			this->debtPrice->Name = L"debtPrice";
+			this->debtPrice->ReadOnly = true;
 			// 
 			// label6
 			// 
@@ -555,7 +623,7 @@ namespace CRMproject {
 			// 
 			this->panel2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			this->panel2->Controls->Add(this->active_user_list);
+			this->panel2->Controls->Add(this->top_liders);
 			this->panel2->Controls->Add(this->label7);
 			this->panel2->Location = System::Drawing::Point(733, 358);
 			this->panel2->Margin = System::Windows::Forms::Padding(4);
@@ -563,43 +631,67 @@ namespace CRMproject {
 			this->panel2->Size = System::Drawing::Size(356, 267);
 			this->panel2->TabIndex = 26;
 			// 
-			// active_user_list
+			// top_liders
 			// 
-			this->active_user_list->AllowUserToAddRows = false;
-			this->active_user_list->AllowUserToDeleteRows = false;
-			this->active_user_list->AllowUserToResizeColumns = false;
-			this->active_user_list->AllowUserToResizeRows = false;
-			this->active_user_list->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-			this->active_user_list->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
+			this->top_liders->AllowUserToAddRows = false;
+			this->top_liders->AllowUserToDeleteRows = false;
+			this->top_liders->AllowUserToResizeColumns = false;
+			this->top_liders->AllowUserToResizeRows = false;
+			dataGridViewCellStyle16->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			this->active_user_list->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->active_user_list->ColumnHeadersVisible = false;
-			this->active_user_list->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(2) {
-				this->activeStudent,
-					this->lider_Coins
+			dataGridViewCellStyle16->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F));
+			dataGridViewCellStyle16->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle16->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
+			dataGridViewCellStyle16->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			this->top_liders->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle16;
+			this->top_liders->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->top_liders->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
+				static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->top_liders->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->top_liders->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
+			this->top_liders->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
+			dataGridViewCellStyle17->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle17->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
+			dataGridViewCellStyle17->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold));
+			dataGridViewCellStyle17->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle17->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
+			dataGridViewCellStyle17->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle17->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->top_liders->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
+			this->top_liders->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->top_liders->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(2) {
+				this->activeStdName,
+					this->lider_coins
 			});
-			this->active_user_list->Location = System::Drawing::Point(0, 34);
-			this->active_user_list->Margin = System::Windows::Forms::Padding(4);
-			this->active_user_list->Name = L"active_user_list";
-			this->active_user_list->ReadOnly = true;
-			this->active_user_list->RowHeadersVisible = false;
-			this->active_user_list->RowHeadersWidth = 51;
-			this->active_user_list->Size = System::Drawing::Size(357, 231);
-			this->active_user_list->TabIndex = 1;
-			// 
-			// activeStudent
-			// 
-			this->activeStudent->HeaderText = L"Ism";
-			this->activeStudent->MinimumWidth = 6;
-			this->activeStudent->Name = L"activeStudent";
-			this->activeStudent->ReadOnly = true;
-			// 
-			// lider_Coins
-			// 
-			this->lider_Coins->HeaderText = L"Tangalar soni";
-			this->lider_Coins->MinimumWidth = 6;
-			this->lider_Coins->Name = L"lider_Coins";
-			this->lider_Coins->ReadOnly = true;
+			dataGridViewCellStyle18->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle18->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)),
+				static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			dataGridViewCellStyle18->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F));
+			dataGridViewCellStyle18->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			dataGridViewCellStyle18->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
+			dataGridViewCellStyle18->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			dataGridViewCellStyle18->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->top_liders->DefaultCellStyle = dataGridViewCellStyle18;
+			this->top_liders->EnableHeadersVisualStyles = false;
+			this->top_liders->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(61)));
+			this->top_liders->Location = System::Drawing::Point(0, 32);
+			this->top_liders->Margin = System::Windows::Forms::Padding(4);
+			this->top_liders->Name = L"top_liders";
+			this->top_liders->ReadOnly = true;
+			this->top_liders->RowHeadersVisible = false;
+			this->top_liders->RowHeadersWidth = 51;
+			this->top_liders->Size = System::Drawing::Size(352, 237);
+			this->top_liders->TabIndex = 1;
 			// 
 			// label7
 			// 
@@ -625,24 +717,24 @@ namespace CRMproject {
 			this->label8->Name = L"label8";
 			this->label8->Size = System::Drawing::Size(125, 52);
 			this->label8->TabIndex = 27;
-			this->label8->Text = L"Oxirgi yilda\r\nqo\'shilganlar";
+			this->label8->Text = L"Joriy yilda\r\nqo\'shilganlar";
 			this->label8->TextAlign = System::Drawing::ContentAlignment::TopRight;
 			// 
-			// debtName
+			// activeStdName
 			// 
-			this->debtName->DataPropertyName = L"Name";
-			this->debtName->HeaderText = L"Ism";
-			this->debtName->MinimumWidth = 6;
-			this->debtName->Name = L"debtName";
-			this->debtName->ReadOnly = true;
+			this->activeStdName->DataPropertyName = L"Ism";
+			this->activeStdName->HeaderText = L"Ism";
+			this->activeStdName->MinimumWidth = 6;
+			this->activeStdName->Name = L"activeStdName";
+			this->activeStdName->ReadOnly = true;
 			// 
-			// debtPrice
+			// lider_coins
 			// 
-			this->debtPrice->DataPropertyName = L"Amount";
-			this->debtPrice->HeaderText = L"Qarz miqdori";
-			this->debtPrice->MinimumWidth = 6;
-			this->debtPrice->Name = L"debtPrice";
-			this->debtPrice->ReadOnly = true;
+			this->lider_coins->DataPropertyName = L"Tangalar_soni";
+			this->lider_coins->HeaderText = L"Tangalar soni";
+			this->lider_coins->MinimumWidth = 6;
+			this->lider_coins->Name = L"lider_coins";
+			this->lider_coins->ReadOnly = true;
 			// 
 			// ucAdminDashboard
 			// 
@@ -653,7 +745,7 @@ namespace CRMproject {
 			this->Controls->Add(this->label8);
 			this->Controls->Add(this->panel2);
 			this->Controls->Add(this->panel1);
-			this->Controls->Add(this->new_joined_list);
+			this->Controls->Add(this->active_user_list);
 			this->Controls->Add(this->panel4);
 			this->Controls->Add(this->panel5);
 			this->Controls->Add(this->panel6);
@@ -663,7 +755,7 @@ namespace CRMproject {
 			this->Name = L"ucAdminDashboard";
 			this->Size = System::Drawing::Size(1107, 634);
 			this->Load += gcnew System::EventHandler(this, &ucAdminDashboard::ucAdminDashboard_Load);
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->new_joined_list))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->active_user_list))->EndInit();
 			this->panel4->ResumeLayout(false);
 			this->panel4->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
@@ -682,7 +774,7 @@ namespace CRMproject {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->debt_list))->EndInit();
 			this->panel2->ResumeLayout(false);
 			this->panel2->PerformLayout();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->active_user_list))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->top_liders))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -715,27 +807,75 @@ namespace CRMproject {
 			SqlCommand^ cmdCount = gcnew SqlCommand(queryCount, conn);
 			int totalStd = Convert::ToInt32(cmdCount->ExecuteScalar());
 			lblAllStudent->Text = totalStd.ToString() + " ta";
-
-			// Oxirgi qo'shilganlar
 			String^ queryLastjoined = "SELECT COUNT(MONTH(JoinedDate)) FROM Students WHERE MONTH(JoinedDate) = MONTH(GETDATE())";
 			SqlCommand^ cmd_last_month = gcnew SqlCommand(queryLastjoined, conn);
 			int lastStdCount = Convert::ToInt32(cmd_last_month->ExecuteScalar());
 			lblNewstudents->Text = "+" + lastStdCount.ToString();
-
 			// Daromad
 			SqlCommand^ cmdIncome = gcnew SqlCommand("SELECT ISNULL(SUM(Amount), 0) FROM Payments", conn);
 			int jamiDaromad = Convert::ToInt32(cmdIncome->ExecuteScalar());
 			lbl_Income->Text = jamiDaromad.ToString("N0") + " UZS";
-
 			
+			// Qarzdorlar
+			String^ queryDebt = "SELECT TOP 15 s.Name + ' ' + s.Surname AS [Name], sub.Price AS [Amount] " +
+				"FROM Students s " +
+				"INNER JOIN GroupStudents gs ON s.Id = gs.StudentId " +
+				"INNER JOIN Groups g ON gs.GroupId = g.Id " +
+				"INNER JOIN Subjects sub ON g.SubjectId = sub.Id " +
+				"WHERE s.Id NOT IN ( " +
+				" SELECT StudentId " +
+				" FROM Payments " +
+				" WHERE MONTH(PaymentDate) = MONTH(GETDATE()) " +
+				" AND YEAR(PaymentDate) = YEAR(GETDATE()) " +
+				") " +
+				"ORDER BY NEWID()";
+			SqlDataAdapter^ daDebt = gcnew SqlDataAdapter(queryDebt, conn);
+			DataTable^ dtDebt = gcnew DataTable();
+			daDebt->Fill(dtDebt);
+			debt_list->AutoGenerateColumns = false;
+			debt_list->DataSource = dtDebt;
+			debt_list->Columns[0]->DataPropertyName = "Name";
+			debt_list->Columns[1]->DataPropertyName = "Amount";
+
+			// Yangi qo'shilganlar
+			String^ queryRecent = "SELECT TOP 15 Name AS [Ism], Surname AS [Familiya], JoinedDate AS [Sana], Status " +
+				"FROM ( " +
+				" SELECT Name, Surname, JoinedDate, N'O''quvchi' AS Status FROM Students " +
+				" UNION ALL " +
+				" SELECT Name, Surname, JoinedDate, N'O''qituvchi' AS Status FROM Teachers " +
+				") AS BirlashganJadval " +
+				"ORDER BY JoinedDate DESC";
+			SqlDataAdapter^ daRecent = gcnew SqlDataAdapter(queryRecent, conn);
+			DataTable^ dtRecent = gcnew DataTable();
+			daRecent->Fill(dtRecent);
+			active_user_list->AutoGenerateColumns = false;
+			active_user_list->DataSource = dtRecent;
+			active_user_list->Columns[0]->AutoSizeMode = DataGridViewAutoSizeColumnMode::DisplayedCells;
+			active_user_list->Columns[0]->DataPropertyName = "Ism";
+			active_user_list->Columns[1]->DataPropertyName = "Familiya";
+			active_user_list->Columns[2]->DataPropertyName = "Sana";
+			active_user_list->Columns[3]->DataPropertyName = "Status";
+
+			// Top liders
+			String^ queryLeaders = "SELECT TOP 15 " +
+				"Name + ' ' + Surname AS [Ism], " +
+				"Coins AS [Tangalar_soni] " +
+				"FROM Students " +
+				"ORDER BY Coins DESC";
+
+			SqlDataAdapter^ daLeaders = gcnew SqlDataAdapter(queryLeaders, conn);
+			DataTable^ dtLeaders = gcnew DataTable();
+			daLeaders->Fill(dtLeaders);
+			top_liders->AutoGenerateColumns = false;
+			top_liders->DataSource = dtLeaders;
+			top_liders->Columns[0]->DataPropertyName = "Ism";
+			top_liders->Columns[1]->DataPropertyName = "Tangalar_soni";
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("Xatolik yuz berdi: " + ex->Message, "Xato", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 		finally {
-			if (conn->State == ConnectionState::Open) {
-				conn->Close();
-			}
+			conn->Close();
 		}
 	}
 };

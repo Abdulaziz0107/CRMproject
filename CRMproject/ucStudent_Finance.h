@@ -5,6 +5,7 @@ using namespace System::ComponentModel;
 using namespace System::Collections;
 using namespace System::Windows::Forms;
 using namespace System::Data;
+using namespace System::Data::SqlClient;
 using namespace System::Drawing;
 
 
@@ -35,6 +36,8 @@ namespace CRMproject {
 				delete components;
 			}
 		}
+	public:
+		System::String^ studentName;
 	private: System::Windows::Forms::DataGridView^ studentPaymentList;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ stdPayID;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ stdSubject;
@@ -50,6 +53,7 @@ namespace CRMproject {
 	private: System::Windows::Forms::Label^ label3;
 	private: System::Windows::Forms::Label^ lbl_PaymentAmount;
 	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::Button^ button1;
 	protected:
 
 	protected:
@@ -83,12 +87,13 @@ namespace CRMproject {
 			this->stdPaymentDate = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->stdForMonth = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
-			this->label1 = (gcnew System::Windows::Forms::Label());
-			this->Label_isPaid = (gcnew System::Windows::Forms::Label());
+			this->label4 = (gcnew System::Windows::Forms::Label());
+			this->label3 = (gcnew System::Windows::Forms::Label());
 			this->lbl_PaymentAmount = (gcnew System::Windows::Forms::Label());
 			this->label2 = (gcnew System::Windows::Forms::Label());
-			this->label3 = (gcnew System::Windows::Forms::Label());
-			this->label4 = (gcnew System::Windows::Forms::Label());
+			this->Label_isPaid = (gcnew System::Windows::Forms::Label());
+			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->button1 = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->studentPaymentList))->BeginInit();
 			this->panel1->SuspendLayout();
 			this->SuspendLayout();
@@ -147,15 +152,15 @@ namespace CRMproject {
 			this->studentPaymentList->EnableHeadersVisualStyles = false;
 			this->studentPaymentList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->studentPaymentList->Location = System::Drawing::Point(2, 294);
-			this->studentPaymentList->Margin = System::Windows::Forms::Padding(2);
+			this->studentPaymentList->Location = System::Drawing::Point(3, 362);
+			this->studentPaymentList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->studentPaymentList->Name = L"studentPaymentList";
 			this->studentPaymentList->ReadOnly = true;
 			this->studentPaymentList->RowHeadersVisible = false;
 			this->studentPaymentList->RowHeadersWidth = 51;
 			this->studentPaymentList->RowTemplate->Height = 24;
 			this->studentPaymentList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->studentPaymentList->Size = System::Drawing::Size(826, 219);
+			this->studentPaymentList->Size = System::Drawing::Size(1101, 270);
 			this->studentPaymentList->TabIndex = 20;
 			// 
 			// stdPayID
@@ -169,6 +174,7 @@ namespace CRMproject {
 			// stdSubject
 			// 
 			this->stdSubject->HeaderText = L"Fan nomi";
+			this->stdSubject->MinimumWidth = 6;
 			this->stdSubject->Name = L"stdSubject";
 			this->stdSubject->ReadOnly = true;
 			// 
@@ -205,41 +211,45 @@ namespace CRMproject {
 			this->panel1->Controls->Add(this->label1);
 			this->panel1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->panel1->Location = System::Drawing::Point(68, 54);
+			this->panel1->Location = System::Drawing::Point(20, 26);
+			this->panel1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(376, 127);
+			this->panel1->Size = System::Drawing::Size(501, 156);
 			this->panel1->TabIndex = 21;
 			// 
-			// label1
+			// label4
 			// 
-			this->label1->AutoSize = true;
-			this->label1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->label4->AutoSize = true;
+			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label1->Location = System::Drawing::Point(15, 17);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(124, 27);
-			this->label1->TabIndex = 0;
-			this->label1->Text = L"Joriy holat:";
+			this->label4->Location = System::Drawing::Point(92, 106);
+			this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label4->Name = L"label4";
+			this->label4->Size = System::Drawing::Size(112, 29);
+			this->label4->TabIndex = 1;
+			this->label4->Text = L"Fan nomi";
 			// 
-			// Label_isPaid
+			// label3
 			// 
-			this->Label_isPaid->AutoSize = true;
-			this->Label_isPaid->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->label3->AutoSize = true;
+			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->Label_isPaid->Location = System::Drawing::Point(145, 20);
-			this->Label_isPaid->Name = L"Label_isPaid";
-			this->Label_isPaid->Size = System::Drawing::Size(95, 24);
-			this->Label_isPaid->TabIndex = 1;
-			this->Label_isPaid->Text = L"To\'langan.";
+			this->label3->Location = System::Drawing::Point(21, 106);
+			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(61, 29);
+			this->label3->TabIndex = 1;
+			this->label3->Text = L"Fan:";
 			// 
 			// lbl_PaymentAmount
 			// 
 			this->lbl_PaymentAmount->AutoSize = true;
 			this->lbl_PaymentAmount->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->lbl_PaymentAmount->Location = System::Drawing::Point(5, 53);
+			this->lbl_PaymentAmount->Location = System::Drawing::Point(7, 65);
+			this->lbl_PaymentAmount->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lbl_PaymentAmount->Name = L"lbl_PaymentAmount";
-			this->lbl_PaymentAmount->Size = System::Drawing::Size(206, 24);
+			this->lbl_PaymentAmount->Size = System::Drawing::Size(261, 29);
 			this->lbl_PaymentAmount->TabIndex = 1;
 			this->lbl_PaymentAmount->Text = L"Jami to\'langan summa:";
 			// 
@@ -248,44 +258,62 @@ namespace CRMproject {
 			this->label2->AutoSize = true;
 			this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label2->Location = System::Drawing::Point(217, 53);
+			this->label2->Location = System::Drawing::Point(289, 65);
+			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(118, 24);
+			this->label2->Size = System::Drawing::Size(152, 29);
 			this->label2->TabIndex = 1;
 			this->label2->Text = L"1000000 UZS";
 			// 
-			// label3
+			// Label_isPaid
 			// 
-			this->label3->AutoSize = true;
-			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->Label_isPaid->AutoSize = true;
+			this->Label_isPaid->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label3->Location = System::Drawing::Point(16, 86);
-			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(47, 24);
-			this->label3->TabIndex = 1;
-			this->label3->Text = L"Fan:";
+			this->Label_isPaid->Location = System::Drawing::Point(193, 25);
+			this->Label_isPaid->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->Label_isPaid->Name = L"Label_isPaid";
+			this->Label_isPaid->Size = System::Drawing::Size(121, 29);
+			this->Label_isPaid->TabIndex = 1;
+			this->Label_isPaid->Text = L"To\'langan.";
 			// 
-			// label4
+			// label1
 			// 
-			this->label4->AutoSize = true;
-			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->label1->AutoSize = true;
+			this->label1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label4->Location = System::Drawing::Point(69, 86);
-			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(87, 24);
-			this->label4->TabIndex = 1;
-			this->label4->Text = L"Fan nomi";
+			this->label1->Location = System::Drawing::Point(20, 21);
+			this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label1->Name = L"label1";
+			this->label1->Size = System::Drawing::Size(160, 35);
+			this->label1->TabIndex = 0;
+			this->label1->Text = L"Joriy holat:";
+			// 
+			// button1
+			// 
+			this->button1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->button1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold));
+			this->button1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->button1->Location = System::Drawing::Point(756, 74);
+			this->button1->Name = L"button1";
+			this->button1->Size = System::Drawing::Size(222, 61);
+			this->button1->TabIndex = 22;
+			this->button1->Text = L"Do\'kon";
+			this->button1->UseVisualStyleBackColor = true;
 			// 
 			// ucStudent_Finance
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->Controls->Add(this->button1);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->studentPaymentList);
+			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
 			this->Name = L"ucStudent_Finance";
-			this->Size = System::Drawing::Size(830, 515);
+			this->Size = System::Drawing::Size(1107, 634);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->studentPaymentList))->EndInit();
 			this->panel1->ResumeLayout(false);
 			this->panel1->PerformLayout();
