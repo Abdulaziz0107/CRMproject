@@ -71,12 +71,19 @@ namespace CRMproject {
     private:
         List<Teacher^>^ BarchaOqituvchilar;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ teacherID;
-    private: System::Windows::Forms::DataGridViewTextBoxColumn^ hiddenId;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ teacherName;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ Teacher_phone;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ teacherSubject;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ teacherLogin;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ teacherPassword;
+    private: System::Windows::Forms::DataGridViewTextBoxColumn^ hiddenId;
+
+
+
+
+
+
+
 
 
 
@@ -128,12 +135,12 @@ namespace CRMproject {
             this->btnAddNewTeacher = (gcnew System::Windows::Forms::Button());
             this->DGV_teachersList = (gcnew System::Windows::Forms::DataGridView());
             this->teacherID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-            this->hiddenId = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->teacherName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->Teacher_phone = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->teacherSubject = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->teacherLogin = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->teacherPassword = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+            this->hiddenId = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart1))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->DGV_teachersList))->BeginInit();
@@ -378,7 +385,7 @@ namespace CRMproject {
             this->DGV_teachersList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
             this->DGV_teachersList->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(7) {
                 this->teacherID,
-                    this->hiddenId, this->teacherName, this->Teacher_phone, this->teacherSubject, this->teacherLogin, this->teacherPassword
+                    this->teacherName, this->Teacher_phone, this->teacherSubject, this->teacherLogin, this->teacherPassword, this->hiddenId
             });
             dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
             dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
@@ -415,15 +422,6 @@ namespace CRMproject {
             this->teacherID->MinimumWidth = 6;
             this->teacherID->Name = L"teacherID";
             this->teacherID->ReadOnly = true;
-            // 
-            // hiddenId
-            // 
-            this->hiddenId->DataPropertyName = L"hiddenId";
-            this->hiddenId->HeaderText = L"ID";
-            this->hiddenId->MinimumWidth = 6;
-            this->hiddenId->Name = L"hiddenId";
-            this->hiddenId->ReadOnly = true;
-            this->hiddenId->Visible = false;
             // 
             // teacherName
             // 
@@ -463,6 +461,15 @@ namespace CRMproject {
             this->teacherPassword->Name = L"teacherPassword";
             this->teacherPassword->ReadOnly = true;
             this->teacherPassword->Visible = false;
+            // 
+            // hiddenId
+            // 
+            this->hiddenId->DataPropertyName = L"hiddenId";
+            this->hiddenId->HeaderText = L"ID";
+            this->hiddenId->MinimumWidth = 6;
+            this->hiddenId->Name = L"hiddenId";
+            this->hiddenId->ReadOnly = true;
+            this->hiddenId->Visible = false;
             // 
             // ucAdmin_Teachers
             // 
@@ -525,7 +532,7 @@ namespace CRMproject {
             }
             readPie->Close();
 
-            String^ queryT = "SELECT Id AS hiddenId, Name, Surname, Phone, Login, Password, sub.SubjectName AS Subject " +
+            String^ queryT = "SELECT t.Id AS hiddenId, t.Name, t.Surname, t.Phone, t.Login, t.Password, sub.SubjectName AS Subject " +
                 "FROM Teachers t " +
                 "INNER JOIN Subjects sub ON t.SubjectId = sub.Id";
             SqlCommand^ cmdT = gcnew SqlCommand(queryT, conn);
@@ -540,7 +547,7 @@ namespace CRMproject {
                 t->Subject = dtReader["Subject"]->ToString();
                 t->login = dtReader["Login"]->ToString();
                 t->password = dtReader["Password"]->ToString();
-                t->Id = dtReader["hiddenId"];
+                t->Id = Convert::ToInt32(dtReader["hiddenId"]);
                 BarchaOqituvchilar->Add(t);
             }
             dtReader->Close();
@@ -548,8 +555,8 @@ namespace CRMproject {
             DGV_teachersList->DataSource = BarchaOqituvchilar;
             DGV_teachersList->Columns[0]->AutoSizeMode = DataGridViewAutoSizeColumnMode::DisplayedCells;
             DGV_teachersList->Columns[1]->DataPropertyName = "FullName";
-            DGV_teachersList->Columns[3]->DataPropertyName = "phone";
-            DGV_teachersList->Columns[2]->DataPropertyName = "Subject";
+            DGV_teachersList->Columns[2]->DataPropertyName = "phone";
+            DGV_teachersList->Columns[3]->DataPropertyName = "Subject";
             DGV_teachersList->Columns[4]->DataPropertyName = "login";
             DGV_teachersList->Columns[5]->DataPropertyName = "password";
 			DGV_teachersList->Columns[6]->DataPropertyName = "hiddenId";

@@ -1,5 +1,5 @@
 #pragma once
-
+#include"StoreForm.h"
 using namespace System;
 using namespace System::ComponentModel;
 using namespace System::Collections;
@@ -69,6 +69,8 @@ namespace CRMproject {
 
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ FullName;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Coins;
+	private: System::Windows::Forms::Button^ storeBtn;
+
 
 
 
@@ -122,6 +124,7 @@ namespace CRMproject {
 			this->label12 = (gcnew System::Windows::Forms::Label());
 			this->DateCoinsBox = (gcnew System::Windows::Forms::ComboBox());
 			this->chart1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Chart());
+			this->storeBtn = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->TopCoinsCollected))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->panel1->SuspendLayout();
@@ -456,12 +459,26 @@ namespace CRMproject {
 			this->chart1->Size = System::Drawing::Size(587, 320);
 			this->chart1->TabIndex = 32;
 			// 
+			// storeBtn
+			// 
+			this->storeBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->storeBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->storeBtn->Location = System::Drawing::Point(676, 101);
+			this->storeBtn->Name = L"storeBtn";
+			this->storeBtn->Size = System::Drawing::Size(213, 46);
+			this->storeBtn->TabIndex = 35;
+			this->storeBtn->Text = L"Do\'kon";
+			this->storeBtn->UseVisualStyleBackColor = true;
+			this->storeBtn->Click += gcnew System::EventHandler(this, &ucStudentDashboard::storeBtn_Click);
+			// 
 			// ucStudentDashboard
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->Controls->Add(this->storeBtn);
 			this->Controls->Add(this->label12);
 			this->Controls->Add(this->DateCoinsBox);
 			this->Controls->Add(this->chart1);
@@ -623,6 +640,10 @@ private: System::Void DateCoinsBox_SelectedIndexChanged(System::Object^ sender, 
 	finally {
 		conn->Close();
 	}
+}
+private: System::Void storeBtn_Click(System::Object^ sender, System::EventArgs^ e) {
+	StoreForm^ store = gcnew StoreForm();
+	store->ShowDialog();
 }
 };
 }

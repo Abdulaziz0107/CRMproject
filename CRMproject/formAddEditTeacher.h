@@ -589,14 +589,23 @@ namespace CRMproject {
 			}
 		}
 		else if (AddEditTeacher == "Tahrirlash") {
-			lblStd->Text = "Ma'lumotni tahrirlash";
+			lblStd->Text = "Ma\'lumotni tahrirlash";
 			btnSave->Text = "Saqlash";
 			teacherLogin->Enabled = true;
 			teacherPassword->Enabled = true;
 			btnSave->Enabled = true;
 			try {
 				conn->Open();
-				String^ queryEdit = "";
+				String^ querySub = "SELECT Id, SubjectName FROM Subjects";
+				SqlDataAdapter^ daSub = gcnew SqlDataAdapter(querySub, conn);
+				DataTable^ dtSub = gcnew DataTable();
+				daSub->Fill(dtSub);
+				teacherCourse->DisplayMember = "SubjectName";
+				teacherCourse->ValueMember = "Id";
+				teacherCourse->DataSource = dtSub;
+				String^ queryEdit = "SELECT t.Name, t.Surname, t.Phone, t.Login, t.Password, t.Gender, t.BirthDate, t.Salary, sub.SubjectName AS Subject FROM Teachers t " +
+					"INNER JOIN Subjects sub ON t.SubjectId = sub.Id " +
+					"WHERE t.Id = @Id";
 				SqlCommand^ cmdEdit = gcnew SqlCommand(queryEdit, conn);
 				cmdEdit->Parameters->AddWithValue("@Id", teacherId);
 				SqlDataReader^ reader = cmdEdit->ExecuteReader();
@@ -607,6 +616,8 @@ namespace CRMproject {
 					teacherBirthDate->Value = Convert::ToDateTime(reader["BirthDate"]);
 					teacherLogin->Text = reader["Login"]->ToString();
 					teacherPassword->Text = reader["Password"]->ToString();
+					lblSalary->Text = "Maosh: " + reader["Salary"]->ToString() + " so'm";
+					teacherCourse->Text = reader["Subject"]->ToString();
 					if (reader["Gender"]->ToString() == "M") {
 						radioButton1->Checked = true;
 					}
@@ -615,7 +626,9 @@ namespace CRMproject {
 					}
 				}
 				reader->Close();
-			}
+
+
+			}	
 			catch (Exception^ ex) {
 				MessageBox::Show("Tizimda xatolik: " + ex->Message);
 			}
@@ -632,9 +645,8 @@ private: System::Void teacherCourse_SelectedIndexChanged(System::Object^ sender,
 	if (AddEditTeacher == "Qo\'shish") {
 		try {
 			conn->Open();
-			String^ querySalary = "SELECT t.Salary FROM Teachers t " +
-				"INNER JOIN Subjects s ON t.SubjectId = s.Id " +
-				"WHERE s.Id = @Id";
+			String^ querySalary = "SELECT Salary FROM Teachers " +
+				"WHERE SubjectId = @Id";
 			SqlCommand^ cmdSalary = gcnew SqlCommand(querySalary, conn);
 			cmdSalary->Parameters->AddWithValue("@Id", teacherCourse->SelectedValue);
 			Object^ result = cmdSalary->ExecuteScalar();
@@ -653,26 +665,31 @@ private: System::Void teacherCourse_SelectedIndexChanged(System::Object^ sender,
 		}
 	}
 	else if (AddEditTeacher == "Tahrirlash") {
-		try {
-			conn->Open();
-			String^ querySalary = "SELECT t.Salary FROM Teachers t " +
-				"INNER JOIN Subjects s ON t.SubjectId = s.Id " +
-				"WHERE t.Id = @Id";
-			SqlCommand^ cmdSalary = gcnew SqlCommand(querySalary, conn);
-			cmdSalary->Parameters->AddWithValue("@Id", teacherId);
-			Object^ result = cmdSalary->ExecuteScalar();
-			if (result != nullptr) {
-				lblSalary->Text = "Maosh: " + result->ToString() + " so'm";
+		if (teacherCourse->SelectedIndex != -1 && teacherCourse->SelectedValue != nullptr) {
+			if (teacherCourse->SelectedValue->GetType() == System::Data::DataRowView::typeid) {
+				return;
 			}
-			else {
-				lblSalary->Text = "Maosh: Noma'lum";
+			if (teacherCourse->SelectedIndex != -1 && teacherCourse->SelectedValue != nullptr) {
+				String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+				SqlConnection^ conn = gcnew SqlConnection(connString);
+
+				int courseId = Convert::ToInt32(teacherCourse->SelectedValue);
+				try {
+					conn->Open();
+					// salary
+					String^ query = "SELECT Salary FROM Teachers Where Id = @Id";
+					SqlCommand^ cmdSalary = gcnew SqlCommand(query, conn);
+					cmdSalary->Parameters->AddWithValue("@Id", courseId);
+					int salary = Convert::ToInt32(cmdSalary->ExecuteScalar());
+					lblSalary->Text = "Maosh: " + salary.ToString("N0") + " UZS";
+				}
+				catch (Exception^ ex) {
+					MessageBox::Show("Tizimda xatolik: " + ex->Message);
+				}
+				finally {
+					conn->Close();
+				}
 			}
-		}
-		catch (Exception^ ex) {
-			MessageBox::Show("Tizimda xatolik: " + ex->Message);
-		}
-		finally {
-			conn->Close();
 		}
 	}
 }

@@ -535,7 +535,6 @@ namespace CRMproject {
 			this->Load += gcnew System::EventHandler(this, &formAddEditStudent::formAddEditStudent_Load);
 			this->ResumeLayout(false);
 			this->PerformLayout();
-
 		}
 #pragma endregion
 	private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -547,7 +546,7 @@ namespace CRMproject {
 			MessageBox::Show("Iltimos, barcha maydonlarni to'ldiring.");
 			return;
 		}
-		else {
+		if (AddEditStd == "Qo\'shish") {
 			Student^ student = gcnew Student();
 			student->name = studentName->Text;
 			student->surname = studentSurname->Text;
@@ -580,6 +579,26 @@ namespace CRMproject {
 				cmdGr->Parameters->AddWithValue("@grId", courseGroup->SelectedValue);
 				cmdGr->ExecuteNonQuery();
 				MessageBox::Show("Talaba muvaffaqiyatli qo'shildi.", "Info", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Xatolik yuz berdi: " + ex->Message);
+			}
+			finally {
+				conn->Close();
+			}
+		}
+		else if (AddEditStd == "Tahrirlash") {
+			String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+			SqlConnection^ conn = gcnew SqlConnection(connString);
+			Student^ student = gcnew Student();
+			student->name = studentName->Text;
+			student->surname = studentSurname->Text;
+			student->phone = "+998" + studentPhone->Text->Trim();
+			student->birthDate = studentBirthDate->Value.ToString("dd.MM.yyyy");
+			student->gender = radioButton1->Checked ? "M" : "F";
+
+			try {
+				String^ queryEdit = "UPDATE Students SET Name = @Name, Surname = @Surname, Phone = @Phone, BirthDate = @BirthDate, Gender = @Gender WHERE Id = @Id";
 			}
 			catch (Exception^ ex) {
 				MessageBox::Show("Xatolik yuz berdi: " + ex->Message);
@@ -691,7 +710,6 @@ namespace CRMproject {
 			}
 			finally {
 				conn->Close();
-				btnSave->Enabled = false;
 				IsAutoLogin->Checked = false;
 			}
 		}
@@ -728,7 +746,6 @@ namespace CRMproject {
 			}
 			finally {
 				conn->Close();
-				btnSave->Enabled = false;
 				IsAutoLogin->Checked = false;
 			}
 		}

@@ -127,6 +127,7 @@
     <ClCompile Include="formAddEditTeacher.cpp" />
     <ClCompile Include="LoginPage.cpp" />
     <ClCompile Include="Person.cpp" />
+    <ClCompile Include="StoreForm.cpp" />
     <ClCompile Include="Student.cpp" />
     <ClCompile Include="Teacher.cpp" />
     <ClCompile Include="ucAdminDashboard.cpp" />
@@ -161,6 +162,9 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="Person.h" />
+    <ClInclude Include="StoreForm.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="Student.h" />
     <ClInclude Include="Teacher.h" />
     <ClInclude Include="ucAdminDashboard.h">
@@ -218,6 +222,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="LoginPage.resx">
       <DependentUpon>LoginPage.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="StoreForm.resx">
+      <DependentUpon>StoreForm.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ucAdminDashboard.resx">
       <DependentUpon>ucAdminDashboard.h</DependentUpon>

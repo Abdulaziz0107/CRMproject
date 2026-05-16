@@ -44,11 +44,11 @@ namespace CRMproject {
 
     private: System::Windows::Forms::Label^ label2;
     private: System::Windows::Forms::Label^ label4;
-    private: System::Windows::Forms::Label^ label3;
 
-    private: System::Windows::Forms::Button^ btnDeleteStudent;
-    private: System::Windows::Forms::Button^ btnEditGroup;
-    private: System::Windows::Forms::Button^ btnAddNewGroup;
+
+
+
+
 
 
 
@@ -63,6 +63,10 @@ namespace CRMproject {
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ colGroups;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ GroupsCount;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ colTeacherID;
+    private: System::Windows::Forms::Label^ label3;
+    private: System::Windows::Forms::Button^ btnAddNewGroup;
+    private: System::Windows::Forms::Button^ btnEditGroup;
+    private: System::Windows::Forms::Button^ btnDeleteStudent;
 
 
 
@@ -95,15 +99,15 @@ namespace CRMproject {
             this->searchBoxG = (gcnew System::Windows::Forms::TextBox());
             this->label2 = (gcnew System::Windows::Forms::Label());
             this->label4 = (gcnew System::Windows::Forms::Label());
-            this->label3 = (gcnew System::Windows::Forms::Label());
-            this->btnDeleteStudent = (gcnew System::Windows::Forms::Button());
-            this->btnEditGroup = (gcnew System::Windows::Forms::Button());
-            this->btnAddNewGroup = (gcnew System::Windows::Forms::Button());
             this->GroupsList = (gcnew System::Windows::Forms::DataGridView());
             this->colGroupID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->colGroups = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->GroupsCount = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->colTeacherID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+            this->label3 = (gcnew System::Windows::Forms::Label());
+            this->btnAddNewGroup = (gcnew System::Windows::Forms::Button());
+            this->btnEditGroup = (gcnew System::Windows::Forms::Button());
+            this->btnDeleteStudent = (gcnew System::Windows::Forms::Button());
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart1))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->GroupsList))->BeginInit();
@@ -214,70 +218,6 @@ namespace CRMproject {
             this->label4->TabIndex = 34;
             this->label4->Text = L"Kurslar asosida guruhlar soni";
             // 
-            // label3
-            // 
-            this->label3->AutoSize = true;
-            this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label3->Location = System::Drawing::Point(677, 18);
-            this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
-            this->label3->Name = L"label3";
-            this->label3->Size = System::Drawing::Size(175, 29);
-            this->label3->TabIndex = 35;
-            this->label3->Text = L"Amal bajarish:";
-            // 
-            // btnDeleteStudent
-            // 
-            this->btnDeleteStudent->BackColor = System::Drawing::Color::Red;
-            this->btnDeleteStudent->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnDeleteStudent->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnDeleteStudent->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnDeleteStudent->Location = System::Drawing::Point(835, 177);
-            this->btnDeleteStudent->Margin = System::Windows::Forms::Padding(4);
-            this->btnDeleteStudent->Name = L"btnDeleteStudent";
-            this->btnDeleteStudent->Size = System::Drawing::Size(171, 44);
-            this->btnDeleteStudent->TabIndex = 33;
-            this->btnDeleteStudent->Text = L"O\'chirish";
-            this->btnDeleteStudent->UseVisualStyleBackColor = false;
-            // 
-            // btnEditGroup
-            // 
-            this->btnEditGroup->BackColor = System::Drawing::Color::Gold;
-            this->btnEditGroup->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnEditGroup->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnEditGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnEditGroup->Location = System::Drawing::Point(835, 116);
-            this->btnEditGroup->Margin = System::Windows::Forms::Padding(4);
-            this->btnEditGroup->Name = L"btnEditGroup";
-            this->btnEditGroup->Size = System::Drawing::Size(171, 44);
-            this->btnEditGroup->TabIndex = 31;
-            this->btnEditGroup->Text = L"Tahrirlash";
-            this->btnEditGroup->UseVisualStyleBackColor = false;
-            this->btnEditGroup->Click += gcnew System::EventHandler(this, &ucAdmin_Groups::AddEditBtnGroup);
-            // 
-            // btnAddNewGroup
-            // 
-            this->btnAddNewGroup->BackColor = System::Drawing::Color::Green;
-            this->btnAddNewGroup->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnAddNewGroup->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnAddNewGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAddNewGroup->Location = System::Drawing::Point(835, 54);
-            this->btnAddNewGroup->Margin = System::Windows::Forms::Padding(4);
-            this->btnAddNewGroup->Name = L"btnAddNewGroup";
-            this->btnAddNewGroup->Size = System::Drawing::Size(171, 44);
-            this->btnAddNewGroup->TabIndex = 30;
-            this->btnAddNewGroup->Text = L"Qo\'shish";
-            this->btnAddNewGroup->UseVisualStyleBackColor = false;
-            this->btnAddNewGroup->Click += gcnew System::EventHandler(this, &ucAdmin_Groups::AddEditBtnGroup);
-            // 
             // GroupsList
             // 
             this->GroupsList->AllowUserToAddRows = false;
@@ -374,6 +314,70 @@ namespace CRMproject {
             this->colTeacherID->MinimumWidth = 6;
             this->colTeacherID->Name = L"colTeacherID";
             this->colTeacherID->ReadOnly = true;
+            // 
+            // label3
+            // 
+            this->label3->AutoSize = true;
+            this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(204)));
+            this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->label3->Location = System::Drawing::Point(677, 18);
+            this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+            this->label3->Name = L"label3";
+            this->label3->Size = System::Drawing::Size(175, 29);
+            this->label3->TabIndex = 35;
+            this->label3->Text = L"Amal bajarish:";
+            // 
+            // btnAddNewGroup
+            // 
+            this->btnAddNewGroup->BackColor = System::Drawing::Color::Green;
+            this->btnAddNewGroup->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnAddNewGroup->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(204)));
+            this->btnAddNewGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->btnAddNewGroup->Location = System::Drawing::Point(835, 54);
+            this->btnAddNewGroup->Margin = System::Windows::Forms::Padding(4);
+            this->btnAddNewGroup->Name = L"btnAddNewGroup";
+            this->btnAddNewGroup->Size = System::Drawing::Size(171, 44);
+            this->btnAddNewGroup->TabIndex = 30;
+            this->btnAddNewGroup->Text = L"Qo\'shish";
+            this->btnAddNewGroup->UseVisualStyleBackColor = false;
+            this->btnAddNewGroup->Click += gcnew System::EventHandler(this, &ucAdmin_Groups::AddEditBtnGroup);
+            // 
+            // btnEditGroup
+            // 
+            this->btnEditGroup->BackColor = System::Drawing::Color::Gold;
+            this->btnEditGroup->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnEditGroup->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(204)));
+            this->btnEditGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->btnEditGroup->Location = System::Drawing::Point(835, 116);
+            this->btnEditGroup->Margin = System::Windows::Forms::Padding(4);
+            this->btnEditGroup->Name = L"btnEditGroup";
+            this->btnEditGroup->Size = System::Drawing::Size(171, 44);
+            this->btnEditGroup->TabIndex = 31;
+            this->btnEditGroup->Text = L"Tahrirlash";
+            this->btnEditGroup->UseVisualStyleBackColor = false;
+            this->btnEditGroup->Click += gcnew System::EventHandler(this, &ucAdmin_Groups::AddEditBtnGroup);
+            // 
+            // btnDeleteStudent
+            // 
+            this->btnDeleteStudent->BackColor = System::Drawing::Color::Red;
+            this->btnDeleteStudent->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnDeleteStudent->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(204)));
+            this->btnDeleteStudent->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->btnDeleteStudent->Location = System::Drawing::Point(835, 177);
+            this->btnDeleteStudent->Margin = System::Windows::Forms::Padding(4);
+            this->btnDeleteStudent->Name = L"btnDeleteStudent";
+            this->btnDeleteStudent->Size = System::Drawing::Size(171, 44);
+            this->btnDeleteStudent->TabIndex = 33;
+            this->btnDeleteStudent->Text = L"O\'chirish";
+            this->btnDeleteStudent->UseVisualStyleBackColor = false;
             // 
             // ucAdmin_Groups
             // 
