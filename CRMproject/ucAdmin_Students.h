@@ -81,6 +81,14 @@ namespace CRMproject {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ studentGender;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ studentLogin;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ studentPassword;
+	private: System::Windows::Forms::DataGridViewTextBoxColumn^ hiddenId;
+
+
+
+
+
+
+
 
 	private:
 		/// <summary>
@@ -110,6 +118,7 @@ namespace CRMproject {
 			this->studentGender = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->studentLogin = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->studentPassword = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+			this->hiddenId = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->btnAddNewStudent = (gcnew System::Windows::Forms::Button());
 			this->btnEditStudent = (gcnew System::Windows::Forms::Button());
 			this->btnDeleteStudent = (gcnew System::Windows::Forms::Button());
@@ -160,9 +169,9 @@ namespace CRMproject {
 			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
 			this->StudentsList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
 			this->StudentsList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->StudentsList->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(7) {
+			this->StudentsList->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(8) {
 				this->studentID,
-					this->studentName, this->phone, this->studentBirthDate, this->studentGender, this->studentLogin, this->studentPassword
+					this->studentName, this->phone, this->studentBirthDate, this->studentGender, this->studentLogin, this->studentPassword, this->hiddenId
 			});
 			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
 			dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
@@ -180,16 +189,17 @@ namespace CRMproject {
 			this->StudentsList->EnableHeadersVisualStyles = false;
 			this->StudentsList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->StudentsList->Location = System::Drawing::Point(2, 250);
-			this->StudentsList->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->StudentsList->Location = System::Drawing::Point(3, 308);
+			this->StudentsList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->StudentsList->Name = L"StudentsList";
 			this->StudentsList->ReadOnly = true;
 			this->StudentsList->RowHeadersVisible = false;
 			this->StudentsList->RowHeadersWidth = 51;
 			this->StudentsList->RowTemplate->Height = 24;
 			this->StudentsList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->StudentsList->Size = System::Drawing::Size(826, 263);
+			this->StudentsList->Size = System::Drawing::Size(1101, 324);
 			this->StudentsList->TabIndex = 20;
+			this->StudentsList->CellFormatting += gcnew System::Windows::Forms::DataGridViewCellFormattingEventHandler(this, &ucAdmin_Students::StudentsList_CellFormatting);
 			// 
 			// studentID
 			// 
@@ -245,6 +255,14 @@ namespace CRMproject {
 			this->studentPassword->ReadOnly = true;
 			this->studentPassword->Visible = false;
 			// 
+			// hiddenId
+			// 
+			this->hiddenId->HeaderText = L"ID";
+			this->hiddenId->MinimumWidth = 6;
+			this->hiddenId->Name = L"hiddenId";
+			this->hiddenId->ReadOnly = true;
+			this->hiddenId->Visible = false;
+			// 
 			// btnAddNewStudent
 			// 
 			this->btnAddNewStudent->BackColor = System::Drawing::Color::Green;
@@ -253,9 +271,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->btnAddNewStudent->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->btnAddNewStudent->Location = System::Drawing::Point(626, 50);
+			this->btnAddNewStudent->Location = System::Drawing::Point(835, 62);
+			this->btnAddNewStudent->Margin = System::Windows::Forms::Padding(4);
 			this->btnAddNewStudent->Name = L"btnAddNewStudent";
-			this->btnAddNewStudent->Size = System::Drawing::Size(128, 36);
+			this->btnAddNewStudent->Size = System::Drawing::Size(171, 44);
 			this->btnAddNewStudent->TabIndex = 21;
 			this->btnAddNewStudent->Text = L"Qo\'shish";
 			this->btnAddNewStudent->UseVisualStyleBackColor = false;
@@ -269,9 +288,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->btnEditStudent->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->btnEditStudent->Location = System::Drawing::Point(626, 100);
+			this->btnEditStudent->Location = System::Drawing::Point(835, 123);
+			this->btnEditStudent->Margin = System::Windows::Forms::Padding(4);
 			this->btnEditStudent->Name = L"btnEditStudent";
-			this->btnEditStudent->Size = System::Drawing::Size(128, 36);
+			this->btnEditStudent->Size = System::Drawing::Size(171, 44);
 			this->btnEditStudent->TabIndex = 22;
 			this->btnEditStudent->Text = L"Tahrirlash";
 			this->btnEditStudent->UseVisualStyleBackColor = false;
@@ -285,9 +305,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->btnDeleteStudent->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
 				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->btnDeleteStudent->Location = System::Drawing::Point(626, 150);
+			this->btnDeleteStudent->Location = System::Drawing::Point(835, 185);
+			this->btnDeleteStudent->Margin = System::Windows::Forms::Padding(4);
 			this->btnDeleteStudent->Name = L"btnDeleteStudent";
-			this->btnDeleteStudent->Size = System::Drawing::Size(128, 36);
+			this->btnDeleteStudent->Size = System::Drawing::Size(171, 44);
 			this->btnDeleteStudent->TabIndex = 23;
 			this->btnDeleteStudent->Text = L"O\'chirish";
 			this->btnDeleteStudent->UseVisualStyleBackColor = false;
@@ -300,9 +321,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label2->Location = System::Drawing::Point(473, 109);
+			this->label2->Location = System::Drawing::Point(631, 134);
+			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(89, 27);
+			this->label2->Size = System::Drawing::Size(113, 35);
 			this->label2->TabIndex = 25;
 			this->label2->Text = L"Qidiruv:";
 			// 
@@ -315,18 +337,20 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->searchBoxS->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->searchBoxS->Location = System::Drawing::Point(468, 139);
+			this->searchBoxS->Location = System::Drawing::Point(624, 171);
+			this->searchBoxS->Margin = System::Windows::Forms::Padding(4);
 			this->searchBoxS->Name = L"searchBoxS";
-			this->searchBoxS->Size = System::Drawing::Size(134, 24);
+			this->searchBoxS->Size = System::Drawing::Size(179, 30);
 			this->searchBoxS->TabIndex = 26;
 			this->searchBoxS->TextChanged += gcnew System::EventHandler(this, &ucAdmin_Students::searchBoxS_TextChanged);
 			// 
 			// pictureBox1
 			// 
 			this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
-			this->pictureBox1->Location = System::Drawing::Point(558, 107);
+			this->pictureBox1->Location = System::Drawing::Point(744, 132);
+			this->pictureBox1->Margin = System::Windows::Forms::Padding(4);
 			this->pictureBox1->Name = L"pictureBox1";
-			this->pictureBox1->Size = System::Drawing::Size(30, 30);
+			this->pictureBox1->Size = System::Drawing::Size(40, 37);
 			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox1->TabIndex = 27;
 			this->pictureBox1->TabStop = false;
@@ -338,9 +362,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label3->Location = System::Drawing::Point(508, 21);
+			this->label3->Location = System::Drawing::Point(677, 26);
+			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(138, 24);
+			this->label3->Size = System::Drawing::Size(175, 29);
 			this->label3->TabIndex = 24;
 			this->label3->Text = L"Amal bajarish:";
 			// 
@@ -352,9 +377,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->show_hide_btn->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->show_hide_btn->Location = System::Drawing::Point(626, 200);
+			this->show_hide_btn->Location = System::Drawing::Point(835, 246);
+			this->show_hide_btn->Margin = System::Windows::Forms::Padding(4);
 			this->show_hide_btn->Name = L"show_hide_btn";
-			this->show_hide_btn->Size = System::Drawing::Size(128, 36);
+			this->show_hide_btn->Size = System::Drawing::Size(171, 44);
 			this->show_hide_btn->TabIndex = 23;
 			this->show_hide_btn->Text = L"Ko\'rsatish";
 			this->show_hide_btn->UseVisualStyleBackColor = false;
@@ -367,9 +393,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label1->Location = System::Drawing::Point(473, 203);
+			this->label1->Location = System::Drawing::Point(631, 250);
+			this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(144, 27);
+			this->label1->Size = System::Drawing::Size(185, 35);
 			this->label1->TabIndex = 25;
 			this->label1->Text = L"Login-parolni:";
 			// 
@@ -380,9 +407,10 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label4->Location = System::Drawing::Point(20, 13);
+			this->label4->Location = System::Drawing::Point(27, 16);
+			this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(325, 24);
+			this->label4->Size = System::Drawing::Size(406, 29);
 			this->label4->TabIndex = 24;
 			this->label4->Text = L"Yil davomida qo\'shilgan o\'quvchilar";
 			// 
@@ -420,8 +448,8 @@ namespace CRMproject {
 			this->chart1->ChartAreas->Add(chartArea1);
 			legend1->Name = L"Legend1";
 			this->chart1->Legends->Add(legend1);
-			this->chart1->Location = System::Drawing::Point(2, 43);
-			this->chart1->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->chart1->Location = System::Drawing::Point(3, 53);
+			this->chart1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->chart1->Name = L"chart1";
 			series1->BorderWidth = 3;
 			series1->ChartArea = L"ChartArea1";
@@ -431,13 +459,13 @@ namespace CRMproject {
 			series1->Legend = L"Legend1";
 			series1->Name = L"Series1";
 			this->chart1->Series->Add(series1);
-			this->chart1->Size = System::Drawing::Size(448, 193);
+			this->chart1->Size = System::Drawing::Size(597, 238);
 			this->chart1->TabIndex = 28;
 			this->chart1->Text = L"chart1";
 			// 
 			// ucAdmin_Students
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
@@ -453,8 +481,9 @@ namespace CRMproject {
 			this->Controls->Add(this->btnEditStudent);
 			this->Controls->Add(this->btnAddNewStudent);
 			this->Controls->Add(this->StudentsList);
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->Name = L"ucAdmin_Students";
-			this->Size = System::Drawing::Size(830, 515);
+			this->Size = System::Drawing::Size(1107, 634);
 			this->Load += gcnew System::EventHandler(this, &ucAdmin_Students::ucAdmin_Students_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->StudentsList))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
@@ -488,6 +517,7 @@ private: System::Void AddEditBtn_Click(System::Object^ sender, System::EventArgs
 		formAddEditStudent^ form1 = gcnew formAddEditStudent(this->FindForm(), btnText, Convert::ToInt32(BarchaStudentlar[StudentsList->CurrentRow->Index]->Id));
 		form1->ShowDialog();
 	}
+	ucAdmin_Students_Load(sender, e); // yangilash
 }
 private: System::Void ucAdmin_Students_Load(System::Object^ sender, System::EventArgs^ e) {
 	String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
@@ -511,15 +541,14 @@ private: System::Void ucAdmin_Students_Load(System::Object^ sender, System::Even
 		}
 		readChart->Close();
 
-		String^ queryT = "SELECT Name, Surname, Phone, BirthDate, Gender, Login, Password FROM Students";
+		String^ queryT = "SELECT Id AS hiddenId, Name, Surname, Phone, BirthDate, Gender, Login, Password FROM Students";
 		SqlCommand^ cmdT = gcnew SqlCommand(queryT, conn);
 		SqlDataReader^ dtReader = cmdT->ExecuteReader();
-		int i = 1;
 		String^ gen;
 		BarchaStudentlar = gcnew List<Student^>();	
 		while (dtReader->Read()) {
 			Student^ s = gcnew Student();
-			s->Id = i;
+			s->Id = Convert::ToInt32(dtReader["hiddenId"]);
 			s->name = dtReader["Name"]->ToString();
 			s->surname = dtReader["Surname"]->ToString();
 			s->phone = dtReader["Phone"]->ToString();
@@ -530,12 +559,11 @@ private: System::Void ucAdmin_Students_Load(System::Object^ sender, System::Even
 			s->login = dtReader["Login"]->ToString();
 			s->password = dtReader["Password"]->ToString();
 			BarchaStudentlar->Add(s);
-			i++;
+
 		}
 		dtReader->Close();
 		StudentsList->AutoGenerateColumns = false;
 		StudentsList->DataSource = BarchaStudentlar;
-		StudentsList->Columns[0]->DataPropertyName = "Id";
 		StudentsList->Columns[0]->AutoSizeMode = DataGridViewAutoSizeColumnMode::DisplayedCells;
 		StudentsList->Columns[1]->DataPropertyName = "FullName";
 		StudentsList->Columns[2]->DataPropertyName = "phone";
@@ -543,6 +571,7 @@ private: System::Void ucAdmin_Students_Load(System::Object^ sender, System::Even
 		StudentsList->Columns[4]->DataPropertyName = "gender";
 		StudentsList->Columns[5]->DataPropertyName = "login";
 		StudentsList->Columns[6]->DataPropertyName = "password";
+		StudentsList->Columns[7]->DataPropertyName = "hiddenId";
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Tizimda xatolik:" + ex->Message);
@@ -566,12 +595,14 @@ private: System::Void searchBoxS_TextChanged(System::Object^ sender, System::Eve
 	StudentsList->DataSource = TopilganStudentlar;
 }
 private: System::Void btnDeleteStudent_Click(System::Object^ sender, System::EventArgs^ e) {
-	if (MessageBox::Show("Rostdan ham belgilangan O\'quvchini o\'chirmoqchimisiz?", "Ogohlantirish", MessageBoxButtons::YesNo, MessageBoxIcon::Warning) == System::Windows::Forms::DialogResult::OK) {
+	if (MessageBox::Show("Rostdan ham belgilangan O\'quvchini o\'chirmoqchimisiz?", "Ogohlantirish", MessageBoxButtons::YesNo, MessageBoxIcon::Warning) == System::Windows::Forms::DialogResult::Yes) {
 		String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
 		SqlConnection^ conn = gcnew SqlConnection(connString);
 		try {
+			conn->Open();
 			String^ queryDel = "DELETE FROM Students Where @id = ID";
 			SqlCommand^ cmd = gcnew SqlCommand(queryDel, conn);
+			cmd->Parameters->AddWithValue("@id", BarchaStudentlar[StudentsList->CurrentRow->Index]->Id);
 			cmd->ExecuteNonQuery();
 			MessageBox::Show("O'quvchi ro'yxatdan o'chirildi", "Info", MessageBoxButtons::OK, MessageBoxIcon::Asterisk);
 		}
@@ -582,6 +613,12 @@ private: System::Void btnDeleteStudent_Click(System::Object^ sender, System::Eve
 	else {
 		MessageBox::Show("Amal bekor qilindi", "Info", MessageBoxButtons::OK, MessageBoxIcon::Information);
 
+	}
+	ucAdmin_Students_Load(sender, e); // yangilash
+}
+private: System::Void StudentsList_CellFormatting(System::Object^ sender, System::Windows::Forms::DataGridViewCellFormattingEventArgs^ e) {
+	if (e->RowIndex >= 0 && e->ColumnIndex == 0) {
+		e->Value = (e->RowIndex + 1).ToString(); 
 	}
 }
 };

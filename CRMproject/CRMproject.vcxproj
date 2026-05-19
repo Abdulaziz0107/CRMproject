@@ -122,7 +122,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Dashboard.cpp" />
-    <ClCompile Include="formAddEditGroup.cpp" />
     <ClCompile Include="formAddEditStudent.cpp" />
     <ClCompile Include="formAddEditTeacher.cpp" />
     <ClCompile Include="LoginPage.cpp" />
@@ -133,6 +132,7 @@
     <ClCompile Include="ucAdminDashboard.cpp" />
     <ClCompile Include="ucAdmin_Finance.cpp" />
     <ClCompile Include="ucAdmin_Groups.cpp" />
+    <ClCompile Include="ucAdmin_Marketing.cpp" />
     <ClCompile Include="ucAdmin_Students.cpp" />
     <ClCompile Include="ucAdmin_Teachers.cpp" />
     <ClCompile Include="ucDashboard.cpp" />
@@ -147,9 +147,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Dashboard.h">
-      <FileType>CppForm</FileType>
-    </ClInclude>
-    <ClInclude Include="formAddEditGroup.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="formAddEditStudent.h">
@@ -174,6 +171,9 @@
       <FileType>CppControl</FileType>
     </ClInclude>
     <ClInclude Include="ucAdmin_Groups.h">
+      <FileType>CppControl</FileType>
+    </ClInclude>
+    <ClInclude Include="ucAdmin_Marketing.h">
       <FileType>CppControl</FileType>
     </ClInclude>
     <ClInclude Include="ucAdmin_Students.h">
@@ -211,9 +211,6 @@
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.h</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="formAddEditGroup.resx">
-      <DependentUpon>formAddEditGroup.h</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="formAddEditStudent.resx">
       <DependentUpon>formAddEditStudent.h</DependentUpon>
     </EmbeddedResource>
@@ -234,6 +231,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ucAdmin_Groups.resx">
       <DependentUpon>ucAdmin_Groups.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ucAdmin_Marketing.resx">
+      <DependentUpon>ucAdmin_Marketing.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ucAdmin_Students.resx">
       <DependentUpon>ucAdmin_Students.h</DependentUpon>

@@ -430,7 +430,7 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
 			this->studentPhone->Location = System::Drawing::Point(295, 154);
 			this->studentPhone->Margin = System::Windows::Forms::Padding(4);
-			this->studentPhone->Mask = L"(90)-000-00-00";
+			this->studentPhone->Mask = L"900000000";
 			this->studentPhone->Name = L"studentPhone";
 			this->studentPhone->Size = System::Drawing::Size(133, 26);
 			this->studentPhone->TabIndex = 38;
@@ -535,12 +535,15 @@ namespace CRMproject {
 			this->Load += gcnew System::EventHandler(this, &formAddEditStudent::formAddEditStudent_Load);
 			this->ResumeLayout(false);
 			this->PerformLayout();
+
 		}
 #pragma endregion
 	private: System::Void btnCancel_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->Close();
 	}
 	private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+		SqlConnection^ conn = gcnew SqlConnection(connString);
 		bool checked = radioButton1->Checked || radioButton2->Checked;
 		if (String::IsNullOrWhiteSpace(studentName->Text) || String::IsNullOrWhiteSpace(studentSurname->Text) || String::IsNullOrWhiteSpace(studentPhone->Text) || !(checked)) {
 			MessageBox::Show("Iltimos, barcha maydonlarni to'ldiring.");
@@ -555,9 +558,6 @@ namespace CRMproject {
 			student->gender = radioButton1->Checked ? "M" : "F";
 			student->login = studentLogin->Text;
 			student->password = studentPassword->Text;
-			String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
-			SqlConnection^ conn = gcnew SqlConnection(connString);
-
 			try {
 				conn->Open();
 				// Add user parametrs
@@ -588,17 +588,29 @@ namespace CRMproject {
 			}
 		}
 		else if (AddEditStd == "Tahrirlash") {
-			String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
-			SqlConnection^ conn = gcnew SqlConnection(connString);
 			Student^ student = gcnew Student();
 			student->name = studentName->Text;
 			student->surname = studentSurname->Text;
 			student->phone = "+998" + studentPhone->Text->Trim();
 			student->birthDate = studentBirthDate->Value.ToString("dd.MM.yyyy");
 			student->gender = radioButton1->Checked ? "M" : "F";
+			student->login = studentLogin->Text;
+			student->password = studentPassword->Text;
 
 			try {
-				String^ queryEdit = "UPDATE Students SET Name = @Name, Surname = @Surname, Phone = @Phone, BirthDate = @BirthDate, Gender = @Gender WHERE Id = @Id";
+				String^ queryEdit = "UPDATE Students SET Name = @Name, Surname = @Surname, Phone = @Phone, BirthDate = @BirthDate, Gender = @Gender, Login = @login, Password = @password WHERE Id = @Id";
+				SqlCommand^ cmdEdit = gcnew SqlCommand(queryEdit, conn);
+				conn->Open();
+				cmdEdit->Parameters->AddWithValue("@Name", student->name);
+				cmdEdit->Parameters->AddWithValue("@Surname", student->surname);
+				cmdEdit->Parameters->AddWithValue("@Phone", student->phone);
+				cmdEdit->Parameters->Add("@BirthDate", SqlDbType::Date)->Value = DateTime::ParseExact(student->birthDate, "dd.MM.yyyy", nullptr);
+				cmdEdit->Parameters->AddWithValue("@Gender", student->gender);
+				cmdEdit->Parameters->AddWithValue("@login", student->login);
+				cmdEdit->Parameters->AddWithValue("@password", student->password);
+				cmdEdit->Parameters->AddWithValue("@id", StdId);
+				cmdEdit->ExecuteNonQuery();
+				MessageBox::Show("Ma\'lumotlar muvaffaqiyatli saqlandi!", "Info");
 			}
 			catch (Exception^ ex) {
 				MessageBox::Show("Xatolik yuz berdi: " + ex->Message);
@@ -607,6 +619,7 @@ namespace CRMproject {
 				conn->Close();
 			}
 		}
+		this->Close();
 	}
 	private: System::Void studentName_TextChanged(System::Object^ sender, System::EventArgs^ e) {
 		if (AddEditStd == "Qo\'shish"){
@@ -719,6 +732,7 @@ namespace CRMproject {
 			studentLogin->Enabled = true;
 			studentPassword->Enabled = true;
 			btnSave->Enabled = true;
+			IsAutoLogin->Visible = false;
 			try {
 				conn->Open();
 				String^ queryEdit = "SELECT Name, Surname, Phone, BirthDate, Gender, Login, Password FROM Students WHERE Id = @Id";

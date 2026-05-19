@@ -69,7 +69,7 @@ namespace CRMproject {
 
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ FullName;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Coins;
-	private: System::Windows::Forms::Button^ storeBtn;
+
 
 
 
@@ -124,7 +124,6 @@ namespace CRMproject {
 			this->label12 = (gcnew System::Windows::Forms::Label());
 			this->DateCoinsBox = (gcnew System::Windows::Forms::ComboBox());
 			this->chart1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Chart());
-			this->storeBtn = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->TopCoinsCollected))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->panel1->SuspendLayout();
@@ -459,26 +458,12 @@ namespace CRMproject {
 			this->chart1->Size = System::Drawing::Size(587, 320);
 			this->chart1->TabIndex = 32;
 			// 
-			// storeBtn
-			// 
-			this->storeBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->storeBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->storeBtn->Location = System::Drawing::Point(676, 101);
-			this->storeBtn->Name = L"storeBtn";
-			this->storeBtn->Size = System::Drawing::Size(213, 46);
-			this->storeBtn->TabIndex = 35;
-			this->storeBtn->Text = L"Do\'kon";
-			this->storeBtn->UseVisualStyleBackColor = true;
-			this->storeBtn->Click += gcnew System::EventHandler(this, &ucStudentDashboard::storeBtn_Click);
-			// 
 			// ucStudentDashboard
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
-			this->Controls->Add(this->storeBtn);
 			this->Controls->Add(this->label12);
 			this->Controls->Add(this->DateCoinsBox);
 			this->Controls->Add(this->chart1);
@@ -511,33 +496,65 @@ private: System::Void ucStudentDashboard_Load(System::Object^ sender, System::Ev
 	SqlConnection^ conn = gcnew SqlConnection(connString);
 	try {
 		conn->Open();
-		String^ query = "SELECT TOP 1 s.Coins AS Balans, g.Name AS Fan, g.Time AS Soat, g.Room AS Xona " +
-			"FROM Students s " +
-			"INNER JOIN GroupStudents gs ON s.Id = gs.StudentId " +
-			"INNER JOIN Groups g ON gs.GroupId = g.Id " +
-			"WHERE s.Name = @StudentName";
-		SqlCommand^ cmdInfo = gcnew SqlCommand(query, conn);
-		SqlCommand^ cmd = gcnew SqlCommand(query, conn);
-		cmd->Parameters->AddWithValue("@StudentName", studentName);
-		SqlDataAdapter^ adapter = gcnew SqlDataAdapter(cmd);
-		SqlDataReader^ reader = cmd->ExecuteReader();
-		if (reader->Read()) {
-			coinBalance->Text = reader["Balans"]->ToString();
-			label9->Text = reader["Fan"]->ToString(); // fan
-			label10->Text = Convert::ToDateTime(reader["Soat"]).ToString(); // soat
-			label11->Text = reader["Xona"]->ToString(); // xona
+		// get coins balance
+		String^ balQuery = "SELECT ISNULL(Coins, 0) FROM Students WHERE Name = @StudentName";
+		SqlCommand^ balCmd = gcnew SqlCommand(balQuery, conn);
+		balCmd->Parameters->AddWithValue("@StudentName", studentName);
+		Object^ balObj = balCmd->ExecuteScalar();
+		if (balObj != nullptr) {
+			coinBalance->Text = balObj->ToString();
 		}
-		reader->Close();
 
-		String^ queryTop10 =
-			"SELECT DISTINCT TOP 10 " +
-			"    s.Name + ' ' + s.Surname AS FIO, " +
-			"    s.Coins AS Tanga " +
+		String^ bugungiKunTuri = "Dam olish kuni";
+		DayOfWeek bugun = DateTime::Now.DayOfWeek;
+
+		if (bugun == DayOfWeek::Monday || bugun == DayOfWeek::Wednesday || bugun == DayOfWeek::Friday) {
+			bugungiKunTuri = "Toq kunlar";
+		}
+		else if (bugun == DayOfWeek::Tuesday || bugun == DayOfWeek::Thursday || bugun == DayOfWeek::Saturday) {
+			bugungiKunTuri = "Juft kunlar";
+		}
+		if (bugungiKunTuri != "Dam olish kuni") {
+			String^ classQuery = "SELECT TOP 1 g.Name AS Fan, g.Time AS Soat, g.Room AS Xona " +
+				"FROM Students s " +
+				"INNER JOIN GroupStudents gs ON s.Id = gs.StudentId " +
+				"INNER JOIN Groups g ON gs.GroupId = g.Id " +
+				"WHERE s.Name = @StudentName " +
+				"AND g.Days = @KunTuri " +
+				"AND CAST(g.Time AS TIME) >= CAST(GETDATE() AS TIME) " +
+				"ORDER BY CAST(g.Time AS TIME) ASC";
+			// eng yaqin darsni chiqarish
+			SqlCommand^ classCmd = gcnew SqlCommand(classQuery, conn);
+			classCmd->Parameters->AddWithValue("@StudentName", studentName);
+			classCmd->Parameters->AddWithValue("@KunTuri", bugungiKunTuri);
+			SqlDataReader^ reader = classCmd->ExecuteReader();
+
+			if (reader->Read()) {
+				label9->Text = reader["Fan"]->ToString();
+				label10->Text = reader["Soat"]->ToString();
+				label11->Text = reader["Xona"]->ToString();
+			}
+			else {
+				label9->Text = "Bugun dars yo'q";
+				label10->Text = "--:--";
+				label11->Text = "-";
+			}
+			reader->Close();
+		}
+		else {
+			label9->Text = "Dam olish kuni";
+			label10->Text = "--:--";
+			label11->Text = "-";
+		}
+
+		String^ queryTop10 = "SELECT DISTINCT TOP 10 " +
+			" s.Name + ' ' + s.Surname AS FIO, " +
+			" s.Coins AS Tanga " +
 			"FROM Students s " +
 			"INNER JOIN GroupStudents gs ON s.Id = gs.StudentId " +
 			"WHERE gs.GroupId IN ( " +
-			"    SELECT GroupId FROM GroupStudents " +
-			"    WHERE StudentId = (SELECT TOP 1 Id FROM Students WHERE Name = @StudentName) " +
+			"SELECT GroupId FROM GroupStudents " +
+			"WHERE StudentId = (SELECT TOP 1 Id FROM Students WHERE Name = @StudentName) " +
 			") " +
 			"ORDER BY s.Coins DESC";
 		SqlCommand^ cmdTop10 = gcnew SqlCommand(queryTop10, conn);

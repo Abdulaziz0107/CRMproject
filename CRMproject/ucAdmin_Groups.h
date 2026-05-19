@@ -1,5 +1,4 @@
 #pragma once
-#include "formAddEditGroup.h"
 using namespace System;
 using namespace System::ComponentModel;
 using namespace System::Collections;
@@ -63,10 +62,12 @@ namespace CRMproject {
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ colGroups;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ GroupsCount;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ colTeacherID;
-    private: System::Windows::Forms::Label^ label3;
-    private: System::Windows::Forms::Button^ btnAddNewGroup;
-    private: System::Windows::Forms::Button^ btnEditGroup;
-    private: System::Windows::Forms::Button^ btnDeleteStudent;
+    private: System::Windows::Forms::DataVisualization::Charting::Chart^ chart2;
+
+
+
+
+
 
 
 
@@ -87,13 +88,16 @@ namespace CRMproject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-            System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea1 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
-            System::Windows::Forms::DataVisualization::Charting::Legend^ legend1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
-            System::Windows::Forms::DataVisualization::Charting::Series^ series1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
+            System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea3 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+            System::Windows::Forms::DataVisualization::Charting::Legend^ legend3 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+            System::Windows::Forms::DataVisualization::Charting::Series^ series3 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
             System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(ucAdmin_Groups::typeid));
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle5 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle6 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea4 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
+            System::Windows::Forms::DataVisualization::Charting::Legend^ legend4 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
+            System::Windows::Forms::DataVisualization::Charting::Series^ series4 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
             this->chart1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Chart());
             this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
             this->searchBoxG = (gcnew System::Windows::Forms::TextBox());
@@ -104,13 +108,11 @@ namespace CRMproject {
             this->colGroups = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->GroupsCount = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->colTeacherID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-            this->label3 = (gcnew System::Windows::Forms::Label());
-            this->btnAddNewGroup = (gcnew System::Windows::Forms::Button());
-            this->btnEditGroup = (gcnew System::Windows::Forms::Button());
-            this->btnDeleteStudent = (gcnew System::Windows::Forms::Button());
+            this->chart2 = (gcnew System::Windows::Forms::DataVisualization::Charting::Chart());
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart1))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->GroupsList))->BeginInit();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart2))->BeginInit();
             this->SuspendLayout();
             // 
             // chart1
@@ -119,54 +121,54 @@ namespace CRMproject {
                 static_cast<System::Int32>(static_cast<System::Byte>(46)));
             this->chart1->BorderlineDashStyle = System::Windows::Forms::DataVisualization::Charting::ChartDashStyle::Dash;
             this->chart1->BorderlineWidth = 0;
-            chartArea1->AxisX->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+            chartArea3->AxisX->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->AxisX->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            chartArea3->AxisX->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->AxisX->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            chartArea3->AxisX->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            chartArea1->AxisX2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            chartArea3->AxisX2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->AxisX2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+            chartArea3->AxisX2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->AxisY->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+            chartArea3->AxisY->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->AxisY->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            chartArea3->AxisY->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->AxisY->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+            chartArea3->AxisY->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            chartArea1->AxisY2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            chartArea3->AxisY2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->AxisY2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+            chartArea3->AxisY2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+            chartArea3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
                 static_cast<System::Int32>(static_cast<System::Byte>(46)));
-            chartArea1->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+            chartArea3->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->Name = L"ChartArea1";
-            this->chart1->ChartAreas->Add(chartArea1);
-            legend1->Name = L"Legend1";
-            this->chart1->Legends->Add(legend1);
-            this->chart1->Location = System::Drawing::Point(3, 46);
+            chartArea3->Name = L"ChartArea1";
+            this->chart1->ChartAreas->Add(chartArea3);
+            legend3->Name = L"Legend1";
+            this->chart1->Legends->Add(legend3);
+            this->chart1->Location = System::Drawing::Point(577, 83);
             this->chart1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
             this->chart1->Name = L"chart1";
-            series1->BorderWidth = 3;
-            series1->ChartArea = L"ChartArea1";
-            series1->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::Doughnut;
-            series1->Color = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
+            series3->BorderWidth = 3;
+            series3->ChartArea = L"ChartArea1";
+            series3->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::Doughnut;
+            series3->Color = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
                 static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            series1->IsValueShownAsLabel = true;
-            series1->Legend = L"Legend1";
-            series1->Name = L"Series1";
-            this->chart1->Series->Add(series1);
-            this->chart1->Size = System::Drawing::Size(499, 238);
+            series3->IsValueShownAsLabel = true;
+            series3->Legend = L"Legend1";
+            series3->Name = L"Series1";
+            this->chart1->Series->Add(series3);
+            this->chart1->Size = System::Drawing::Size(415, 238);
             this->chart1->TabIndex = 40;
             this->chart1->Text = L"chart1";
             // 
             // pictureBox1
             // 
             this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
-            this->pictureBox1->Location = System::Drawing::Point(744, 124);
+            this->pictureBox1->Location = System::Drawing::Point(1035, 3);
             this->pictureBox1->Margin = System::Windows::Forms::Padding(4);
             this->pictureBox1->Name = L"pictureBox1";
             this->pictureBox1->Size = System::Drawing::Size(40, 37);
@@ -183,7 +185,7 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->searchBoxG->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->searchBoxG->Location = System::Drawing::Point(624, 164);
+            this->searchBoxG->Location = System::Drawing::Point(915, 43);
             this->searchBoxG->Margin = System::Windows::Forms::Padding(4);
             this->searchBoxG->Name = L"searchBoxG";
             this->searchBoxG->Size = System::Drawing::Size(179, 30);
@@ -197,7 +199,7 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label2->Location = System::Drawing::Point(631, 127);
+            this->label2->Location = System::Drawing::Point(922, 6);
             this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->label2->Name = L"label2";
             this->label2->Size = System::Drawing::Size(113, 35);
@@ -211,7 +213,7 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label4->Location = System::Drawing::Point(27, 9);
+            this->label4->Location = System::Drawing::Point(539, 45);
             this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->label4->Name = L"label4";
             this->label4->Size = System::Drawing::Size(333, 29);
@@ -224,55 +226,55 @@ namespace CRMproject {
             this->GroupsList->AllowUserToDeleteRows = false;
             this->GroupsList->AllowUserToResizeColumns = false;
             this->GroupsList->AllowUserToResizeRows = false;
-            dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
+            dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
                 static_cast<System::Int32>(static_cast<System::Byte>(56)));
-            dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+            dataGridViewCellStyle4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+            dataGridViewCellStyle4->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
                 static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-            dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            dataGridViewCellStyle4->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            this->GroupsList->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this->GroupsList->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             this->GroupsList->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
             this->GroupsList->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
                 static_cast<System::Int32>(static_cast<System::Byte>(56)));
             this->GroupsList->BorderStyle = System::Windows::Forms::BorderStyle::None;
             this->GroupsList->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
             this->GroupsList->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
-            dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
+            dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
                 static_cast<System::Int32>(static_cast<System::Byte>(37)));
-            dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            dataGridViewCellStyle5->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+            dataGridViewCellStyle5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
+            dataGridViewCellStyle5->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
                 static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
-            dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-            dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-            this->GroupsList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+            dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+            this->GroupsList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this->GroupsList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
             this->GroupsList->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(4) {
                 this->colGroupID,
                     this->colGroups, this->GroupsCount, this->colTeacherID
             });
-            dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+            dataGridViewCellStyle6->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+            dataGridViewCellStyle6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
                 static_cast<System::Int32>(static_cast<System::Byte>(46)));
-            dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
+            dataGridViewCellStyle6->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
                 System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-            dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+            dataGridViewCellStyle6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
+            dataGridViewCellStyle6->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
                 static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-            dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+            dataGridViewCellStyle6->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
                 static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-            dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-            this->GroupsList->DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle6->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+            this->GroupsList->DefaultCellStyle = dataGridViewCellStyle6;
             this->GroupsList->EnableHeadersVisualStyles = false;
             this->GroupsList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
                 static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->GroupsList->Location = System::Drawing::Point(3, 300);
+            this->GroupsList->Location = System::Drawing::Point(3, 325);
             this->GroupsList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
             this->GroupsList->Name = L"GroupsList";
             this->GroupsList->ReadOnly = true;
@@ -280,7 +282,7 @@ namespace CRMproject {
             this->GroupsList->RowHeadersWidth = 51;
             this->GroupsList->RowTemplate->Height = 24;
             this->GroupsList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-            this->GroupsList->Size = System::Drawing::Size(1101, 324);
+            this->GroupsList->Size = System::Drawing::Size(1101, 299);
             this->GroupsList->TabIndex = 29;
             this->GroupsList->CellFormatting += gcnew System::Windows::Forms::DataGridViewCellFormattingEventHandler(this, &ucAdmin_Groups::GroupsList_CellFormatting);
             // 
@@ -315,69 +317,56 @@ namespace CRMproject {
             this->colTeacherID->Name = L"colTeacherID";
             this->colTeacherID->ReadOnly = true;
             // 
-            // label3
+            // chart2
             // 
-            this->label3->AutoSize = true;
-            this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label3->Location = System::Drawing::Point(677, 18);
-            this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
-            this->label3->Name = L"label3";
-            this->label3->Size = System::Drawing::Size(175, 29);
-            this->label3->TabIndex = 35;
-            this->label3->Text = L"Amal bajarish:";
-            // 
-            // btnAddNewGroup
-            // 
-            this->btnAddNewGroup->BackColor = System::Drawing::Color::Green;
-            this->btnAddNewGroup->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnAddNewGroup->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnAddNewGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAddNewGroup->Location = System::Drawing::Point(835, 54);
-            this->btnAddNewGroup->Margin = System::Windows::Forms::Padding(4);
-            this->btnAddNewGroup->Name = L"btnAddNewGroup";
-            this->btnAddNewGroup->Size = System::Drawing::Size(171, 44);
-            this->btnAddNewGroup->TabIndex = 30;
-            this->btnAddNewGroup->Text = L"Qo\'shish";
-            this->btnAddNewGroup->UseVisualStyleBackColor = false;
-            this->btnAddNewGroup->Click += gcnew System::EventHandler(this, &ucAdmin_Groups::AddEditBtnGroup);
-            // 
-            // btnEditGroup
-            // 
-            this->btnEditGroup->BackColor = System::Drawing::Color::Gold;
-            this->btnEditGroup->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnEditGroup->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnEditGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnEditGroup->Location = System::Drawing::Point(835, 116);
-            this->btnEditGroup->Margin = System::Windows::Forms::Padding(4);
-            this->btnEditGroup->Name = L"btnEditGroup";
-            this->btnEditGroup->Size = System::Drawing::Size(171, 44);
-            this->btnEditGroup->TabIndex = 31;
-            this->btnEditGroup->Text = L"Tahrirlash";
-            this->btnEditGroup->UseVisualStyleBackColor = false;
-            this->btnEditGroup->Click += gcnew System::EventHandler(this, &ucAdmin_Groups::AddEditBtnGroup);
-            // 
-            // btnDeleteStudent
-            // 
-            this->btnDeleteStudent->BackColor = System::Drawing::Color::Red;
-            this->btnDeleteStudent->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-            this->btnDeleteStudent->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(204)));
-            this->btnDeleteStudent->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+            this->chart2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+                static_cast<System::Int32>(static_cast<System::Byte>(46)));
+            this->chart2->BorderlineDashStyle = System::Windows::Forms::DataVisualization::Charting::ChartDashStyle::Dash;
+            this->chart2->BorderlineWidth = 0;
+            chartArea4->AxisX->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnDeleteStudent->Location = System::Drawing::Point(835, 177);
-            this->btnDeleteStudent->Margin = System::Windows::Forms::Padding(4);
-            this->btnDeleteStudent->Name = L"btnDeleteStudent";
-            this->btnDeleteStudent->Size = System::Drawing::Size(171, 44);
-            this->btnDeleteStudent->TabIndex = 33;
-            this->btnDeleteStudent->Text = L"O\'chirish";
-            this->btnDeleteStudent->UseVisualStyleBackColor = false;
+            chartArea4->AxisX->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            chartArea4->AxisX->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
+            chartArea4->AxisX2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            chartArea4->AxisX2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            chartArea4->AxisY->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            chartArea4->AxisY->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            chartArea4->AxisY->MinorGrid->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
+            chartArea4->AxisY2->LineColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            chartArea4->AxisY2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
+                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            chartArea4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+                static_cast<System::Int32>(static_cast<System::Byte>(46)));
+            chartArea4->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            chartArea4->Name = L"ChartArea1";
+            this->chart2->ChartAreas->Add(chartArea4);
+            legend4->Name = L"Legend1";
+            this->chart2->Legends->Add(legend4);
+            this->chart2->Location = System::Drawing::Point(3, 2);
+            this->chart2->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->chart2->Name = L"chart2";
+            this->chart2->Palette = System::Windows::Forms::DataVisualization::Charting::ChartColorPalette::Bright;
+            series4->BorderWidth = 3;
+            series4->ChartArea = L"ChartArea1";
+            series4->ChartType = System::Windows::Forms::DataVisualization::Charting::SeriesChartType::Doughnut;
+            series4->Color = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
+                static_cast<System::Int32>(static_cast<System::Byte>(210)));
+            series4->IsValueShownAsLabel = true;
+            series4->Legend = L"Legend1";
+            series4->Name = L"Series1";
+            this->chart2->Series->Add(series4);
+            this->chart2->Size = System::Drawing::Size(499, 319);
+            this->chart2->TabIndex = 40;
+            this->chart2->Text = L"chart2";
             // 
             // ucAdmin_Groups
             // 
@@ -385,15 +374,12 @@ namespace CRMproject {
             this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
             this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
                 static_cast<System::Int32>(static_cast<System::Byte>(46)));
+            this->Controls->Add(this->chart2);
             this->Controls->Add(this->chart1);
             this->Controls->Add(this->pictureBox1);
             this->Controls->Add(this->searchBoxG);
             this->Controls->Add(this->label2);
             this->Controls->Add(this->label4);
-            this->Controls->Add(this->label3);
-            this->Controls->Add(this->btnDeleteStudent);
-            this->Controls->Add(this->btnEditGroup);
-            this->Controls->Add(this->btnAddNewGroup);
             this->Controls->Add(this->GroupsList);
             this->Margin = System::Windows::Forms::Padding(4);
             this->Name = L"ucAdmin_Groups";
@@ -402,36 +388,49 @@ namespace CRMproject {
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart1))->EndInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->GroupsList))->EndInit();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart2))->EndInit();
             this->ResumeLayout(false);
             this->PerformLayout();
 
         }
 #pragma endregion
-    private: System::Void AddEditBtnGroup(System::Object^ sender, System::EventArgs^ e) {
-        formAddEditGroup^ form1 = gcnew formAddEditGroup(this->FindForm());
-        form1->ShowDialog();
-    }
 private: System::Void ucAdmin_Groups_Load(System::Object^ sender, System::EventArgs^ e) {
     String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
     SqlConnection^ conn = gcnew SqlConnection(connString);
     try {
         conn->Open();
-        // chart
+        // chart1
         chart1->Series["Series1"]->Points->Clear();
-        String^ queryChart = "SELECT " +
+        String^ queryChart1 = "SELECT " +
             "COUNT(g.Name) AS GuruhSoni, " +
             "sub.SubjectName AS Fanlar " +
             "FROM Groups g " + 
             "INNER JOIN Subjects sub ON g.SubjectId = sub.Id " +
             "GROUP BY sub.SubjectName";
-        SqlCommand^ cmdChart = gcnew SqlCommand(queryChart, conn);
-        SqlDataReader^ readerChart = cmdChart->ExecuteReader();
-        while (readerChart->Read()) {
-            String^ fanlar = readerChart["Fanlar"]->ToString();
-            int soni = Convert::ToInt32(readerChart["GuruhSoni"]);
+        SqlCommand^ cmdChart1 = gcnew SqlCommand(queryChart1, conn);
+        SqlDataReader^ readerChart1 = cmdChart1->ExecuteReader();
+        while (readerChart1->Read()) {
+            String^ fanlar = readerChart1["Fanlar"]->ToString();
+            int soni = Convert::ToInt32(readerChart1["GuruhSoni"]);
             chart1->Series["Series1"]->Points->AddXY(fanlar, soni);
         }
-        readerChart->Close();
+        readerChart1->Close();
+
+        // chart2
+		chart2->Series["Series1"]->Points->Clear();
+        String^ queryChart2 = "SELECT g.Name AS GuruhNomi, COUNT(gs.StudentId) AS OquvchilarSoni " +
+            "FROM Groups g " +
+            "LEFT JOIN GroupStudents gs ON g.Id = gs.GroupID " +
+            "GROUP BY g.Name";
+        SqlCommand^ cmdChart2 = gcnew SqlCommand(queryChart2, conn);
+        SqlDataReader^ readerChart2 = cmdChart2->ExecuteReader();
+        while (readerChart2->Read()) {
+            String^ fanlar = readerChart2["GuruhNomi"]->ToString();
+            int soni = Convert::ToInt32(readerChart2["OquvchilarSoni"]);
+            chart2->Series["Series1"]->Points->AddXY(fanlar, soni);
+        }
+        readerChart2->Close();
+
         // table
         String^ query = "SELECT " +
             " g.Name AS GuruhNomi, " +
@@ -477,5 +476,6 @@ private: System::Void searchBoxG_TextChanged(System::Object^ sender, System::Eve
         }
     }
 }
+
 };
 }

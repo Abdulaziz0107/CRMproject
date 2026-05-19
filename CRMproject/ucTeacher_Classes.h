@@ -93,8 +93,8 @@ namespace CRMproject {
 
 	private: System::Windows::Forms::Label^ dateLabel;
 	private: System::Windows::Forms::Label^ label3;
-	private: System::Windows::Forms::Label^ label4;
-	private: System::Windows::Forms::Label^ label5;
+
+
 
 
 
@@ -132,8 +132,6 @@ namespace CRMproject {
 			this->colStudentId = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->dateLabel = (gcnew System::Windows::Forms::Label());
 			this->label3 = (gcnew System::Windows::Forms::Label());
-			this->label4 = (gcnew System::Windows::Forms::Label());
-			this->label5 = (gcnew System::Windows::Forms::Label());
 			this->button2 = (gcnew System::Windows::Forms::Button());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->TeacherGroupList))->BeginInit();
 			this->SuspendLayout();
@@ -357,34 +355,6 @@ namespace CRMproject {
 			this->label3->TabIndex = 23;
 			this->label3->Text = L"O\'quvchilarni yo\'qlama qilish bo\'limi";
 			// 
-			// label4
-			// 
-			this->label4->AutoSize = true;
-			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label4->Location = System::Drawing::Point(36, 213);
-			this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
-			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(157, 23);
-			this->label4->TabIndex = 24;
-			this->label4->Text = L"Jami guruhlar soni:";
-			// 
-			// label5
-			// 
-			this->label5->AutoSize = true;
-			this->label5->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->label5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label5->Location = System::Drawing::Point(195, 214);
-			this->label5->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
-			this->label5->Name = L"label5";
-			this->label5->Size = System::Drawing::Size(19, 23);
-			this->label5->TabIndex = 25;
-			this->label5->Text = L"3";
-			// 
 			// button2
 			// 
 			this->button2->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
@@ -405,8 +375,6 @@ namespace CRMproject {
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
-			this->Controls->Add(this->label5);
-			this->Controls->Add(this->label4);
 			this->Controls->Add(this->label3);
 			this->Controls->Add(this->dateLabel);
 			this->Controls->Add(this->TeacherGroupList);
@@ -464,11 +432,36 @@ private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e
 
 	try {
 		conn->Open();
-		String^ queryCoin = "UPDATE Students SET Coins = ISNULL(Coins, 0) + 10";
-		SqlCommand^ cmd = gcnew SqlCommand(queryCoin, conn);
+		int muvaffaqiyatliSoni = 0;
+		for (int i = 0; i < TeacherGroupList->Rows->Count; i++) {
+			if (TeacherGroupList->Rows[i]->IsNewRow) continue;
+			int studentId = Convert::ToInt32(TeacherGroupList->Rows[i]->Cells["colStudentId"]->Value);
+			String^ getGroupIdQuery = "SELECT TOP 1 GroupId FROM GroupStudents WHERE StudentId = @StudentId";
+			SqlCommand^ cmdGroupId = gcnew SqlCommand(getGroupIdQuery, conn);
+			cmdGroupId->Parameters->AddWithValue("@StudentId", studentId);
 
-		cmd->ExecuteNonQuery();
-		MessageBox::Show("Barchaga 10 tangadan qo'shildi! ", "Muvaffaqiyat", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			Object^ groupIdObj = cmdGroupId->ExecuteScalar();
+			int groupId = 0;
+			if (groupIdObj != nullptr) {
+				groupId = Convert::ToInt32(groupIdObj);
+			}
+			else {
+				continue;
+			}
+			String^ queryCoin = "UPDATE Students SET Coins = ISNULL(Coins, 0) + 10";
+			SqlCommand^ cmd = gcnew SqlCommand(queryCoin, conn);
+			cmd->ExecuteNonQuery();
+			groupId = Convert::ToInt32(GroupsListBox->SelectedValue);
+
+			String^ queryHistory = "INSERT INTO CoinHistory (StudentId, GroupId, Amount, Date) VALUES (@StudentId, @GroupId, 10, @Date)";
+			SqlCommand^ cmdHistory = gcnew SqlCommand(queryHistory, conn);
+			cmdHistory->Parameters->AddWithValue("@StudentId", studentId);
+			cmdHistory->Parameters->AddWithValue("@GroupId", groupId);
+			cmdHistory->Parameters->AddWithValue("@Date", DateTime::Now);
+			cmdHistory->ExecuteNonQuery();
+			muvaffaqiyatliSoni++;
+		}
+		MessageBox::Show("Jami: " + muvaffaqiyatliSoni.ToString() + " ta o\'quvchiga 10 tanga qo\'shildi.", "Muvaffaqiyat", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Tanga qo'shishda xatolik: " + ex->Message);
@@ -529,11 +522,32 @@ private: System::Void TeacherGroupList_CellContentClick(System::Object^ sender, 
 		SqlConnection^ conn = gcnew SqlConnection(connString);
 		try {
 			conn->Open();
+			String^ getGroupIdQuery = "SELECT TOP 1 GroupId FROM GroupStudents WHERE StudentId = @StudentId";
+			SqlCommand^ cmdGroupId = gcnew SqlCommand(getGroupIdQuery, conn);
+			cmdGroupId->Parameters->AddWithValue("@StudentId", studentId);
+			Object^ groupIdObj = cmdGroupId->ExecuteScalar();
+			int groupId = 0;
+			if (groupIdObj != nullptr) {
+				groupId = Convert::ToInt32(groupIdObj);
+			}
+			else {
+				MessageBox::Show("O'quvchining guruhi topilmadi!", "Xato", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				return;
+			}
 			String^ queryCoin = "UPDATE Students SET Coins = ISNULL(Coins, 0) + 10 WHERE Id = @StudentId";
 			SqlCommand^ cmd = gcnew SqlCommand(queryCoin, conn);
 			cmd->Parameters->AddWithValue("@StudentId", studentId);
 			cmd->ExecuteNonQuery();
 			MessageBox::Show(oquvchiIsmi + " ga 10 tanga qo'shildi!", "Muvaffaqiyat", MessageBoxButtons::OK, MessageBoxIcon::Information);
+
+			// Adding to the CoinsHistory
+			String^ query = "INSERT INTO CoinHistory (StudentId, GroupId, Amount, Date) VALUES (@StudentId, @GroupId, @Coins, @Date)";
+			SqlCommand^ cmdHistory = gcnew SqlCommand(query, conn);
+			cmdHistory->Parameters->AddWithValue("@StudentId", studentId);
+			cmdHistory->Parameters->AddWithValue("@GroupId", groupId);
+			cmdHistory->Parameters->AddWithValue("@Coins", 10);
+			cmdHistory->Parameters->AddWithValue("@Date", System::DateTime::Now);
+			cmdHistory->ExecuteNonQuery();
 		}
 		catch (Exception^ ex) {
 			MessageBox::Show("Tanga qo'shishda xatolik: " + ex->Message);

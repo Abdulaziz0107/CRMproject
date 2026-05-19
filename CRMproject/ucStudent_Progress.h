@@ -52,10 +52,10 @@ namespace CRMproject {
 
 	private: System::Windows::Forms::Label^ label3;
 	private: System::Windows::Forms::Label^ label4;
-	private: System::Windows::Forms::PictureBox^ pictureBox4;
+
 	private: System::Windows::Forms::PictureBox^ pictureBox3;
 	private: System::Windows::Forms::PictureBox^ pictureBox2;
-	private: System::Windows::Forms::Label^ davomat;
+
 
 
 
@@ -63,21 +63,30 @@ namespace CRMproject {
 	private: System::Windows::Forms::ProgressBar^ pbCoins2;
 	private: System::Windows::Forms::Label^ labelToTop;
 	private: System::Windows::Forms::Label^ labelToNext;
+	private: System::Windows::Forms::DataGridView^ CoinsHistory;
 
 
-	private: System::Windows::Forms::DataGridView^ GroupsList;
+
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colCoinsID;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ coinsDate;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ coinsSubjectName;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ coinsCount;
-	private: System::Windows::Forms::DataGridView^ dataGridView1;
+	private: System::Windows::Forms::DataGridView^ top5Std;
+
+
+
+
+
+	private: System::Windows::Forms::Label^ label7;
+	private: System::Windows::Forms::Label^ label9;
+	private: System::Windows::Forms::Label^ topCoins_label;
+	private: System::Windows::Forms::ComboBox^ subList;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ dataGridViewTextBoxColumn1;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ dataGridViewTextBoxColumn2;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ dataGridViewTextBoxColumn3;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ dataGridViewTextBoxColumn4;
-	private: System::Windows::Forms::Label^ label7;
-	private: System::Windows::Forms::Label^ label9;
-	private: System::Windows::Forms::Label^ topCoins_label;
+	private: System::Windows::Forms::PictureBox^ pictureBox4;
+
 
 	private:
 		/// <summary>
@@ -110,16 +119,15 @@ namespace CRMproject {
 			this->pictureBox4 = (gcnew System::Windows::Forms::PictureBox());
 			this->label3 = (gcnew System::Windows::Forms::Label());
 			this->label4 = (gcnew System::Windows::Forms::Label());
-			this->davomat = (gcnew System::Windows::Forms::Label());
 			this->pbCoins2 = (gcnew System::Windows::Forms::ProgressBar());
 			this->labelToTop = (gcnew System::Windows::Forms::Label());
 			this->labelToNext = (gcnew System::Windows::Forms::Label());
-			this->GroupsList = (gcnew System::Windows::Forms::DataGridView());
+			this->CoinsHistory = (gcnew System::Windows::Forms::DataGridView());
 			this->colCoinsID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->coinsDate = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->coinsSubjectName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->coinsCount = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
-			this->dataGridView1 = (gcnew System::Windows::Forms::DataGridView());
+			this->top5Std = (gcnew System::Windows::Forms::DataGridView());
 			this->dataGridViewTextBoxColumn1 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->dataGridViewTextBoxColumn2 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->dataGridViewTextBoxColumn3 = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
@@ -127,26 +135,27 @@ namespace CRMproject {
 			this->label7 = (gcnew System::Windows::Forms::Label());
 			this->label9 = (gcnew System::Windows::Forms::Label());
 			this->topCoins_label = (gcnew System::Windows::Forms::Label());
+			this->subList = (gcnew System::Windows::Forms::ComboBox());
 			this->panel1->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
 			this->panel2->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox3))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->BeginInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox4))->BeginInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->GroupsList))->BeginInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->CoinsHistory))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->top5Std))->BeginInit();
 			this->SuspendLayout();
 			// 
 			// pbCoins1
 			// 
 			this->pbCoins1->Location = System::Drawing::Point(637, 60);
-			this->pbCoins1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
-			this->pbCoins1->Maximum = 5000;
+			this->pbCoins1->Margin = System::Windows::Forms::Padding(4);
+			this->pbCoins1->Maximum = 500000000;
 			this->pbCoins1->Name = L"pbCoins1";
 			this->pbCoins1->Size = System::Drawing::Size(443, 33);
 			this->pbCoins1->Style = System::Windows::Forms::ProgressBarStyle::Continuous;
 			this->pbCoins1->TabIndex = 0;
-			this->pbCoins1->Value = 400;
+			this->pbCoins1->Value = 500;
 			// 
 			// panel1
 			// 
@@ -155,8 +164,8 @@ namespace CRMproject {
 			this->panel1->Controls->Add(this->pictureBox1);
 			this->panel1->Controls->Add(this->label2);
 			this->panel1->Controls->Add(this->label1);
-			this->panel1->Location = System::Drawing::Point(43, 31);
-			this->panel1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->panel1->Location = System::Drawing::Point(43, 51);
+			this->panel1->Margin = System::Windows::Forms::Padding(4);
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(232, 85);
 			this->panel1->TabIndex = 1;
@@ -165,7 +174,7 @@ namespace CRMproject {
 			// 
 			this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
 			this->pictureBox1->Location = System::Drawing::Point(15, 46);
-			this->pictureBox1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->pictureBox1->Margin = System::Windows::Forms::Padding(4);
 			this->pictureBox1->Name = L"pictureBox1";
 			this->pictureBox1->Size = System::Drawing::Size(36, 31);
 			this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
@@ -209,8 +218,8 @@ namespace CRMproject {
 			this->panel2->Controls->Add(this->pictureBox4);
 			this->panel2->Controls->Add(this->label3);
 			this->panel2->Controls->Add(this->label4);
-			this->panel2->Location = System::Drawing::Point(323, 31);
-			this->panel2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->panel2->Location = System::Drawing::Point(323, 51);
+			this->panel2->Margin = System::Windows::Forms::Padding(4);
 			this->panel2->Name = L"panel2";
 			this->panel2->Size = System::Drawing::Size(240, 85);
 			this->panel2->TabIndex = 1;
@@ -218,8 +227,8 @@ namespace CRMproject {
 			// pictureBox3
 			// 
 			this->pictureBox3->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox3.Image")));
-			this->pictureBox3->Location = System::Drawing::Point(85, 47);
-			this->pictureBox3->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->pictureBox3->Location = System::Drawing::Point(140, 14);
+			this->pictureBox3->Margin = System::Windows::Forms::Padding(4);
 			this->pictureBox3->Name = L"pictureBox3";
 			this->pictureBox3->Size = System::Drawing::Size(36, 31);
 			this->pictureBox3->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
@@ -230,8 +239,8 @@ namespace CRMproject {
 			// pictureBox2
 			// 
 			this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
-			this->pictureBox2->Location = System::Drawing::Point(85, 47);
-			this->pictureBox2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->pictureBox2->Location = System::Drawing::Point(140, 14);
+			this->pictureBox2->Margin = System::Windows::Forms::Padding(4);
 			this->pictureBox2->Name = L"pictureBox2";
 			this->pictureBox2->Size = System::Drawing::Size(36, 31);
 			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
@@ -241,8 +250,8 @@ namespace CRMproject {
 			// pictureBox4
 			// 
 			this->pictureBox4->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox4.Image")));
-			this->pictureBox4->Location = System::Drawing::Point(85, 47);
-			this->pictureBox4->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->pictureBox4->Location = System::Drawing::Point(140, 14);
+			this->pictureBox4->Margin = System::Windows::Forms::Padding(4);
 			this->pictureBox4->Name = L"pictureBox4";
 			this->pictureBox4->Size = System::Drawing::Size(36, 31);
 			this->pictureBox4->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
@@ -278,26 +287,11 @@ namespace CRMproject {
 			this->label4->TabIndex = 0;
 			this->label4->Text = L"Davomat:";
 			// 
-			// davomat
-			// 
-			this->davomat->AutoSize = true;
-			this->davomat->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->davomat->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->davomat->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->davomat->Location = System::Drawing::Point(36, 119);
-			this->davomat->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
-			this->davomat->Name = L"davomat";
-			this->davomat->Size = System::Drawing::Size(389, 35);
-			this->davomat->TabIndex = 2;
-			this->davomat->Text = L"Xozircha yaxshi ketmoqdasiz.";
-			// 
 			// pbCoins2
 			// 
 			this->pbCoins2->Location = System::Drawing::Point(637, 140);
-			this->pbCoins2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
-			this->pbCoins2->Maximum = 1000;
+			this->pbCoins2->Margin = System::Windows::Forms::Padding(4);
+			this->pbCoins2->Maximum = 10000000;
 			this->pbCoins2->Name = L"pbCoins2";
 			this->pbCoins2->Size = System::Drawing::Size(443, 33);
 			this->pbCoins2->Style = System::Windows::Forms::ProgressBarStyle::Continuous;
@@ -317,6 +311,7 @@ namespace CRMproject {
 			this->labelToTop->Size = System::Drawing::Size(356, 29);
 			this->labelToTop->TabIndex = 31;
 			this->labelToTop->Text = L"Top 1 darajasigacha: 150/5000";
+			this->labelToTop->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
 			// 
 			// labelToNext
 			// 
@@ -332,12 +327,12 @@ namespace CRMproject {
 			this->labelToNext->TabIndex = 32;
 			this->labelToNext->Text = L"Keyingi darajagacha: 150/1000";
 			// 
-			// GroupsList
+			// CoinsHistory
 			// 
-			this->GroupsList->AllowUserToAddRows = false;
-			this->GroupsList->AllowUserToDeleteRows = false;
-			this->GroupsList->AllowUserToResizeColumns = false;
-			this->GroupsList->AllowUserToResizeRows = false;
+			this->CoinsHistory->AllowUserToAddRows = false;
+			this->CoinsHistory->AllowUserToDeleteRows = false;
+			this->CoinsHistory->AllowUserToResizeColumns = false;
+			this->CoinsHistory->AllowUserToResizeRows = false;
 			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(56)));
 			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
@@ -346,13 +341,13 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
 			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			this->GroupsList->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-			this->GroupsList->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-			this->GroupsList->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
-				static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			this->GroupsList->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			this->GroupsList->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
-			this->GroupsList->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
+			this->CoinsHistory->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+			this->CoinsHistory->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->CoinsHistory->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
+				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->CoinsHistory->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->CoinsHistory->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
+			this->CoinsHistory->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
 			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
 			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
 				static_cast<System::Int32>(static_cast<System::Byte>(37)));
@@ -364,9 +359,9 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
 			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
 			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->GroupsList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-			this->GroupsList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->GroupsList->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(4) {
+			this->CoinsHistory->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+			this->CoinsHistory->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->CoinsHistory->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(4) {
 				this->colCoinsID,
 					this->coinsDate, this->coinsSubjectName, this->coinsCount
 			});
@@ -382,20 +377,21 @@ namespace CRMproject {
 			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
 			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->GroupsList->DefaultCellStyle = dataGridViewCellStyle3;
-			this->GroupsList->EnableHeadersVisualStyles = false;
-			this->GroupsList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
+			this->CoinsHistory->DefaultCellStyle = dataGridViewCellStyle3;
+			this->CoinsHistory->EnableHeadersVisualStyles = false;
+			this->CoinsHistory->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->GroupsList->Location = System::Drawing::Point(608, 401);
-			this->GroupsList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
-			this->GroupsList->Name = L"GroupsList";
-			this->GroupsList->ReadOnly = true;
-			this->GroupsList->RowHeadersVisible = false;
-			this->GroupsList->RowHeadersWidth = 51;
-			this->GroupsList->RowTemplate->Height = 24;
-			this->GroupsList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->GroupsList->Size = System::Drawing::Size(488, 220);
-			this->GroupsList->TabIndex = 33;
+			this->CoinsHistory->Location = System::Drawing::Point(608, 401);
+			this->CoinsHistory->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->CoinsHistory->Name = L"CoinsHistory";
+			this->CoinsHistory->ReadOnly = true;
+			this->CoinsHistory->RowHeadersVisible = false;
+			this->CoinsHistory->RowHeadersWidth = 51;
+			this->CoinsHistory->RowTemplate->Height = 24;
+			this->CoinsHistory->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->CoinsHistory->Size = System::Drawing::Size(488, 220);
+			this->CoinsHistory->TabIndex = 33;
+			this->CoinsHistory->CellFormatting += gcnew System::Windows::Forms::DataGridViewCellFormattingEventHandler(this, &ucStudent_Progress::top5Std_CellFormatting);
 			// 
 			// colCoinsID
 			// 
@@ -428,12 +424,12 @@ namespace CRMproject {
 			this->coinsCount->Name = L"coinsCount";
 			this->coinsCount->ReadOnly = true;
 			// 
-			// dataGridView1
+			// top5Std
 			// 
-			this->dataGridView1->AllowUserToAddRows = false;
-			this->dataGridView1->AllowUserToDeleteRows = false;
-			this->dataGridView1->AllowUserToResizeColumns = false;
-			this->dataGridView1->AllowUserToResizeRows = false;
+			this->top5Std->AllowUserToAddRows = false;
+			this->top5Std->AllowUserToDeleteRows = false;
+			this->top5Std->AllowUserToResizeColumns = false;
+			this->top5Std->AllowUserToResizeRows = false;
 			dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(56)));
 			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
@@ -442,13 +438,13 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
 			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			this->dataGridView1->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
-			this->dataGridView1->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-			this->dataGridView1->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
-				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			this->dataGridView1->BorderStyle = System::Windows::Forms::BorderStyle::None;
-			this->dataGridView1->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
-			this->dataGridView1->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
+			this->top5Std->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+			this->top5Std->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+			this->top5Std->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
+				static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->top5Std->BorderStyle = System::Windows::Forms::BorderStyle::None;
+			this->top5Std->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
+			this->top5Std->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
 			dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
 			dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
 				static_cast<System::Int32>(static_cast<System::Byte>(37)));
@@ -460,9 +456,9 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
 			dataGridViewCellStyle5->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
 			dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->dataGridView1->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
-			this->dataGridView1->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dataGridView1->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(4) {
+			this->top5Std->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+			this->top5Std->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->top5Std->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(4) {
 				this->dataGridViewTextBoxColumn1,
 					this->dataGridViewTextBoxColumn2, this->dataGridViewTextBoxColumn3, this->dataGridViewTextBoxColumn4
 			});
@@ -478,20 +474,21 @@ namespace CRMproject {
 			dataGridViewCellStyle6->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
 			dataGridViewCellStyle6->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->dataGridView1->DefaultCellStyle = dataGridViewCellStyle6;
-			this->dataGridView1->EnableHeadersVisualStyles = false;
-			this->dataGridView1->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
+			this->top5Std->DefaultCellStyle = dataGridViewCellStyle6;
+			this->top5Std->EnableHeadersVisualStyles = false;
+			this->top5Std->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->dataGridView1->Location = System::Drawing::Point(27, 236);
-			this->dataGridView1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
-			this->dataGridView1->Name = L"dataGridView1";
-			this->dataGridView1->ReadOnly = true;
-			this->dataGridView1->RowHeadersVisible = false;
-			this->dataGridView1->RowHeadersWidth = 51;
-			this->dataGridView1->RowTemplate->Height = 24;
-			this->dataGridView1->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->dataGridView1->Size = System::Drawing::Size(565, 388);
-			this->dataGridView1->TabIndex = 33;
+			this->top5Std->Location = System::Drawing::Point(27, 352);
+			this->top5Std->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->top5Std->Name = L"top5Std";
+			this->top5Std->ReadOnly = true;
+			this->top5Std->RowHeadersVisible = false;
+			this->top5Std->RowHeadersWidth = 51;
+			this->top5Std->RowTemplate->Height = 24;
+			this->top5Std->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->top5Std->Size = System::Drawing::Size(565, 272);
+			this->top5Std->TabIndex = 33;
+			this->top5Std->CellFormatting += gcnew System::Windows::Forms::DataGridViewCellFormattingEventHandler(this, &ucStudent_Progress::top5Std_CellFormatting);
 			// 
 			// dataGridViewTextBoxColumn1
 			// 
@@ -504,7 +501,7 @@ namespace CRMproject {
 			// dataGridViewTextBoxColumn2
 			// 
 			this->dataGridViewTextBoxColumn2->FillWeight = 98.61169F;
-			this->dataGridViewTextBoxColumn2->HeaderText = L"Sana";
+			this->dataGridViewTextBoxColumn2->HeaderText = L"F.I.Sh";
 			this->dataGridViewTextBoxColumn2->MinimumWidth = 6;
 			this->dataGridViewTextBoxColumn2->Name = L"dataGridViewTextBoxColumn2";
 			this->dataGridViewTextBoxColumn2->ReadOnly = true;
@@ -532,7 +529,7 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->label7->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->label7->Location = System::Drawing::Point(36, 197);
+			this->label7->Location = System::Drawing::Point(37, 291);
 			this->label7->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label7->Name = L"label7";
 			this->label7->Size = System::Drawing::Size(366, 35);
@@ -561,12 +558,29 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->topCoins_label->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->topCoins_label->Location = System::Drawing::Point(643, 201);
+			this->topCoins_label->Location = System::Drawing::Point(632, 181);
 			this->topCoins_label->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->topCoins_label->Name = L"topCoins_label";
 			this->topCoins_label->Size = System::Drawing::Size(96, 29);
 			this->topCoins_label->TabIndex = 34;
 			this->topCoins_label->Text = L"label10";
+			this->topCoins_label->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
+			// 
+			// subList
+			// 
+			this->subList->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->subList->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->subList->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->subList->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->subList->FormattingEnabled = true;
+			this->subList->Location = System::Drawing::Point(410, 292);
+			this->subList->Name = L"subList";
+			this->subList->Size = System::Drawing::Size(154, 36);
+			this->subList->TabIndex = 35;
+			this->subList->SelectedIndexChanged += gcnew System::EventHandler(this, &ucStudent_Progress::subList_SelectedIndexChanged);
 			// 
 			// ucStudent_Progress
 			// 
@@ -574,19 +588,19 @@ namespace CRMproject {
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->Controls->Add(this->subList);
 			this->Controls->Add(this->topCoins_label);
-			this->Controls->Add(this->dataGridView1);
-			this->Controls->Add(this->GroupsList);
+			this->Controls->Add(this->top5Std);
+			this->Controls->Add(this->CoinsHistory);
 			this->Controls->Add(this->labelToNext);
 			this->Controls->Add(this->labelToTop);
 			this->Controls->Add(this->label9);
 			this->Controls->Add(this->label7);
-			this->Controls->Add(this->davomat);
 			this->Controls->Add(this->panel2);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->pbCoins2);
 			this->Controls->Add(this->pbCoins1);
-			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->Name = L"ucStudent_Progress";
 			this->Size = System::Drawing::Size(1107, 634);
 			this->Load += gcnew System::EventHandler(this, &ucStudent_Progress::ucStudent_Progress_Load);
@@ -598,21 +612,162 @@ namespace CRMproject {
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox3))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->EndInit();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox4))->EndInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->GroupsList))->EndInit();
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dataGridView1))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->CoinsHistory))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->top5Std))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
 #pragma endregion
 private: System::Void ucStudent_Progress_Load(System::Object^ sender, System::EventArgs^ e) {
+	
 	String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
 	SqlConnection^ conn = gcnew SqlConnection(connString);
 	try {
-		String^ query = "SELECT TOP 1 Coins FROM Students";
-		String^ MYquery = "SELECT TOP 1 Coins FROM Students WHERE Id = (SELECT Id FROM Students WHERE Name = @StudentName)";
-		SqlCommand^ cmd = gcnew SqlCommand(query, conn);
-		cmd->Parameters->AddWithValue("@StudentName", this->studentName);
+		conn->Open();
+		// getId
+		int studentId = -1;
+		String^ idQuery = "SELECT Id FROM Students WHERE Name = @Name";
+		SqlCommand^ idCmd = gcnew SqlCommand(idQuery, conn);
+		idCmd->Parameters->AddWithValue("@Name", this->studentName);
+		Object^ idResult = idCmd->ExecuteScalar();
+		if (idResult != nullptr) {
+			studentId = Convert::ToInt32(idResult);
+		}
+
+		// coins balance
+		String^ MyCoinsQuery = "SELECT Coins From Students Where Name = @Name";
+		SqlCommand^ MyCmd = gcnew SqlCommand(MyCoinsQuery, conn);
+		MyCmd->Parameters->AddWithValue("@Name", this->studentName);
+		Object^ result = MyCmd->ExecuteScalar();
+		int coins = (result != nullptr) ? Convert::ToInt32(result) : 0;
+		label2->Text = coins.ToString("N0");
+		pbCoins1->Value = coins;
+		pbCoins2->Value = coins;
+
+		// top1 coins
+		String^ topQuery = "SELECT TOP 1 Coins FROM Students ORDER BY Coins DESC";
+		SqlCommand^ topCmd = gcnew SqlCommand(topQuery, conn);
+		Object^ topResult = topCmd->ExecuteScalar();
+		int topCoins = (topResult != nullptr) ? Convert::ToInt32(topResult) : 1; // 0 bo'lmasligi uchun 1 qo'yildi
+		if (coins >= topCoins && coins > 0) {
+			labelToTop->Text = "Siz markaz yetakchisisiz!";
+			pbCoins1->Maximum = coins;
+		}
+		else {
+			pbCoins1->Maximum = topCoins;
+			labelToTop->Text = "Top 1 darajasigacha: " + coins.ToString() + "/" + topCoins.ToString();
+		}
+		// groups for comboBox
+		String^ subQuery = "SELECT g.Id AS GrId, g.Name AS GrName FROM Groups g " +
+			"INNER JOIN GroupStudents gs ON g.Id = gs.GroupID " +
+			"INNER JOIN Students s ON gs.StudentId = s.Id " +
+			"WHERE s.Name = @Name";
+		SqlCommand^ subCmd = gcnew SqlCommand(subQuery, conn);
+		subCmd->Parameters->AddWithValue("@Name", this->studentName);
+		SqlDataAdapter^ adapter = gcnew SqlDataAdapter(subCmd);
+		DataTable^ dt = gcnew DataTable();
+		adapter->Fill(dt);
+		subList->ValueMember = "GrId";
+		subList->DisplayMember = "GrName";
+		subList->DataSource = dt;
+		subList->SelectedIndex = 0;
+
+		// top 5 students
+		String^ top5Query = "SELECT TOP 5 s.Name + ' ' + s.Surname AS FullName, sub.SubjectName as SubjectName, s.Coins FROM Groups g " +
+			"INNER JOIN GroupStudents gs ON g.Id = gs.GroupID " +
+			"INNER JOIN Students s ON gs.StudentId = s.Id " +
+			"INNER JOIN Subjects sub ON g.SubjectId = sub.Id " +
+			"WHERE g.Name = @GrName " +
+			"ORDER BY s.Coins DESC";
+		SqlCommand^ top5Cmd = gcnew SqlCommand(top5Query, conn);
+		top5Cmd->Parameters->AddWithValue("@GrName", subList->Text);
+		SqlDataAdapter^ top5Adapter = gcnew SqlDataAdapter(top5Cmd);
+		DataTable^ top5Table = gcnew DataTable();
+		top5Adapter->Fill(top5Table);
+		top5Std->AutoGenerateColumns = false;
+		top5Std->DataSource = top5Table;
+		top5Std->Columns[1]->DataPropertyName = "FullName";
+		top5Std->Columns[2]->DataPropertyName = "SubjectName";
+		top5Std->Columns[3]->DataPropertyName = "Coins";
+
+		// top1 in group
+		String^ top1GroupQuery = "SELECT TOP 1 s.Coins FROM Groups g " +
+			"INNER JOIN GroupStudents gs ON g.Id = gs.GroupID " +
+			"INNER JOIN Students s ON gs.StudentId = s.Id " +
+			"WHERE g.Name = @GrName " +
+			"ORDER BY s.Coins DESC";
+		SqlCommand^ top1GroupCmd = gcnew SqlCommand(top1GroupQuery, conn);
+		top1GroupCmd->Parameters->AddWithValue("@GrName", subList->Text);
+		Object^ top1GroupResult = top1GroupCmd->ExecuteScalar();
+		int top1GroupCoins = (top1GroupResult != nullptr) ? Convert::ToInt32(top1GroupResult) : 1; // 0 bo'lmasligi uchun 1 qo'yildi
+		pbCoins2->Maximum = top1GroupCoins;
+		if (coins >= top1GroupCoins && coins > 0) {
+			labelToNext->Text = "Siz 1-o'rindasiz!";
+			topCoins_label->Text = "Ajoyib natija!\nO'z guruhingizda peshqadamsiz!";
+		}
+		else {
+			labelToNext->Text = "Keyingi darajagacha: " + coins.ToString() + "/" + top1GroupCoins.ToString();
+			topCoins_label->Text = "Hozircha yaxshi ketmoqdasiz. \nRaqobatchiga yetib olishga oz qoldi!";
+		}
+
+		// History of coins
+		String^ hQuery = "SELECT h.Date, sub.SubjectName as SubjectName, h.Amount FROM CoinHistory h " +
+			"INNER JOIN Groups g ON h.GroupId = g.Id " +
+			"INNER JOIN Subjects sub ON g.SubjectId = sub.Id " +
+			"WHERE h.StudentId = @Id " +
+			"ORDER BY h.Date DESC";
+		SqlCommand^ hCmd = gcnew SqlCommand(hQuery, conn);
+		hCmd->Parameters->AddWithValue("@Id", studentId);
+		SqlDataAdapter^ hAdapter = gcnew SqlDataAdapter(hCmd);
+		DataTable^ hTable = gcnew DataTable();
+		hAdapter->Fill(hTable);
+		CoinsHistory->AutoGenerateColumns = false;
+		CoinsHistory->DataSource = hTable;
+		CoinsHistory->Columns[1]->DataPropertyName = "Date";
+		CoinsHistory->Columns[2]->DataPropertyName = "SubjectName";
+		CoinsHistory->Columns[3]->DataPropertyName = "Amount";
+		CoinsHistory->Columns[0]->AutoSizeMode = DataGridViewAutoSizeColumnMode::DisplayedCells;
+
+		// Attendance
+		int totalLessons = 12; // haftaga 3marta -> 1oyda = 12
+		String^ queryNB = "SELECT COUNT(Id) FROM Attendance " +
+			"WHERE StudentId = @id AND GroupId = @GroupId AND IsAttendance = 0";
+
+		SqlCommand^ cmdNB = gcnew SqlCommand(queryNB, conn);
+		cmdNB->Parameters->AddWithValue("@id", studentId);
+		cmdNB->Parameters->AddWithValue("@GroupId", subList->SelectedValue);
+		int NB = Convert::ToInt32(cmdNB->ExecuteScalar());
+		int attendedClasses = totalLessons - NB;
+		if (attendedClasses < 0) {
+			attendedClasses = 0;
+		}
+		int foiz = (attendedClasses * 100) / totalLessons;
+
+		if (foiz <= 100 && foiz >= 80) {
+			pictureBox3->Visible = false; // qizil
+			pictureBox4->Visible = false; // sariq
+			pictureBox2->Visible = true; // yashil
+		}
+		else if (foiz < 80 && foiz >= 40) {
+			pictureBox3->Visible = false;
+			pictureBox4->Visible = true;
+			pictureBox2->Visible = false;
+		}
+		else {
+			pictureBox3->Visible = true;
+			pictureBox4->Visible = false;
+			pictureBox2->Visible = false;
+		}
+		label3->Text = foiz.ToString() + " %";
+
+		pbCoins1->Maximum = (coins > topCoins) ? coins : topCoins;
+		pbCoins1->Value = coins;
+		labelToTop->Text = "Top 1 darajasigacha: " + coins.ToString() + "/" + topCoins.ToString();
+
+		// 2-ProgressBar (Bitta oldingi o'rin bilan solishtirish)
+		pbCoins2->Maximum = (coins > top1GroupCoins) ? coins : top1GroupCoins;
+		pbCoins2->Value = coins;
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Tizimda xatolik: " + ex->Message);
@@ -620,14 +775,112 @@ private: System::Void ucStudent_Progress_Load(System::Object^ sender, System::Ev
 	finally {
 		conn->Close();
 	}
-
-
-	// Top 3lar uchun gaplar
-	// 1-orin: Siz markaz yetakchisisiz!
-	// 2-orin: Ajoyib natija! 1-o'ringa oz qoldi!
-	// 3-orin: Kuchli uchtalikdasiz! Barakalla!
-
 }
 
+private: System::Void top5Std_CellFormatting(System::Object^ sender, System::Windows::Forms::DataGridViewCellFormattingEventArgs^ e) {
+	if (e->ColumnIndex == 0 && e->RowIndex >= 0) {
+		e->Value = (e->RowIndex + 1).ToString();
+	}
+}
+private: System::Void subList_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
+	if (subList->SelectedValue != nullptr) {
+		String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+		SqlConnection^ conn = gcnew SqlConnection(connString);
+		try {
+			conn->Open();
+			// MY coins
+			String^ MyCoinsQuery = "SELECT Coins From Students Where Name = @Name";
+			SqlCommand^ MyCmd = gcnew SqlCommand(MyCoinsQuery, conn);
+			MyCmd->Parameters->AddWithValue("@Name", this->studentName);
+			Object^ result = MyCmd->ExecuteScalar();
+			int coins = (result != nullptr) ? Convert::ToInt32(result) : 1;
+
+			// top 5 students DGV
+			String^ top5Query = "SELECT TOP 5 s.Name + ' ' + s.Surname AS FullName, sub.SubjectName as SubjectName, s.Coins FROM Groups g " +
+				"INNER JOIN GroupStudents gs ON g.Id = gs.GroupID " +
+				"INNER JOIN Students s ON gs.StudentId = s.Id " +
+				"INNER JOIN Subjects sub ON g.SubjectId = sub.Id " +
+				"WHERE g.Id = @GrId " +
+				"ORDER BY s.Coins DESC";
+			SqlCommand^ top5Cmd = gcnew SqlCommand(top5Query, conn);
+			top5Cmd->Parameters->AddWithValue("@GrId", subList->SelectedValue);
+			SqlDataAdapter^ top5Adapter = gcnew SqlDataAdapter(top5Cmd);
+			DataTable^ top5Table = gcnew DataTable();
+			top5Adapter->Fill(top5Table);
+			top5Std->AutoGenerateColumns = false;
+			top5Std->DataSource = top5Table;
+			top5Std->Columns[1]->DataPropertyName = "FullName";
+			top5Std->Columns[2]->DataPropertyName = "SubjectName";
+			top5Std->Columns[3]->DataPropertyName = "Coins";
+
+			String^ queryNextRank = "SELECT ISNULL(MIN(s.Coins), @MyCoins) FROM Students s " +
+				"INNER JOIN GroupStudents gs ON s.Id = gs.StudentId " +
+				"WHERE gs.GroupID = @GroupId AND s.Coins > @MyCoins";
+
+			SqlCommand^ cmdNextRank = gcnew SqlCommand(queryNextRank, conn);
+			cmdNextRank->Parameters->AddWithValue("@GroupId", subList->SelectedValue);
+			cmdNextRank->Parameters->AddWithValue("@MyCoins", coins);
+			Object^ nextRankResult = cmdNextRank->ExecuteScalar();
+			int nextRankCoins = (nextRankResult != nullptr) ? Convert::ToInt32(nextRankResult) : coins;
+			pbCoins2->Value = (coins > nextRankCoins) ? nextRankCoins : coins;
+			pbCoins2->Maximum = nextRankCoins;
+			if (coins >= nextRankCoins && coins > 0) {
+				labelToNext->Text = "Siz 1-o'rindasiz!";
+				topCoins_label->Text = "Ajoyib natija!\nO'z guruhingizda peshqadamsiz!";
+			}
+			else {
+				labelToNext->Text = "Keyingi darajagacha: " + coins.ToString() + "/" + nextRankCoins.ToString();
+				topCoins_label->Text = "Hozircha yaxshi ketmoqdasiz. \nRaqobatchiga yetib olishga oz qoldi!";
+			}
+
+			// Get Id
+			int studentId;
+			String^ idQuery = "SELECT Id FROM Students WHERE Name = @Name";
+			SqlCommand^ idCmd = gcnew SqlCommand(idQuery, conn);
+			idCmd->Parameters->AddWithValue("@Name", this->studentName);
+			Object^ idResult = idCmd->ExecuteScalar();
+			if (idResult != nullptr) {
+				studentId = Convert::ToInt32(idResult);
+			}
+
+			// Attendance
+			int totalLessons = 12; // haftaga 3marta -> 1oyda = 12
+			String^ queryNB = "SELECT COUNT(Id) FROM Attendance " +
+				"WHERE StudentId = @id AND GroupId = @GroupId AND IsAttendance = 0";
+
+			SqlCommand^ cmdNB = gcnew SqlCommand(queryNB, conn);
+			cmdNB->Parameters->AddWithValue("@id", studentId);
+			cmdNB->Parameters->AddWithValue("@GroupId", subList->SelectedValue);
+			int NB = Convert::ToInt32(cmdNB->ExecuteScalar());
+			int attendedClasses = totalLessons - NB;
+			if (attendedClasses < 0) {
+				attendedClasses = 0;
+			}
+			int foiz = (attendedClasses * 100) / totalLessons;
+			if (foiz <= 100 && foiz >= 80) {
+				pictureBox3->Visible = false;
+				pictureBox4->Visible = false;
+				pictureBox2->Visible = true;
+			}
+			else if (foiz < 80 && foiz >= 40) {
+				pictureBox3->Visible = false;
+				pictureBox4->Visible = true;
+				pictureBox2->Visible = false;
+			}
+			else {
+				pictureBox3->Visible = true;
+				pictureBox4->Visible = false;
+				pictureBox2->Visible = false;
+			}
+			label3->Text = foiz.ToString() + " %";
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Tizimda xatolik: " + ex->Message);
+		}
+		finally {
+			conn->Close();
+		}
+	}
+}
 };
 }

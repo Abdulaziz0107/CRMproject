@@ -713,6 +713,7 @@ namespace CRMproject {
 		SqlConnection^ conn = gcnew SqlConnection(connString);
 		try {
 			conn->Open();
+			// NB
 			String^ queryTopStudents =
 				"SELECT TOP 10 " +
 				" s.Name + ' ' + s.Surname AS FullName, " +
@@ -759,30 +760,29 @@ namespace CRMproject {
 		}
 
 		if (bugungiKunTuri != "Dam olish kuni") {
-			String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True";
+			String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
 			SqlConnection^ conn = gcnew SqlConnection(connString);
 			String^ query = "SELECT g.Time, g.Name AS GuruhNomi, g.Room " +
-				"FROM dbo.Groups g " +
-				"INNER JOIN dbo.Teachers t ON g.TeacherId = t.Id " +
+				"FROM Groups g " +
+				"INNER JOIN Teachers t ON g.TeacherId = t.Id " +
 				"WHERE t.Name = @OqituvchiIsmi AND g.Days = @KunTuri " +
-				"ORDER BY g.Time ASC";
-
+				"AND CAST(g.Time AS TIME) >= CAST(GETDATE() AS TIME) " +
+				"ORDER BY CAST(g.Time AS TIME) ASC";
 			SqlCommand^ cmd = gcnew SqlCommand(query, conn);
 			cmd->Parameters->AddWithValue("@OqituvchiIsmi", teacherName);
 			cmd->Parameters->AddWithValue("@KunTuri", bugungiKunTuri);
 
 			try {
 				conn->Open();
+				LessonBox1->Visible = false;
+				LessonBox2->Visible = false;
+				LessonBox3->Visible = false;
 				SqlDataReader^ reader = cmd->ExecuteReader();
-
 				int card = 1;
-
 				while (reader->Read() && card <= 3) {
-
 					String^ darsVaqti = reader["Time"]->ToString();
 					String^ guruhNomi = reader["GuruhNomi"]->ToString();
 					String^ xonaRaqami = reader["Room"]->ToString();
-
 					if (card == 1) {
 						LessonDate1->Text = darsVaqti;
 						LessonGroup1->Text = guruhNomi;
@@ -801,7 +801,6 @@ namespace CRMproject {
 						LessonRoom3->Text = xonaRaqami;
 						LessonBox3->Visible = true;
 					}
-
 					card++;
 				}
 				reader->Close();

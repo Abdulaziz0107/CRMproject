@@ -1,5 +1,5 @@
 #pragma once
-
+#include "StoreForm.h" 
 using namespace System;
 using namespace System::ComponentModel;
 using namespace System::Collections;
@@ -24,7 +24,13 @@ namespace CRMproject {
 			//TODO: Add the constructor code here
 			//
 		}
-
+	public:
+		int Id;
+	public: 
+		ucStudent_Finance(int userId) {
+			InitializeComponent();
+			Id = userId;
+		}
 	protected:
 		/// <summary>
 		/// Clean up any resources being used.
@@ -49,11 +55,17 @@ namespace CRMproject {
 
 	private: System::Windows::Forms::Label^ label1;
 
-	private: System::Windows::Forms::Label^ label4;
+
 	private: System::Windows::Forms::Label^ label3;
 	private: System::Windows::Forms::Label^ lbl_PaymentAmount;
-	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::Label^ sumLabel;
+
 	private: System::Windows::Forms::Button^ button1;
+	private: System::Windows::Forms::Label^ label2;
+	private: System::Windows::Forms::ComboBox^ comboBox1;
+	private: System::Windows::Forms::Label^ label4;
+	private: System::Windows::Forms::Label^ PaidSum;
+
 	protected:
 
 	protected:
@@ -87,13 +99,16 @@ namespace CRMproject {
 			this->stdPaymentDate = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->stdForMonth = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->panel1 = (gcnew System::Windows::Forms::Panel());
-			this->label4 = (gcnew System::Windows::Forms::Label());
+			this->comboBox1 = (gcnew System::Windows::Forms::ComboBox());
 			this->label3 = (gcnew System::Windows::Forms::Label());
+			this->label4 = (gcnew System::Windows::Forms::Label());
 			this->lbl_PaymentAmount = (gcnew System::Windows::Forms::Label());
-			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->PaidSum = (gcnew System::Windows::Forms::Label());
+			this->sumLabel = (gcnew System::Windows::Forms::Label());
 			this->Label_isPaid = (gcnew System::Windows::Forms::Label());
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->button1 = (gcnew System::Windows::Forms::Button());
+			this->label2 = (gcnew System::Windows::Forms::Label());
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->studentPaymentList))->BeginInit();
 			this->panel1->SuspendLayout();
 			this->SuspendLayout();
@@ -162,6 +177,7 @@ namespace CRMproject {
 			this->studentPaymentList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->studentPaymentList->Size = System::Drawing::Size(1101, 270);
 			this->studentPaymentList->TabIndex = 20;
+			this->studentPaymentList->CellFormatting += gcnew System::Windows::Forms::DataGridViewCellFormattingEventHandler(this, &ucStudent_Finance::studentPaymentList_CellFormatting);
 			// 
 			// stdPayID
 			// 
@@ -203,43 +219,61 @@ namespace CRMproject {
 			// 
 			this->panel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
 				static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			this->panel1->Controls->Add(this->label4);
+			this->panel1->Controls->Add(this->comboBox1);
 			this->panel1->Controls->Add(this->label3);
+			this->panel1->Controls->Add(this->label4);
 			this->panel1->Controls->Add(this->lbl_PaymentAmount);
-			this->panel1->Controls->Add(this->label2);
+			this->panel1->Controls->Add(this->PaidSum);
+			this->panel1->Controls->Add(this->sumLabel);
 			this->panel1->Controls->Add(this->Label_isPaid);
 			this->panel1->Controls->Add(this->label1);
 			this->panel1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->panel1->Location = System::Drawing::Point(20, 26);
-			this->panel1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->panel1->Location = System::Drawing::Point(32, 86);
+			this->panel1->Margin = System::Windows::Forms::Padding(4);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(501, 156);
+			this->panel1->Size = System::Drawing::Size(567, 198);
 			this->panel1->TabIndex = 21;
+			// 
+			// comboBox1
+			// 
+			this->comboBox1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->comboBox1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->comboBox1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->comboBox1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->comboBox1->FormattingEnabled = true;
+			this->comboBox1->Location = System::Drawing::Point(86, 140);
+			this->comboBox1->Name = L"comboBox1";
+			this->comboBox1->Size = System::Drawing::Size(144, 31);
+			this->comboBox1->TabIndex = 2;
+			this->comboBox1->SelectedIndexChanged += gcnew System::EventHandler(this, &ucStudent_Finance::comboBox1_SelectedIndexChanged);
+			// 
+			// label3
+			// 
+			this->label3->AutoSize = true;
+			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label3->Location = System::Drawing::Point(21, 139);
+			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(58, 28);
+			this->label3->TabIndex = 1;
+			this->label3->Text = L"Fan:";
 			// 
 			// label4
 			// 
 			this->label4->AutoSize = true;
 			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label4->Location = System::Drawing::Point(92, 106);
+			this->label4->Location = System::Drawing::Point(7, 98);
 			this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label4->Name = L"label4";
-			this->label4->Size = System::Drawing::Size(112, 29);
+			this->label4->Size = System::Drawing::Size(358, 29);
 			this->label4->TabIndex = 1;
-			this->label4->Text = L"Fan nomi";
-			// 
-			// label3
-			// 
-			this->label3->AutoSize = true;
-			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(204)));
-			this->label3->Location = System::Drawing::Point(21, 106);
-			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
-			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(61, 29);
-			this->label3->TabIndex = 1;
-			this->label3->Text = L"Fan:";
+			this->label4->Text = L"To\'lanishi kerak bo\'lgam summa:";
 			// 
 			// lbl_PaymentAmount
 			// 
@@ -253,17 +287,29 @@ namespace CRMproject {
 			this->lbl_PaymentAmount->TabIndex = 1;
 			this->lbl_PaymentAmount->Text = L"Jami to\'langan summa:";
 			// 
-			// label2
+			// PaidSum
 			// 
-			this->label2->AutoSize = true;
-			this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->PaidSum->AutoSize = true;
+			this->PaidSum->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label2->Location = System::Drawing::Point(289, 65);
-			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
-			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(152, 29);
-			this->label2->TabIndex = 1;
-			this->label2->Text = L"1000000 UZS";
+			this->PaidSum->Location = System::Drawing::Point(379, 98);
+			this->PaidSum->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->PaidSum->Name = L"PaidSum";
+			this->PaidSum->Size = System::Drawing::Size(104, 29);
+			this->PaidSum->TabIndex = 1;
+			this->PaidSum->Text = L"1000000";
+			// 
+			// sumLabel
+			// 
+			this->sumLabel->AutoSize = true;
+			this->sumLabel->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->sumLabel->Location = System::Drawing::Point(284, 65);
+			this->sumLabel->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->sumLabel->Name = L"sumLabel";
+			this->sumLabel->Size = System::Drawing::Size(104, 29);
+			this->sumLabel->TabIndex = 1;
+			this->sumLabel->Text = L"1000000";
 			// 
 			// Label_isPaid
 			// 
@@ -295,12 +341,26 @@ namespace CRMproject {
 			this->button1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold));
 			this->button1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->button1->Location = System::Drawing::Point(756, 74);
+			this->button1->Location = System::Drawing::Point(764, 86);
 			this->button1->Name = L"button1";
 			this->button1->Size = System::Drawing::Size(222, 61);
 			this->button1->TabIndex = 22;
 			this->button1->Text = L"Do\'kon";
 			this->button1->UseVisualStyleBackColor = true;
+			this->button1->Click += gcnew System::EventHandler(this, &ucStudent_Finance::button1_Click);
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->label2->Location = System::Drawing::Point(52, 29);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(271, 36);
+			this->label2->TabIndex = 23;
+			this->label2->Text = L"Oxirgi qilingan to\'lov";
 			// 
 			// ucStudent_Finance
 			// 
@@ -308,19 +368,152 @@ namespace CRMproject {
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->Controls->Add(this->label2);
 			this->Controls->Add(this->button1);
 			this->Controls->Add(this->panel1);
 			this->Controls->Add(this->studentPaymentList);
-			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->Name = L"ucStudent_Finance";
 			this->Size = System::Drawing::Size(1107, 634);
+			this->Load += gcnew System::EventHandler(this, &ucStudent_Finance::ucStudent_Finance_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->studentPaymentList))->EndInit();
 			this->panel1->ResumeLayout(false);
 			this->panel1->PerformLayout();
 			this->ResumeLayout(false);
+			this->PerformLayout();
 
 		}
 #pragma endregion
 
+private: System::Void ucStudent_Finance_Load(System::Object^ sender, System::EventArgs^ e) {
+	String^ connectionString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+	SqlConnection^ conn = gcnew SqlConnection(connectionString);
+	try {
+		conn->Open();
+		// list
+		String^ query = "SELECT p.Id, s.SubjectName, p.Amount, p.PaymentDate, p.ForMonth " +
+			"FROM Payments p " +
+			"INNER JOIN Groups g ON p.GroupID = g.Id " +
+			"INNER JOIN Subjects s ON g.SubjectId = s.Id " +
+			"WHERE p.StudentId = (SELECT TOP 1 Id FROM Students WHERE Name = @StudentName)";
+		SqlCommand^ cmd = gcnew SqlCommand(query, conn);
+		cmd->Parameters->AddWithValue("@StudentName", studentName);
+		SqlDataAdapter^ adapter = gcnew SqlDataAdapter(cmd);
+		DataTable^ dt = gcnew DataTable();
+		adapter->Fill(dt);
+		studentPaymentList->AutoGenerateColumns = false;
+		studentPaymentList->DataSource = dt;
+		studentPaymentList->Columns[1]->DataPropertyName = "SubjectName";
+		studentPaymentList->Columns[2]->DataPropertyName = "Amount";
+		studentPaymentList->Columns[3]->DataPropertyName = "PaymentDate";
+		studentPaymentList->Columns[4]->DataPropertyName = "ForMonth";
+
+		// payment amount
+		String^ sumQuery = "SELECT ISNULL(SUM(p.Amount), 0), s.SubjectName FROM Payments p " +
+			"INNER JOIN Groups g ON p.GroupId = g.Id " +
+			"INNER JOIN Subjects s ON g.SubjectId = s.Id " +
+			"WHERE MONTH(p.PaymentDate) = MONTH(GETDATE()) " +
+			"AND p.StudentId = (SELECT TOP 1 Id FROM Students WHERE Name = @StudentName) " +
+			"GROUP BY s.SubjectName";
+		SqlCommand^ sumCmd = gcnew SqlCommand(sumQuery, conn);
+		sumCmd->Parameters->AddWithValue("@StudentName", studentName);
+		SqlDataReader^ reader = sumCmd->ExecuteReader();
+		if (reader->Read()) {
+			int total = Convert::ToInt32(reader[0]);
+			String^ subjectName = reader[1]->ToString();
+			sumLabel->Text = total.ToString("N0") + " UZS";
+			Label_isPaid->Text = "To\'langan.";
+		}
+		else {
+			sumLabel->Text = "0 UZS";
+			Label_isPaid->Text = "To\'lanmagan.";;
+		}
+		reader->Close();
+		String^ grQuery = "SELECT g.Id, g.Name FROM Groups g " +
+			"INNER JOIN GroupStudents gs ON g.Id = gs.GroupID " +
+			"WHERE gs.StudentId = (SELECT TOP 1 Id FROM Students WHERE Name = @StudentName)";
+		SqlCommand^ grCmd = gcnew SqlCommand(grQuery, conn);
+		grCmd->Parameters->AddWithValue("@StudentName", studentName);
+		SqlDataAdapter^ adapter1 = gcnew SqlDataAdapter(grCmd);
+		DataTable^ dt1 = gcnew DataTable();
+		adapter1->Fill(dt1);
+		comboBox1->DisplayMember = "Name";
+		comboBox1->ValueMember = "Id";
+		comboBox1->DataSource = dt1;
+		comboBox1->SelectedIndex = 0;
+	}
+	catch (Exception^ ex) {
+		MessageBox::Show("Xatolik yuz berdi: " + ex->Message);
+	}
+	finally {
+		conn->Close();
+	}
+}
+private: System::Void studentPaymentList_CellFormatting(System::Object^ sender, System::Windows::Forms::DataGridViewCellFormattingEventArgs^ e) {
+	if (e->ColumnIndex == 0 && e->RowIndex >= 0) {
+		e->Value = (e->RowIndex + 1).ToString();
+	}
+}
+private: System::Void comboBox1_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
+
+	// 1. HIMOYA: ComboBox bo'sh bo'lsa yoki noto'g'ri tip kelsa xato bermasligi uchun
+	if (comboBox1->SelectedValue == nullptr || comboBox1->SelectedValue->GetType() == System::Data::DataRowView::typeid) {
+		return;
+	}
+
+	int selectedGroupId = Convert::ToInt32(comboBox1->SelectedValue);
+
+	String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+	SqlConnection^ conn = gcnew SqlConnection(connString);
+
+	try {
+		conn->Open();
+		String^ queryPrice = "SELECT sub.Price FROM Subjects sub " +
+			"INNER JOIN Groups g ON sub.Id = g.SubjectId " +
+			"WHERE g.Id = @GroupId";
+		SqlCommand^ cmdPrice = gcnew SqlCommand(queryPrice, conn);
+		cmdPrice->Parameters->AddWithValue("@GroupId", selectedGroupId);
+
+		Object^ priceObj = cmdPrice->ExecuteScalar();
+		double kursNarxi = (priceObj != nullptr) ? Convert::ToDouble(priceObj) : 0;
+		String^ queryPaid = "SELECT ISNULL(SUM(Amount), 0) FROM Payments " +
+			"WHERE GroupId = @GroupId " +
+			"AND StudentId = (SELECT TOP 1 Id FROM Students WHERE Name = @StudentName) " +
+			"AND MONTH(PaymentDate) = MONTH(GETDATE()) " +
+			"AND YEAR(PaymentDate) = YEAR(GETDATE())";
+		SqlCommand^ cmdPaid = gcnew SqlCommand(queryPaid, conn);
+		cmdPaid->Parameters->AddWithValue("@GroupId", selectedGroupId);
+		cmdPaid->Parameters->AddWithValue("@StudentName", studentName);
+		double jamiTolagan = Convert::ToDouble(cmdPaid->ExecuteScalar());
+		double tolanishiKerak = kursNarxi - jamiTolagan;
+		if (tolanishiKerak < 0) tolanishiKerak = 0;
+		sumLabel->Text = jamiTolagan.ToString("N0") + " UZS";
+		PaidSum->Text = tolanishiKerak.ToString("N0") + " UZS";
+		if (tolanishiKerak == 0 && jamiTolagan > 0) {
+			Label_isPaid->Text = "To'liq to'langan";
+			Label_isPaid->ForeColor = System::Drawing::Color::LightGreen;
+		}
+		else if (jamiTolagan > 0 && tolanishiKerak > 0) {
+			Label_isPaid->Text = "Qisman (chala) to'langan";
+			Label_isPaid->ForeColor = System::Drawing::Color::Orange;
+		}
+		else {
+			Label_isPaid->Text = "To'lanmagan";
+			Label_isPaid->ForeColor = System::Drawing::Color::Crimson;
+		}
+
+	}
+	catch (Exception^ ex) {
+		MessageBox::Show("Moliyaviy ma'lumotlarni hisoblashda xatolik: " + ex->Message, "Xato", MessageBoxButtons::OK, MessageBoxIcon::Error);
+	}
+	finally {
+		conn->Close();
+	}
+}
+
+private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e) {
+	StoreForm^ form1 = gcnew StoreForm(this->FindForm(), Id);
+	form1->ShowDialog();
+}
 };
 }

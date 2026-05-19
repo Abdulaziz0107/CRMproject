@@ -51,6 +51,9 @@ namespace CRMproject {
 
 	public:
 		String^ AddEditTeacher;
+	private: System::Windows::Forms::TextBox^ TxtBoxsalary;
+	private: System::Windows::Forms::Label^ label9;
+	public:
 		Form^ form1;
 		formAddEditTeacher(Form^ form2, String^ addEdit) {
 			InitializeComponent();
@@ -144,6 +147,8 @@ namespace CRMproject {
 			this->btnCancel = (gcnew System::Windows::Forms::Button());
 			this->btnSave = (gcnew System::Windows::Forms::Button());
 			this->lblSalary = (gcnew System::Windows::Forms::Label());
+			this->TxtBoxsalary = (gcnew System::Windows::Forms::TextBox());
+			this->label9 = (gcnew System::Windows::Forms::Label());
 			this->SuspendLayout();
 			// 
 			// teacherBirthDate
@@ -167,7 +172,7 @@ namespace CRMproject {
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
 			this->teacherPhone->Location = System::Drawing::Point(266, 158);
 			this->teacherPhone->Margin = System::Windows::Forms::Padding(4);
-			this->teacherPhone->Mask = L"(90)-000-00-00";
+			this->teacherPhone->Mask = L"000000000";
 			this->teacherPhone->Name = L"teacherPhone";
 			this->teacherPhone->Size = System::Drawing::Size(133, 26);
 			this->teacherPhone->TabIndex = 61;
@@ -187,7 +192,6 @@ namespace CRMproject {
 			this->teacherCourse->Name = L"teacherCourse";
 			this->teacherCourse->Size = System::Drawing::Size(147, 31);
 			this->teacherCourse->TabIndex = 59;
-			this->teacherCourse->SelectedIndexChanged += gcnew System::EventHandler(this, &formAddEditTeacher::teacherCourse_SelectedIndexChanged);
 			// 
 			// radioButton2
 			// 
@@ -318,12 +322,12 @@ namespace CRMproject {
 			this->label6->AutoSize = true;
 			this->label6->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label6->Location = System::Drawing::Point(166, 287);
+			this->label6->Location = System::Drawing::Point(182, 287);
 			this->label6->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(80, 35);
+			this->label6->Size = System::Drawing::Size(60, 35);
 			this->label6->TabIndex = 49;
-			this->label6->Text = L"Kursi";
+			this->label6->Text = L"Fan";
 			// 
 			// label5
 			// 
@@ -444,12 +448,38 @@ namespace CRMproject {
 			this->lblSalary->AutoSize = true;
 			this->lblSalary->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->lblSalary->Location = System::Drawing::Point(522, 234);
+			this->lblSalary->Location = System::Drawing::Point(548, 201);
 			this->lblSalary->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblSalary->Name = L"lblSalary";
-			this->lblSalary->Size = System::Drawing::Size(128, 35);
+			this->lblSalary->Size = System::Drawing::Size(135, 35);
 			this->lblSalary->TabIndex = 44;
-			this->lblSalary->Text = L"Ma\'lumot";
+			this->lblSalary->Text = L"Kontrakt:";
+			// 
+			// TxtBoxsalary
+			// 
+			this->TxtBoxsalary->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
+				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->TxtBoxsalary->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->TxtBoxsalary->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->TxtBoxsalary->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->TxtBoxsalary->Location = System::Drawing::Point(531, 245);
+			this->TxtBoxsalary->Name = L"TxtBoxsalary";
+			this->TxtBoxsalary->Size = System::Drawing::Size(155, 34);
+			this->TxtBoxsalary->TabIndex = 63;
+			// 
+			// label9
+			// 
+			this->label9->AutoSize = true;
+			this->label9->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->label9->Location = System::Drawing::Point(527, 291);
+			this->label9->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label9->Name = L"label9";
+			this->label9->Size = System::Drawing::Size(112, 20);
+			this->label9->TabIndex = 44;
+			this->label9->Text = L"*Qo\'lda kiritilsin";
 			// 
 			// formAddEditTeacher
 			// 
@@ -458,6 +488,7 @@ namespace CRMproject {
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
 				static_cast<System::Int32>(static_cast<System::Byte>(46)));
 			this->ClientSize = System::Drawing::Size(844, 501);
+			this->Controls->Add(this->TxtBoxsalary);
 			this->Controls->Add(this->teacherBirthDate);
 			this->Controls->Add(this->teacherPhone);
 			this->Controls->Add(this->teacherCourse);
@@ -475,6 +506,7 @@ namespace CRMproject {
 			this->Controls->Add(this->label4);
 			this->Controls->Add(this->label3);
 			this->Controls->Add(this->label2);
+			this->Controls->Add(this->label9);
 			this->Controls->Add(this->lblSalary);
 			this->Controls->Add(this->lblStd);
 			this->Controls->Add(this->label1);
@@ -494,12 +526,14 @@ namespace CRMproject {
 		this->Close();
 	}
 	private: System::Void btnSave_Click(System::Object^ sender, System::EventArgs^ e) {
+		String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+		SqlConnection^ conn = gcnew SqlConnection(connString);
 		bool checked = radioButton1->Checked || radioButton2->Checked;
-		if (String::IsNullOrWhiteSpace(teacherName->Text) || String::IsNullOrWhiteSpace(teacherSurname->Text) || String::IsNullOrWhiteSpace(teacherPhone->Text) || !(checked)) {
-			MessageBox::Show("Iltimos, barcha maydonlarni to'ldiring.");
+		if (String::IsNullOrWhiteSpace(teacherName->Text) || String::IsNullOrWhiteSpace(teacherSurname->Text) || String::IsNullOrWhiteSpace(teacherPhone->Text) || !(checked) || String::IsNullOrWhiteSpace(TxtBoxsalary->Text)) {
+			MessageBox::Show("Iltimos, barcha maydonlarni to'ldiring.", "Xato", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
-		else {
+		if (AddEditTeacher == "Qo\'shish") {
 			Teacher^ teacher = gcnew Teacher();
 			teacher->name = teacherName->Text;
 			teacher->surname = teacherSurname->Text;
@@ -508,8 +542,6 @@ namespace CRMproject {
 			teacher->gender = radioButton1->Checked ? "M" : "F";
 			teacher->login = teacherLogin->Text;
 			teacher->password = teacherPassword->Text;
-			String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
-			SqlConnection^ conn = gcnew SqlConnection(connString);
 
 			try {
 				conn->Open();
@@ -524,9 +556,10 @@ namespace CRMproject {
 				cmd->Parameters->AddWithValue("@Gender", teacher->gender);
 				cmd->Parameters->AddWithValue("@Login", teacher->login);
 				cmd->Parameters->AddWithValue("@Password", teacher->password);
-				cmd->Parameters->AddWithValue("@Salary", 1000);
+				cmd->Parameters->AddWithValue("@Salary", Convert::ToInt32(TxtBoxsalary->Text));
 				cmd->Parameters->AddWithValue("@SubjectId", teacherCourse->SelectedValue);
 				cmd->ExecuteNonQuery();
+				MessageBox::Show("O\'qituvchi muvaffaqiyatli qo\'shildi!", "Info", MessageBoxButtons::OK, MessageBoxIcon::Information);
 			}
 			catch (Exception^ ex) {
 				MessageBox::Show("Xatolik yuz berdi: " + ex->Message);
@@ -535,6 +568,39 @@ namespace CRMproject {
 				conn->Close();
 			}
 		}
+		else if (AddEditTeacher == "Tahrirlash") {
+			try {
+				conn->Open();
+				Teacher^ teacher = gcnew Teacher();
+				teacher->name = teacherName->Text;
+				teacher->surname = teacherSurname->Text;
+				teacher->phone = "+998" + teacherPhone->Text->Trim();
+				teacher->birthDate = teacherBirthDate->Value.ToString("dd.MM.yyyy");
+				teacher->gender = radioButton1->Checked ? "M" : "F";
+				teacher->login = teacherLogin->Text;
+				teacher->password = teacherPassword->Text;
+				String^ queryEdit = "UPDATE Teachers SET Name = @Name, Surname = @Surname, Phone = @Phone, BirthDate = @Birth";
+				SqlCommand^ cmdEdit = gcnew SqlCommand(queryEdit, conn);
+				conn->Open();
+				cmdEdit->Parameters->AddWithValue("@Name", teacher->name);
+				cmdEdit->Parameters->AddWithValue("@Surname", teacher->surname);
+				cmdEdit->Parameters->AddWithValue("@Phone", teacher->phone);
+				cmdEdit->Parameters->Add("@BirthDate", SqlDbType::Date)->Value = DateTime::ParseExact(teacher->birthDate, "dd.MM.yyyy", nullptr);
+				cmdEdit->Parameters->AddWithValue("@Gender", teacher->gender);
+				cmdEdit->Parameters->AddWithValue("@login", teacher->login);
+				cmdEdit->Parameters->AddWithValue("@password", teacher->password);
+				cmdEdit->Parameters->AddWithValue("@id", teacherId);
+				cmdEdit->ExecuteNonQuery();
+				MessageBox::Show("Ma\'lumotlar muvaffaqiyatli saqlandi!", "Info", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Xatolik yuz berdi: " + ex->Message, "Xato", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+			finally {
+				conn->Close();
+			}
+		}
+		this->Close();
 	}
 	private: System::Void teacherName_TextChanged(System::Object^ sender, System::EventArgs^ e) {
 		if (AddEditTeacher == "Qo\'shish") {
@@ -567,6 +633,9 @@ namespace CRMproject {
 		if (AddEditTeacher == "Qo\'shish") {
 			lblStd->Text = "Yangi o'qituvchi qo\'shish";
 			btnSave->Text = "Qo\'shish";
+			teacherLogin->Enabled = false;
+			teacherPassword->Enabled = false;
+			btnSave->Enabled = true;
 			try {
 				conn->Open();
 				String^ querySub = "SELECT Id, SubjectName FROM Subjects";
@@ -584,11 +653,10 @@ namespace CRMproject {
 			}
 			finally {
 				conn->Close();
-				btnSave->Enabled = false;
-				IsAutoLogin->Checked = false;
 			}
 		}
 		else if (AddEditTeacher == "Tahrirlash") {
+			IsAutoLogin->Visible = false;
 			lblStd->Text = "Ma\'lumotni tahrirlash";
 			btnSave->Text = "Saqlash";
 			teacherLogin->Enabled = true;
@@ -603,7 +671,8 @@ namespace CRMproject {
 				teacherCourse->DisplayMember = "SubjectName";
 				teacherCourse->ValueMember = "Id";
 				teacherCourse->DataSource = dtSub;
-				String^ queryEdit = "SELECT t.Name, t.Surname, t.Phone, t.Login, t.Password, t.Gender, t.BirthDate, t.Salary, sub.SubjectName AS Subject FROM Teachers t " +
+				String^ queryEdit = "SELECT t.Name, t.Surname, t.Phone, t.Login, t.Password, t.Gender, t.BirthDate, t.Salary, " +
+					"sub.SubjectName AS Subject FROM Teachers t " +
 					"INNER JOIN Subjects sub ON t.SubjectId = sub.Id " +
 					"WHERE t.Id = @Id";
 				SqlCommand^ cmdEdit = gcnew SqlCommand(queryEdit, conn);
@@ -616,7 +685,7 @@ namespace CRMproject {
 					teacherBirthDate->Value = Convert::ToDateTime(reader["BirthDate"]);
 					teacherLogin->Text = reader["Login"]->ToString();
 					teacherPassword->Text = reader["Password"]->ToString();
-					lblSalary->Text = "Maosh: " + reader["Salary"]->ToString() + " so'm";
+					TxtBoxsalary->Text = reader["Salary"]->ToString();
 					teacherCourse->Text = reader["Subject"]->ToString();
 					if (reader["Gender"]->ToString() == "M") {
 						radioButton1->Checked = true;
@@ -626,72 +695,14 @@ namespace CRMproject {
 					}
 				}
 				reader->Close();
-
-
 			}	
 			catch (Exception^ ex) {
 				MessageBox::Show("Tizimda xatolik: " + ex->Message);
 			}
 			finally {
 				conn->Close();
-				btnSave->Enabled = false;
-				IsAutoLogin->Checked = false;
 			}
 		}
 	}
-private: System::Void teacherCourse_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
-	String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
-	SqlConnection^ conn = gcnew SqlConnection(connString);
-	if (AddEditTeacher == "Qo\'shish") {
-		try {
-			conn->Open();
-			String^ querySalary = "SELECT Salary FROM Teachers " +
-				"WHERE SubjectId = @Id";
-			SqlCommand^ cmdSalary = gcnew SqlCommand(querySalary, conn);
-			cmdSalary->Parameters->AddWithValue("@Id", teacherCourse->SelectedValue);
-			Object^ result = cmdSalary->ExecuteScalar();
-			if (result != nullptr) {
-				lblSalary->Text = "Maosh: " + result->ToString() + " so'm";
-			}
-			else {
-				lblSalary->Text = "Maosh: Noma'lum";
-			}
-		}
-		catch (Exception^ ex) {
-			MessageBox::Show("Tizimda xatolik: " + ex->Message);
-		}
-		finally {
-			conn->Close();
-		}
-	}
-	else if (AddEditTeacher == "Tahrirlash") {
-		if (teacherCourse->SelectedIndex != -1 && teacherCourse->SelectedValue != nullptr) {
-			if (teacherCourse->SelectedValue->GetType() == System::Data::DataRowView::typeid) {
-				return;
-			}
-			if (teacherCourse->SelectedIndex != -1 && teacherCourse->SelectedValue != nullptr) {
-				String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
-				SqlConnection^ conn = gcnew SqlConnection(connString);
-
-				int courseId = Convert::ToInt32(teacherCourse->SelectedValue);
-				try {
-					conn->Open();
-					// salary
-					String^ query = "SELECT Salary FROM Teachers Where Id = @Id";
-					SqlCommand^ cmdSalary = gcnew SqlCommand(query, conn);
-					cmdSalary->Parameters->AddWithValue("@Id", courseId);
-					int salary = Convert::ToInt32(cmdSalary->ExecuteScalar());
-					lblSalary->Text = "Maosh: " + salary.ToString("N0") + " UZS";
-				}
-				catch (Exception^ ex) {
-					MessageBox::Show("Tizimda xatolik: " + ex->Message);
-				}
-				finally {
-					conn->Close();
-				}
-			}
-		}
-	}
-}
 };
 }

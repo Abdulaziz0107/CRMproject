@@ -6,11 +6,13 @@
 #include "ucAdmin_Students.h"
 #include "ucAdmin_Groups.h"
 #include "ucAdmin_Finance.h"
+#include "ucAdmin_Marketing.h"
 #include "ucTeacher_Classes.h"
 #include "ucTeacher_Salary.h"
 #include "ucStudent_Courses.h"
 #include "ucStudent_Progress.h"
 #include "ucStudent_Finance.h"
+
 #include "ucProfile.h"
 namespace CRMproject {
 
@@ -60,6 +62,8 @@ namespace CRMproject {
     private: System::Windows::Forms::Label^ label3;
     public:
         String^ currentUser;
+    private: System::Windows::Forms::Button^ btnCoinsCalc;
+    public:
         int id;
 
     public:
@@ -88,6 +92,7 @@ namespace CRMproject {
                 btnStudents->Visible = true;
                 btnGroups->Visible = true;
                 btnFinance->Visible = true;
+                btnCoinsCalc->Visible = true;
             }
             else if (currentRole == "O'qituvchi") {
                 btnMyGroup->Visible = true;
@@ -164,6 +169,7 @@ namespace CRMproject {
             this->btnStudents = (gcnew System::Windows::Forms::Button());
             this->btnGroups = (gcnew System::Windows::Forms::Button());
             this->btnFinance = (gcnew System::Windows::Forms::Button());
+            this->btnCoinsCalc = (gcnew System::Windows::Forms::Button());
             this->btnMyGroup = (gcnew System::Windows::Forms::Button());
             this->btnTeacherStat = (gcnew System::Windows::Forms::Button());
             this->btnMyCourse = (gcnew System::Windows::Forms::Button());
@@ -197,6 +203,7 @@ namespace CRMproject {
             this->flowLayoutPanel1->Controls->Add(this->btnStudents);
             this->flowLayoutPanel1->Controls->Add(this->btnGroups);
             this->flowLayoutPanel1->Controls->Add(this->btnFinance);
+            this->flowLayoutPanel1->Controls->Add(this->btnCoinsCalc);
             this->flowLayoutPanel1->Controls->Add(this->btnMyGroup);
             this->flowLayoutPanel1->Controls->Add(this->btnTeacherStat);
             this->flowLayoutPanel1->Controls->Add(this->btnMyCourse);
@@ -206,10 +213,10 @@ namespace CRMproject {
             this->flowLayoutPanel1->Controls->Add(this->btnExit);
             this->flowLayoutPanel1->Dock = System::Windows::Forms::DockStyle::Left;
             this->flowLayoutPanel1->FlowDirection = System::Windows::Forms::FlowDirection::TopDown;
-            this->flowLayoutPanel1->Location = System::Drawing::Point(0, 100);
-            this->flowLayoutPanel1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->flowLayoutPanel1->Location = System::Drawing::Point(0, 81);
+            this->flowLayoutPanel1->Margin = System::Windows::Forms::Padding(2);
             this->flowLayoutPanel1->Name = L"flowLayoutPanel1";
-            this->flowLayoutPanel1->Size = System::Drawing::Size(195, 634);
+            this->flowLayoutPanel1->Size = System::Drawing::Size(146, 522);
             this->flowLayoutPanel1->TabIndex = 0;
             // 
             // btnDashboard
@@ -225,10 +232,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnDashboard->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnDashboard->Location = System::Drawing::Point(3, 2);
-            this->btnDashboard->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnDashboard->Location = System::Drawing::Point(2, 2);
+            this->btnDashboard->Margin = System::Windows::Forms::Padding(2);
             this->btnDashboard->Name = L"btnDashboard";
-            this->btnDashboard->Size = System::Drawing::Size(187, 39);
+            this->btnDashboard->Size = System::Drawing::Size(140, 32);
             this->btnDashboard->TabIndex = 19;
             this->btnDashboard->Text = L"Dashboard";
             this->btnDashboard->UseVisualStyleBackColor = false;
@@ -247,10 +254,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnTeachers->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnTeachers->Location = System::Drawing::Point(3, 45);
-            this->btnTeachers->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnTeachers->Location = System::Drawing::Point(2, 38);
+            this->btnTeachers->Margin = System::Windows::Forms::Padding(2);
             this->btnTeachers->Name = L"btnTeachers";
-            this->btnTeachers->Size = System::Drawing::Size(187, 39);
+            this->btnTeachers->Size = System::Drawing::Size(140, 32);
             this->btnTeachers->TabIndex = 19;
             this->btnTeachers->Text = L"O\'qituvchilar";
             this->btnTeachers->UseVisualStyleBackColor = false;
@@ -270,10 +277,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnStudents->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnStudents->Location = System::Drawing::Point(3, 88);
-            this->btnStudents->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnStudents->Location = System::Drawing::Point(2, 74);
+            this->btnStudents->Margin = System::Windows::Forms::Padding(2);
             this->btnStudents->Name = L"btnStudents";
-            this->btnStudents->Size = System::Drawing::Size(187, 39);
+            this->btnStudents->Size = System::Drawing::Size(140, 32);
             this->btnStudents->TabIndex = 19;
             this->btnStudents->Text = L"O\'quvchilar";
             this->btnStudents->UseVisualStyleBackColor = false;
@@ -293,10 +300,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnGroups->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnGroups->Location = System::Drawing::Point(3, 131);
-            this->btnGroups->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnGroups->Location = System::Drawing::Point(2, 110);
+            this->btnGroups->Margin = System::Windows::Forms::Padding(2);
             this->btnGroups->Name = L"btnGroups";
-            this->btnGroups->Size = System::Drawing::Size(187, 39);
+            this->btnGroups->Size = System::Drawing::Size(140, 32);
             this->btnGroups->TabIndex = 19;
             this->btnGroups->Text = L"Guruhlar";
             this->btnGroups->UseVisualStyleBackColor = false;
@@ -316,15 +323,38 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnFinance->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnFinance->Location = System::Drawing::Point(3, 174);
-            this->btnFinance->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnFinance->Location = System::Drawing::Point(2, 146);
+            this->btnFinance->Margin = System::Windows::Forms::Padding(2);
             this->btnFinance->Name = L"btnFinance";
-            this->btnFinance->Size = System::Drawing::Size(187, 39);
+            this->btnFinance->Size = System::Drawing::Size(140, 32);
             this->btnFinance->TabIndex = 19;
             this->btnFinance->Text = L"Moliya";
             this->btnFinance->UseVisualStyleBackColor = false;
             this->btnFinance->Visible = false;
             this->btnFinance->Click += gcnew System::EventHandler(this, &Dashboard::btnFinance_Click);
+            // 
+            // btnCoinsCalc
+            // 
+            this->btnCoinsCalc->BackColor = System::Drawing::Color::Transparent;
+            this->btnCoinsCalc->FlatAppearance->BorderSize = 0;
+            this->btnCoinsCalc->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
+                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+            this->btnCoinsCalc->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+                static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
+            this->btnCoinsCalc->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+            this->btnCoinsCalc->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(204)));
+            this->btnCoinsCalc->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
+                static_cast<System::Int32>(static_cast<System::Byte>(244)));
+            this->btnCoinsCalc->Location = System::Drawing::Point(2, 182);
+            this->btnCoinsCalc->Margin = System::Windows::Forms::Padding(2);
+            this->btnCoinsCalc->Name = L"btnCoinsCalc";
+            this->btnCoinsCalc->Size = System::Drawing::Size(140, 32);
+            this->btnCoinsCalc->TabIndex = 19;
+            this->btnCoinsCalc->Text = L"Tanga hisoboti";
+            this->btnCoinsCalc->UseVisualStyleBackColor = false;
+            this->btnCoinsCalc->Visible = false;
+            this->btnCoinsCalc->Click += gcnew System::EventHandler(this, &Dashboard::btnCoinsCalc_Click);
             // 
             // btnMyGroup
             // 
@@ -339,10 +369,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnMyGroup->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnMyGroup->Location = System::Drawing::Point(3, 217);
-            this->btnMyGroup->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnMyGroup->Location = System::Drawing::Point(2, 218);
+            this->btnMyGroup->Margin = System::Windows::Forms::Padding(2);
             this->btnMyGroup->Name = L"btnMyGroup";
-            this->btnMyGroup->Size = System::Drawing::Size(187, 39);
+            this->btnMyGroup->Size = System::Drawing::Size(140, 32);
             this->btnMyGroup->TabIndex = 19;
             this->btnMyGroup->Text = L"Guruhlarim";
             this->btnMyGroup->UseVisualStyleBackColor = false;
@@ -362,10 +392,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnTeacherStat->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnTeacherStat->Location = System::Drawing::Point(3, 260);
-            this->btnTeacherStat->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnTeacherStat->Location = System::Drawing::Point(2, 254);
+            this->btnTeacherStat->Margin = System::Windows::Forms::Padding(2);
             this->btnTeacherStat->Name = L"btnTeacherStat";
-            this->btnTeacherStat->Size = System::Drawing::Size(187, 39);
+            this->btnTeacherStat->Size = System::Drawing::Size(140, 32);
             this->btnTeacherStat->TabIndex = 19;
             this->btnTeacherStat->Text = L"Statistika";
             this->btnTeacherStat->UseVisualStyleBackColor = false;
@@ -385,10 +415,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnMyCourse->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnMyCourse->Location = System::Drawing::Point(3, 303);
-            this->btnMyCourse->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnMyCourse->Location = System::Drawing::Point(2, 290);
+            this->btnMyCourse->Margin = System::Windows::Forms::Padding(2);
             this->btnMyCourse->Name = L"btnMyCourse";
-            this->btnMyCourse->Size = System::Drawing::Size(187, 39);
+            this->btnMyCourse->Size = System::Drawing::Size(140, 32);
             this->btnMyCourse->TabIndex = 19;
             this->btnMyCourse->Text = L"Kurslarim";
             this->btnMyCourse->UseVisualStyleBackColor = false;
@@ -408,10 +438,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnAttend->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAttend->Location = System::Drawing::Point(3, 346);
-            this->btnAttend->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnAttend->Location = System::Drawing::Point(2, 326);
+            this->btnAttend->Margin = System::Windows::Forms::Padding(2);
             this->btnAttend->Name = L"btnAttend";
-            this->btnAttend->Size = System::Drawing::Size(187, 39);
+            this->btnAttend->Size = System::Drawing::Size(140, 32);
             this->btnAttend->TabIndex = 19;
             this->btnAttend->Text = L"O\'zlashtirish";
             this->btnAttend->UseVisualStyleBackColor = false;
@@ -431,10 +461,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnPayHistory->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnPayHistory->Location = System::Drawing::Point(3, 389);
-            this->btnPayHistory->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnPayHistory->Location = System::Drawing::Point(2, 362);
+            this->btnPayHistory->Margin = System::Windows::Forms::Padding(2);
             this->btnPayHistory->Name = L"btnPayHistory";
-            this->btnPayHistory->Size = System::Drawing::Size(187, 39);
+            this->btnPayHistory->Size = System::Drawing::Size(140, 32);
             this->btnPayHistory->TabIndex = 19;
             this->btnPayHistory->Text = L"To\'lov tarixi";
             this->btnPayHistory->UseVisualStyleBackColor = false;
@@ -454,10 +484,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnProfile->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnProfile->Location = System::Drawing::Point(3, 432);
-            this->btnProfile->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnProfile->Location = System::Drawing::Point(2, 398);
+            this->btnProfile->Margin = System::Windows::Forms::Padding(2);
             this->btnProfile->Name = L"btnProfile";
-            this->btnProfile->Size = System::Drawing::Size(187, 39);
+            this->btnProfile->Size = System::Drawing::Size(140, 32);
             this->btnProfile->TabIndex = 19;
             this->btnProfile->Text = L"Profil";
             this->btnProfile->UseVisualStyleBackColor = false;
@@ -476,10 +506,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->btnExit->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnExit->Location = System::Drawing::Point(3, 475);
-            this->btnExit->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->btnExit->Location = System::Drawing::Point(2, 434);
+            this->btnExit->Margin = System::Windows::Forms::Padding(2);
             this->btnExit->Name = L"btnExit";
-            this->btnExit->Size = System::Drawing::Size(187, 39);
+            this->btnExit->Size = System::Drawing::Size(140, 32);
             this->btnExit->TabIndex = 19;
             this->btnExit->Text = L"Chiqish";
             this->btnExit->UseVisualStyleBackColor = false;
@@ -500,9 +530,9 @@ namespace CRMproject {
             this->header->Controls->Add(this->label1);
             this->header->Dock = System::Windows::Forms::DockStyle::Top;
             this->header->Location = System::Drawing::Point(0, 0);
-            this->header->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->header->Margin = System::Windows::Forms::Padding(2);
             this->header->Name = L"header";
-            this->header->Size = System::Drawing::Size(1301, 100);
+            this->header->Size = System::Drawing::Size(977, 81);
             this->header->TabIndex = 1;
             // 
             // lbl_time
@@ -512,10 +542,9 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->lbl_time->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->lbl_time->Location = System::Drawing::Point(720, 37);
-            this->lbl_time->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+            this->lbl_time->Location = System::Drawing::Point(540, 30);
             this->lbl_time->Name = L"lbl_time";
-            this->lbl_time->Size = System::Drawing::Size(81, 35);
+            this->lbl_time->Size = System::Drawing::Size(64, 27);
             this->lbl_time->TabIndex = 10;
             this->lbl_time->Text = L"12:34";
             // 
@@ -526,10 +555,9 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label3->Location = System::Drawing::Point(568, 37);
-            this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+            this->label3->Location = System::Drawing::Point(426, 30);
             this->label3->Name = L"label3";
-            this->label3->Size = System::Drawing::Size(153, 35);
+            this->label3->Size = System::Drawing::Size(120, 27);
             this->label3->TabIndex = 9;
             this->label3->Text = L"Xozir vaqt:";
             // 
@@ -540,9 +568,10 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->lblUser->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->lblUser->Location = System::Drawing::Point(953, 55);
+            this->lblUser->Location = System::Drawing::Point(715, 45);
+            this->lblUser->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
             this->lblUser->Name = L"lblUser";
-            this->lblUser->Size = System::Drawing::Size(58, 35);
+            this->lblUser->Size = System::Drawing::Size(45, 27);
             this->lblUser->TabIndex = 8;
             this->lblUser->Text = L"Ism";
             // 
@@ -554,20 +583,18 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label2->Location = System::Drawing::Point(952, 12);
-            this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+            this->label2->Location = System::Drawing::Point(714, 10);
             this->label2->Name = L"label2";
-            this->label2->Size = System::Drawing::Size(127, 43);
+            this->label2->Size = System::Drawing::Size(103, 35);
             this->label2->TabIndex = 5;
             this->label2->Text = L"Status:";
             // 
             // pictureBox2
             // 
             this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
-            this->pictureBox2->Location = System::Drawing::Point(1091, 17);
-            this->pictureBox2->Margin = System::Windows::Forms::Padding(4);
+            this->pictureBox2->Location = System::Drawing::Point(818, 14);
             this->pictureBox2->Name = L"pictureBox2";
-            this->pictureBox2->Size = System::Drawing::Size(43, 37);
+            this->pictureBox2->Size = System::Drawing::Size(32, 30);
             this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
             this->pictureBox2->TabIndex = 4;
             this->pictureBox2->TabStop = false;
@@ -578,19 +605,19 @@ namespace CRMproject {
             this->lblRole->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14, System::Drawing::FontStyle::Bold));
             this->lblRole->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->lblRole->Location = System::Drawing::Point(1139, 21);
+            this->lblRole->Location = System::Drawing::Point(854, 17);
+            this->lblRole->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
             this->lblRole->Name = L"lblRole";
-            this->lblRole->Size = System::Drawing::Size(84, 29);
+            this->lblRole->Size = System::Drawing::Size(66, 24);
             this->lblRole->TabIndex = 0;
             this->lblRole->Text = L"Admin";
             // 
             // pictureBox1
             // 
             this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
-            this->pictureBox1->Location = System::Drawing::Point(13, 12);
-            this->pictureBox1->Margin = System::Windows::Forms::Padding(4);
+            this->pictureBox1->Location = System::Drawing::Point(10, 10);
             this->pictureBox1->Name = L"pictureBox1";
-            this->pictureBox1->Size = System::Drawing::Size(89, 82);
+            this->pictureBox1->Size = System::Drawing::Size(67, 67);
             this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
             this->pictureBox1->TabIndex = 3;
             this->pictureBox1->TabStop = false;
@@ -601,9 +628,10 @@ namespace CRMproject {
             this->bolim_nomi->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 20, System::Drawing::FontStyle::Bold));
             this->bolim_nomi->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->bolim_nomi->Location = System::Drawing::Point(264, 28);
+            this->bolim_nomi->Location = System::Drawing::Point(198, 23);
+            this->bolim_nomi->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
             this->bolim_nomi->Name = L"bolim_nomi";
-            this->bolim_nomi->Size = System::Drawing::Size(186, 43);
+            this->bolim_nomi->Size = System::Drawing::Size(147, 35);
             this->bolim_nomi->TabIndex = 1;
             this->bolim_nomi->Text = L"Dashboard";
             // 
@@ -614,10 +642,9 @@ namespace CRMproject {
                 static_cast<System::Byte>(204)));
             this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label1->Location = System::Drawing::Point(111, 10);
-            this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+            this->label1->Location = System::Drawing::Point(83, 8);
             this->label1->Name = L"label1";
-            this->label1->Size = System::Drawing::Size(102, 86);
+            this->label1->Size = System::Drawing::Size(83, 70);
             this->label1->TabIndex = 2;
             this->label1->Text = L"CRM\r\nTIZIM";
             this->label1->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -627,24 +654,24 @@ namespace CRMproject {
             this->mainPanel->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
                 static_cast<System::Int32>(static_cast<System::Byte>(46)));
             this->mainPanel->Dock = System::Windows::Forms::DockStyle::Fill;
-            this->mainPanel->Location = System::Drawing::Point(195, 100);
-            this->mainPanel->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+            this->mainPanel->Location = System::Drawing::Point(146, 81);
+            this->mainPanel->Margin = System::Windows::Forms::Padding(2);
             this->mainPanel->Name = L"mainPanel";
-            this->mainPanel->Size = System::Drawing::Size(1106, 634);
+            this->mainPanel->Size = System::Drawing::Size(831, 522);
             this->mainPanel->TabIndex = 2;
             // 
             // Dashboard
             // 
-            this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+            this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
             this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-            this->ClientSize = System::Drawing::Size(1301, 734);
+            this->ClientSize = System::Drawing::Size(977, 603);
             this->ControlBox = false;
             this->Controls->Add(this->mainPanel);
             this->Controls->Add(this->flowLayoutPanel1);
             this->Controls->Add(this->header);
-            this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
-            this->MaximumSize = System::Drawing::Size(1319, 781);
-            this->MinimumSize = System::Drawing::Size(1319, 781);
+            this->Margin = System::Windows::Forms::Padding(2);
+            this->MaximumSize = System::Drawing::Size(993, 642);
+            this->MinimumSize = System::Drawing::Size(993, 642);
             this->Name = L"Dashboard";
             this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
             this->Text = L"Dashboard";
@@ -726,6 +753,12 @@ private: System::Void btnFinance_Click(System::Object^ sender, System::EventArgs
     bolim_nomi->Text = btnFinance->Text;
     lbl_time->Text = System::DateTime::Now.ToString("HH:mm");
 }
+private: System::Void btnCoinsCalc_Click(System::Object^ sender, System::EventArgs^ e) {
+    ucAdmin_Marketing^ ucAdM = gcnew ucAdmin_Marketing();
+    AddUserControl(ucAdM);
+    bolim_nomi->Text = btnCoinsCalc->Text;
+    lbl_time->Text = System::DateTime::Now.ToString("HH:mm");
+}
 private: System::Void btnMyGroup_Click(System::Object^ sender, System::EventArgs^ e) {
     ucTeacher_Classes^ ucTchClasses = gcnew ucTeacher_Classes();
     ucTchClasses->teacherName = currentUser;
@@ -755,14 +788,14 @@ private: System::Void btnAttend_Click(System::Object^ sender, System::EventArgs^
     lbl_time->Text = System::DateTime::Now.ToString("HH:mm");
 }
 private: System::Void btnPayHistory_Click(System::Object^ sender, System::EventArgs^ e) {
-    ucStudent_Finance^ ucStdPay = gcnew ucStudent_Finance();
-    //ucStdPay->
+    ucStudent_Finance^ ucStdPay = gcnew ucStudent_Finance(id);
+    ucStdPay->studentName = currentUser;
     AddUserControl(ucStdPay);
     bolim_nomi->Text = btnPayHistory->Text;
     lbl_time->Text = System::DateTime::Now.ToString("HH:mm");
 }
 private: System::Void btnProfile_Click(System::Object^ sender, System::EventArgs^ e) {
-    ucProfile^ ucProf = gcnew ucProfile();
+    ucProfile^ ucProf = gcnew ucProfile(id, currentRole);
     AddUserControl(ucProf);
     bolim_nomi->Text = btnProfile->Text;
     lbl_time->Text = System::DateTime::Now.ToString("HH:mm");

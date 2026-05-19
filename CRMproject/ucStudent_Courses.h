@@ -570,6 +570,25 @@ private: System::Void ucStudent_Courses_Load(System::Object^ sender, System::Eve
 		allCourses->AutoGenerateColumns = false;
 		allCourses->DataSource = dt;
 		allCourses->Columns[1]->DataPropertyName = "GroupName";
+
+		String^ tanlanganGuruh = allCourses->Rows[0]->Cells[1]->Value->ToString();
+		String^ query1 = "SELECT sub.SubjectName AS Fan, t.Name + ' ' + t.Surname AS Oqituvchi, g.Days AS Kun, g.Time AS Soat, g.Room AS Xona FROM Groups g " +
+			"INNER JOIN Teachers t ON g.TeacherId = t.Id " +
+			"INNER JOIN Subjects sub ON g.SubjectId = sub.Id " +
+			"WHERE g.Name = @tanlanganGuruh";
+
+		SqlCommand^ command = gcnew SqlCommand(query1, conn);
+		command->Parameters->AddWithValue("@tanlanganGuruh", tanlanganGuruh);
+		SqlDataReader^ reader = command->ExecuteReader();
+		while (reader->Read()) {
+			subjectName->Text = reader["Fan"]->ToString();
+			label8->Text = reader["Oqituvchi"]->ToString();
+			label6->Text = reader["Kun"]->ToString();
+			label7->Text = Convert::ToDateTime(reader["Soat"]).ToString("HH:mm");
+			label9->Text = reader["Xona"]->ToString();
+		}
+		reader->Close();
+		FanRasminiYuklash(tanlanganGuruh);
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Tizimda xatolik: " + ex->Message);

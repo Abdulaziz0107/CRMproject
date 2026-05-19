@@ -75,13 +75,13 @@
     <ClCompile Include="formAddEditStudent.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="formAddEditGroup.cpp">
-      <Filter>Исходные файлы</Filter>
-    </ClCompile>
     <ClCompile Include="ucStudent_Finance.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="StoreForm.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="ucAdmin_Marketing.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
@@ -143,13 +143,13 @@
     <ClInclude Include="formAddEditStudent.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="formAddEditGroup.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
     <ClInclude Include="ucStudent_Finance.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="StoreForm.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="ucAdmin_Marketing.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>

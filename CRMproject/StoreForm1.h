@@ -10,29 +10,24 @@ namespace CRMproject {
 	using namespace System::Drawing;
 
 	/// <summary>
-	/// Summary for formAddEditGroup
+	/// Summary for StoreForm1
 	/// </summary>
-	public ref class formAddEditGroup : public System::Windows::Forms::Form
+	public ref class StoreForm1 : public System::Windows::Forms::Form
 	{
 	public:
-		formAddEditGroup(void)
+		StoreForm1(void)
 		{
 			InitializeComponent();
 			//
 			//TODO: Add the constructor code here
 			//
 		}
-	public:
-		Form^ form1;
-		formAddEditGroup(Form^ form2) {
-			InitializeComponent();
-			this->form1 = form2;
-		}
+
 	protected:
 		/// <summary>
 		/// Clean up any resources being used.
 		/// </summary>
-		~formAddEditGroup()
+		~StoreForm1()
 		{
 			if (components)
 			{
@@ -53,17 +48,11 @@ namespace CRMproject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			this->SuspendLayout();
-			// 
-			// formAddEditGroup
-			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
+			this->components = gcnew System::ComponentModel::Container();
+			this->Size = System::Drawing::Size(300,300);
+			this->Text = L"StoreForm1";
+			this->Padding = System::Windows::Forms::Padding(0);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(574, 472);
-			this->Name = L"formAddEditGroup";
-			this->Text = L"formAddEditGroup";
-			this->ResumeLayout(false);
-
 		}
 #pragma endregion
 	};

@@ -61,6 +61,7 @@ namespace CRMproject {
 	private: System::Windows::Forms::Label^ lbl_succes;
 
 
+
 	private: System::ComponentModel::IContainer^ components;
 
 	protected:
@@ -115,10 +116,10 @@ namespace CRMproject {
 			this->loginBtn->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->loginBtn->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->loginBtn->Location = System::Drawing::Point(450, 311);
-			this->loginBtn->Margin = System::Windows::Forms::Padding(2);
+			this->loginBtn->Location = System::Drawing::Point(600, 383);
+			this->loginBtn->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->loginBtn->Name = L"loginBtn";
-			this->loginBtn->Size = System::Drawing::Size(135, 31);
+			this->loginBtn->Size = System::Drawing::Size(180, 38);
 			this->loginBtn->TabIndex = 0;
 			this->loginBtn->Text = L"Kirish";
 			this->loginBtn->UseVisualStyleBackColor = false;
@@ -129,9 +130,9 @@ namespace CRMproject {
 			this->pictureBox2->Dock = System::Windows::Forms::DockStyle::Left;
 			this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
 			this->pictureBox2->Location = System::Drawing::Point(0, 0);
-			this->pictureBox2->Margin = System::Windows::Forms::Padding(2);
+			this->pictureBox2->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->pictureBox2->Name = L"pictureBox2";
-			this->pictureBox2->Size = System::Drawing::Size(370, 370);
+			this->pictureBox2->Size = System::Drawing::Size(493, 446);
 			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->pictureBox2->TabIndex = 5;
 			this->pictureBox2->TabStop = false;
@@ -144,10 +145,10 @@ namespace CRMproject {
 			this->log_input->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 11.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->log_input->ForeColor = System::Drawing::Color::Gray;
-			this->log_input->Location = System::Drawing::Point(488, 124);
-			this->log_input->Margin = System::Windows::Forms::Padding(2);
+			this->log_input->Location = System::Drawing::Point(651, 153);
+			this->log_input->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->log_input->Name = L"log_input";
-			this->log_input->Size = System::Drawing::Size(94, 25);
+			this->log_input->Size = System::Drawing::Size(125, 29);
 			this->log_input->TabIndex = 9;
 			this->log_input->Text = L" login";
 			this->log_input->Enter += gcnew System::EventHandler(this, &LoginPage::TextBox1_Enter);
@@ -161,10 +162,10 @@ namespace CRMproject {
 			this->pass_input->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 11.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->pass_input->ForeColor = System::Drawing::Color::Gray;
-			this->pass_input->Location = System::Drawing::Point(488, 167);
-			this->pass_input->Margin = System::Windows::Forms::Padding(2);
+			this->pass_input->Location = System::Drawing::Point(651, 206);
+			this->pass_input->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->pass_input->Name = L"pass_input";
-			this->pass_input->Size = System::Drawing::Size(94, 25);
+			this->pass_input->Size = System::Drawing::Size(125, 29);
 			this->pass_input->TabIndex = 10;
 			this->pass_input->Text = L"     ";
 			this->pass_input->UseSystemPasswordChar = true;
@@ -177,10 +178,9 @@ namespace CRMproject {
 			this->label5->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->label5->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->label5->Location = System::Drawing::Point(408, 51);
-			this->label5->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+			this->label5->Location = System::Drawing::Point(544, 63);
 			this->label5->Name = L"label5";
-			this->label5->Size = System::Drawing::Size(168, 29);
+			this->label5->Size = System::Drawing::Size(212, 38);
 			this->label5->TabIndex = 1;
 			this->label5->Text = L"Tizimga kirish";
 			// 
@@ -190,10 +190,9 @@ namespace CRMproject {
 			this->label6->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->label6->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->label6->Location = System::Drawing::Point(422, 126);
-			this->label6->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+			this->label6->Location = System::Drawing::Point(563, 155);
 			this->label6->Name = L"label6";
-			this->label6->Size = System::Drawing::Size(58, 22);
+			this->label6->Size = System::Drawing::Size(69, 26);
 			this->label6->TabIndex = 2;
 			this->label6->Text = L"Login:";
 			// 
@@ -203,10 +202,9 @@ namespace CRMproject {
 			this->label7->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->label7->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->label7->Location = System::Drawing::Point(422, 170);
-			this->label7->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+			this->label7->Location = System::Drawing::Point(563, 209);
 			this->label7->Name = L"label7";
-			this->label7->Size = System::Drawing::Size(54, 22);
+			this->label7->Size = System::Drawing::Size(67, 26);
 			this->label7->TabIndex = 3;
 			this->label7->Text = L"Parol:";
 			// 
@@ -220,10 +218,10 @@ namespace CRMproject {
 			this->R_teacher->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_teacher->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_teacher->Location = System::Drawing::Point(85, 11);
-			this->R_teacher->Margin = System::Windows::Forms::Padding(2);
+			this->R_teacher->Location = System::Drawing::Point(113, 14);
+			this->R_teacher->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->R_teacher->Name = L"R_teacher";
-			this->R_teacher->Size = System::Drawing::Size(80, 20);
+			this->R_teacher->Size = System::Drawing::Size(92, 22);
 			this->R_teacher->TabIndex = 6;
 			this->R_teacher->Text = L"O\'qituvchi";
 			this->R_teacher->UseVisualStyleBackColor = false;
@@ -238,10 +236,10 @@ namespace CRMproject {
 			this->R_student->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_student->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_student->Location = System::Drawing::Point(173, 11);
-			this->R_student->Margin = System::Windows::Forms::Padding(2);
+			this->R_student->Location = System::Drawing::Point(231, 14);
+			this->R_student->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->R_student->Name = L"R_student";
-			this->R_student->Size = System::Drawing::Size(67, 20);
+			this->R_student->Size = System::Drawing::Size(77, 22);
 			this->R_student->TabIndex = 8;
 			this->R_student->Text = L"Student";
 			this->R_student->UseVisualStyleBackColor = false;
@@ -252,19 +250,19 @@ namespace CRMproject {
 			this->label8->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 10.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->label8->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->label8->Location = System::Drawing::Point(418, 228);
-			this->label8->Margin = System::Windows::Forms::Padding(2, 0, 2, 0);
+			this->label8->Location = System::Drawing::Point(557, 281);
 			this->label8->Name = L"label8";
-			this->label8->Size = System::Drawing::Size(176, 18);
+			this->label8->Size = System::Drawing::Size(217, 23);
 			this->label8->TabIndex = 11;
 			this->label8->Text = L"Kim sifatida kirmoqchisiz\?";
 			// 
 			// show_password
 			// 
 			this->show_password->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"show_password.Image")));
-			this->show_password->Location = System::Drawing::Point(587, 167);
+			this->show_password->Location = System::Drawing::Point(783, 206);
+			this->show_password->Margin = System::Windows::Forms::Padding(4);
 			this->show_password->Name = L"show_password";
-			this->show_password->Size = System::Drawing::Size(24, 24);
+			this->show_password->Size = System::Drawing::Size(32, 30);
 			this->show_password->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->show_password->TabIndex = 12;
 			this->show_password->TabStop = false;
@@ -274,9 +272,10 @@ namespace CRMproject {
 			// hide_password
 			// 
 			this->hide_password->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"hide_password.Image")));
-			this->hide_password->Location = System::Drawing::Point(587, 167);
+			this->hide_password->Location = System::Drawing::Point(783, 206);
+			this->hide_password->Margin = System::Windows::Forms::Padding(4);
 			this->hide_password->Name = L"hide_password";
-			this->hide_password->Size = System::Drawing::Size(24, 24);
+			this->hide_password->Size = System::Drawing::Size(32, 30);
 			this->hide_password->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
 			this->hide_password->TabIndex = 13;
 			this->hide_password->TabStop = false;
@@ -293,11 +292,11 @@ namespace CRMproject {
 			this->roles->Controls->Add(this->R_teacher);
 			this->roles->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->roles->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->roles->Location = System::Drawing::Point(385, 246);
-			this->roles->Margin = System::Windows::Forms::Padding(2);
+			this->roles->Location = System::Drawing::Point(513, 303);
+			this->roles->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->roles->Name = L"roles";
-			this->roles->Padding = System::Windows::Forms::Padding(2);
-			this->roles->Size = System::Drawing::Size(245, 37);
+			this->roles->Padding = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->roles->Size = System::Drawing::Size(327, 46);
 			this->roles->TabIndex = 14;
 			this->roles->TabStop = false;
 			// 
@@ -311,10 +310,10 @@ namespace CRMproject {
 			this->R_manager->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 7.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->R_manager->ForeColor = System::Drawing::SystemColors::ControlLight;
-			this->R_manager->Location = System::Drawing::Point(9, 11);
-			this->R_manager->Margin = System::Windows::Forms::Padding(2);
+			this->R_manager->Location = System::Drawing::Point(12, 14);
+			this->R_manager->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->R_manager->Name = L"R_manager";
-			this->R_manager->Size = System::Drawing::Size(70, 20);
+			this->R_manager->Size = System::Drawing::Size(79, 22);
 			this->R_manager->TabIndex = 7;
 			this->R_manager->Text = L"Menejer";
 			this->R_manager->UseVisualStyleBackColor = false;
@@ -325,9 +324,10 @@ namespace CRMproject {
 			this->lbl_succes->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 9, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->lbl_succes->ForeColor = System::Drawing::Color::Lime;
-			this->lbl_succes->Location = System::Drawing::Point(448, 288);
+			this->lbl_succes->Location = System::Drawing::Point(597, 354);
+			this->lbl_succes->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lbl_succes->Name = L"lbl_succes";
-			this->lbl_succes->Size = System::Drawing::Size(168, 18);
+			this->lbl_succes->Size = System::Drawing::Size(212, 20);
 			this->lbl_succes->TabIndex = 15;
 			this->lbl_succes->Text = L"Muvaffaqiyatli! Biroz kuting...";
 			this->lbl_succes->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
@@ -335,11 +335,11 @@ namespace CRMproject {
 			// 
 			// LoginPage
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
 				static_cast<System::Int32>(static_cast<System::Byte>(50)));
-			this->ClientSize = System::Drawing::Size(662, 370);
+			this->ClientSize = System::Drawing::Size(880, 446);
 			this->Controls->Add(this->lbl_succes);
 			this->Controls->Add(this->roles);
 			this->Controls->Add(this->hide_password);
@@ -353,9 +353,9 @@ namespace CRMproject {
 			this->Controls->Add(this->label5);
 			this->Controls->Add(this->loginBtn);
 			this->Cursor = System::Windows::Forms::Cursors::Arrow;
-			this->Margin = System::Windows::Forms::Padding(2);
-			this->MaximumSize = System::Drawing::Size(678, 409);
-			this->MinimumSize = System::Drawing::Size(678, 409);
+			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
+			this->MaximumSize = System::Drawing::Size(898, 493);
+			this->MinimumSize = System::Drawing::Size(898, 493);
 			this->Name = L"LoginPage";
 			this->RightToLeft = System::Windows::Forms::RightToLeft::No;
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
@@ -487,17 +487,13 @@ private: System::Void loginBtn_Click(System::Object^ sender, System::EventArgs^ 
 			command->Parameters->AddWithValue("@password", PasswordText);
 			SqlDataReader^ reader = command->ExecuteReader();
 
-			if (reader->Read()) { // Agar bunday login va parol topilsa
-
-				// 1. Ham ID ni, ham Ismni alohida-alohida o'qib olamiz
+			if (reader->Read()) {
 				int id = Convert::ToInt32(reader["ID"]);
 				String^ name = reader["Name"]->ToString();
 
 				lbl_succes->Visible = true;
 				lbl_succes->ForeColor = System::Drawing::Color::Lime;
-
-				// 2. Dashboard formaga endi ID ni ham qo'shib yuboramiz!
-				Dashboard^ form = gcnew Dashboard(this, role, name, id); // <--- DIQQAT: id qo'shildi
+				Dashboard^ form = gcnew Dashboard(this, role, name, id);
 				this->Hide();
 				form->Show();
 			}
