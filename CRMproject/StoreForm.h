@@ -231,7 +231,7 @@ void InitializeComponent(void)
         static_cast<System::Int32>(static_cast<System::Byte>(244)));
     this->label7->Location = System::Drawing::Point(152, 13);
     this->label7->Name = L"label7";
-    this->label7->Size = System::Drawing::Size(214, 62);
+    this->label7->Size = System::Drawing::Size(157, 62);
     this->label7->TabIndex = 16;
     this->label7->Text = L"Brendlangan \r\nFutbolka";
     // 
@@ -671,6 +671,7 @@ void InitializeComponent(void)
     this->Controls->Add(this->lblProductsTitle);
     this->Controls->Add(this->pnlHeader);
     this->Name = L"StoreForm";
+    this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
     this->Text = L"CRM Tangalar Do\'koni";
     this->Load += gcnew System::EventHandler(this, &StoreForm::StoreForm_Load);
     this->pnlHeader->ResumeLayout(false);

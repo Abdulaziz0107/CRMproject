@@ -515,6 +515,7 @@ namespace CRMproject {
 			this->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
 				static_cast<System::Int32>(static_cast<System::Byte>(244)));
 			this->Name = L"formAddEditTeacher";
+			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
 			this->Text = L"formAddEditTeacher";
 			this->Load += gcnew System::EventHandler(this, &formAddEditTeacher::formAddEditStudent_Load);
 			this->ResumeLayout(false);

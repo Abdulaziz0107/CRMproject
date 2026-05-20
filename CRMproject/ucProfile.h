@@ -378,7 +378,7 @@ namespace CRMproject {
 			conn->Open();
 			String^ query = "";
 			if (userRole == "Menejer") {
-				query = "SELECT Name, Surname, Login, Password FROM Users WHERE Id = @userId";
+				query = "SELECT Name, Surname, Login, Password FROM Managers WHERE Id = @userId";
 				SqlCommand^ cmd = gcnew SqlCommand(query, conn);
 				cmd->Parameters->AddWithValue("@userId", userId);
 				SqlDataReader^ reader = cmd->ExecuteReader();
@@ -460,8 +460,6 @@ private: System::Void pictureBox1_MouseClick(System::Object^ sender, System::Win
 	pictureBox2->Visible = true;
 	userPassword->UseSystemPasswordChar = true;
 	userPassword->Enabled = false;
-
-	
 }
 private: System::Void btnEdit_Click(System::Object^ sender, System::EventArgs^ e) {
 	String^ connectionString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
@@ -472,7 +470,7 @@ private: System::Void btnEdit_Click(System::Object^ sender, System::EventArgs^ e
 	else if (userRole == "Student") table = "Student";
 	try {
 		conn->Open();
-		String^ query = "UPDATE " + table + " SET Name = @name,, Surname = @surname, Password = #password WHERE Id = @id";
+		String^ query = "UPDATE " + table + " SET Name = @name, Surname = @surname, Password = @password WHERE Id = @id";
 		SqlCommand^ cmd = gcnew SqlCommand(query, conn);
 		cmd->Parameters->AddWithValue("@id", userId);
 		cmd->Parameters->AddWithValue("@name", userName->Text);
