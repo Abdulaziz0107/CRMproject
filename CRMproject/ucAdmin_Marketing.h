@@ -77,9 +77,9 @@ namespace CRMproject {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle5 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle6 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->storeList = (gcnew System::Windows::Forms::DataGridView());
 			this->itemID = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->stdFullName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
@@ -99,63 +99,62 @@ namespace CRMproject {
 			this->storeList->AllowUserToDeleteRows = false;
 			this->storeList->AllowUserToResizeColumns = false;
 			this->storeList->AllowUserToResizeRows = false;
-			dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
-				static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			this->storeList->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(246)), static_cast<System::Int32>(static_cast<System::Byte>(249)));
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(226)),
+				static_cast<System::Int32>(static_cast<System::Byte>(232)), static_cast<System::Int32>(static_cast<System::Byte>(240)));
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(53)));
+			this->storeList->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
 			this->storeList->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-			this->storeList->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
-				static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->storeList->BackgroundColor = System::Drawing::Color::White;
 			this->storeList->BorderStyle = System::Windows::Forms::BorderStyle::None;
 			this->storeList->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
 			this->storeList->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
-			dataGridViewCellStyle5->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
-				static_cast<System::Int32>(static_cast<System::Byte>(37)));
-			dataGridViewCellStyle5->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+				static_cast<System::Int32>(static_cast<System::Byte>(249)), static_cast<System::Int32>(static_cast<System::Byte>(250)));
+			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			dataGridViewCellStyle5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle5->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
-				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
-			dataGridViewCellStyle5->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle5->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->storeList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(73)), static_cast<System::Int32>(static_cast<System::Byte>(80)),
+				static_cast<System::Int32>(static_cast<System::Byte>(87)));
+			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+				static_cast<System::Int32>(static_cast<System::Byte>(249)), static_cast<System::Int32>(static_cast<System::Byte>(250)));
+			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(73)),
+				static_cast<System::Int32>(static_cast<System::Byte>(80)), static_cast<System::Int32>(static_cast<System::Byte>(87)));
+			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->storeList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
 			this->storeList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->storeList->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(7) {
 				this->itemID, this->stdFullName,
 					this->soldItem, this->coinsValue, this->soldDate, this->status, this->hiddenId
 			});
-			dataGridViewCellStyle6->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-				static_cast<System::Int32>(static_cast<System::Byte>(46)));
-			dataGridViewCellStyle6->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
+			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle3->BackColor = System::Drawing::Color::White;
+			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
 				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			dataGridViewCellStyle6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle6->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-			dataGridViewCellStyle6->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			dataGridViewCellStyle6->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->storeList->DefaultCellStyle = dataGridViewCellStyle6;
+			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
+			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(226)),
+				static_cast<System::Int32>(static_cast<System::Byte>(232)), static_cast<System::Int32>(static_cast<System::Byte>(240)));
+			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(53)));
+			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->storeList->DefaultCellStyle = dataGridViewCellStyle3;
 			this->storeList->EnableHeadersVisualStyles = false;
-			this->storeList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
-				static_cast<System::Int32>(static_cast<System::Byte>(61)));
-			this->storeList->Location = System::Drawing::Point(2, 245);
-			this->storeList->Margin = System::Windows::Forms::Padding(2);
+			this->storeList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)), static_cast<System::Int32>(static_cast<System::Byte>(226)),
+				static_cast<System::Int32>(static_cast<System::Byte>(230)));
+			this->storeList->Location = System::Drawing::Point(3, 302);
+			this->storeList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->storeList->Name = L"storeList";
 			this->storeList->ReadOnly = true;
 			this->storeList->RowHeadersVisible = false;
 			this->storeList->RowHeadersWidth = 51;
 			this->storeList->RowTemplate->Height = 24;
 			this->storeList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->storeList->Size = System::Drawing::Size(826, 263);
+			this->storeList->Size = System::Drawing::Size(1101, 324);
 			this->storeList->TabIndex = 30;
 			this->storeList->CellFormatting += gcnew System::Windows::Forms::DataGridViewCellFormattingEventHandler(this, &ucAdmin_Marketing::DGV_teachersList_CellFormatting);
 			// 
@@ -215,13 +214,15 @@ namespace CRMproject {
 			// 
 			// rejectBtn
 			// 
+			this->rejectBtn->FlatAppearance->BorderSize = 3;
 			this->rejectBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->rejectBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->rejectBtn->ForeColor = System::Drawing::Color::Crimson;
-			this->rejectBtn->Location = System::Drawing::Point(506, 165);
+			this->rejectBtn->Location = System::Drawing::Point(675, 203);
+			this->rejectBtn->Margin = System::Windows::Forms::Padding(4);
 			this->rejectBtn->Name = L"rejectBtn";
-			this->rejectBtn->Size = System::Drawing::Size(129, 35);
+			this->rejectBtn->Size = System::Drawing::Size(172, 43);
 			this->rejectBtn->TabIndex = 31;
 			this->rejectBtn->Text = L"Rad etish";
 			this->rejectBtn->UseVisualStyleBackColor = true;
@@ -229,13 +230,15 @@ namespace CRMproject {
 			// 
 			// confirmBtn
 			// 
+			this->confirmBtn->FlatAppearance->BorderSize = 3;
 			this->confirmBtn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->confirmBtn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
 			this->confirmBtn->ForeColor = System::Drawing::Color::Lime;
-			this->confirmBtn->Location = System::Drawing::Point(669, 165);
+			this->confirmBtn->Location = System::Drawing::Point(892, 203);
+			this->confirmBtn->Margin = System::Windows::Forms::Padding(4);
 			this->confirmBtn->Name = L"confirmBtn";
-			this->confirmBtn->Size = System::Drawing::Size(129, 35);
+			this->confirmBtn->Size = System::Drawing::Size(172, 43);
 			this->confirmBtn->TabIndex = 31;
 			this->confirmBtn->Text = L"Tasdiqlash";
 			this->confirmBtn->UseVisualStyleBackColor = true;
@@ -243,18 +246,17 @@ namespace CRMproject {
 			// 
 			// ucAdmin_Marketing
 			// 
-			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->BackColor = System::Drawing::Color::Transparent;
 			this->Controls->Add(this->confirmBtn);
 			this->Controls->Add(this->rejectBtn);
 			this->Controls->Add(this->storeList);
-			this->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			this->Margin = System::Windows::Forms::Padding(2);
+			this->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
+			this->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->Name = L"ucAdmin_Marketing";
-			this->Size = System::Drawing::Size(830, 515);
+			this->Size = System::Drawing::Size(1107, 634);
 			this->Load += gcnew System::EventHandler(this, &ucAdmin_Marketing::ucAdmin_Marketing_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->storeList))->EndInit();
 			this->ResumeLayout(false);
@@ -312,9 +314,12 @@ private: System::Void rejectBtn_Click(System::Object^ sender, System::EventArgs^
 	int currentId = Convert::ToInt32(storeList->CurrentRow->Cells[6]->Value);
 	String^ currentStatus = storeList->CurrentRow->Cells[5]->Value->ToString();
 
-	// Agar allaqachon rad etilgan bo'lsa, qayta bosilganda pulni 2 marta qaytarib yubormasligi uchun himoya
-	if (currentStatus == "Rad etildi") {
-		MessageBox::Show("Bu xarid allaqachon rad etilgan va tangalar qaytarilgan!", "Ma'lumot", MessageBoxButtons::OK, MessageBoxIcon::Information);
+	if(currentStatus == "Tasdiqlandi") {
+		MessageBox::Show("Xaridni rad etib bo'lmaydi: u tasdiqlangan!", "Ma'lumot", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		return;
+	}
+	else if (currentStatus == "Rad etildi") {
+		MessageBox::Show("Bu xarid allaqachon rad etilgan!", "Ma'lumot", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		return;
 	}
 
@@ -323,14 +328,12 @@ private: System::Void rejectBtn_Click(System::Object^ sender, System::EventArgs^
 
 	try {
 		conn->Open();
-
-		// 1-QADAM: Bazadagi statusni yangilash
+		// update
 		String^ statusQuery = "UPDATE Store SET Status = 'Rad etildi' WHERE Id = @Id";
 		SqlCommand^ statusCmd = gcnew SqlCommand(statusQuery, conn);
 		statusCmd->Parameters->AddWithValue("@Id", currentId);
 		statusCmd->ExecuteNonQuery();
-
-		// 2-QADAM (BONUS MANTIQ): Rad etilgani uchun tangalarni o'quvchining balansiga qaytarish (Refund)
+		// refunding money when rejected
 		String^ refundQuery = "UPDATE Students SET Coins = Coins + (SELECT CoinPrice FROM Store WHERE Id = @Id) " +
 			"WHERE Id = (SELECT StudentId FROM Store WHERE Id = @Id)";
 		SqlCommand^ refundCmd = gcnew SqlCommand(refundQuery, conn);
@@ -350,11 +353,17 @@ private: System::Void rejectBtn_Click(System::Object^ sender, System::EventArgs^
 	ucAdmin_Marketing_Load(sender, e);
 }
 private: System::Void confirmBtn_Click(System::Object^ sender, System::EventArgs^ e) {
+	
 	int currentId = Convert::ToInt32(storeList->CurrentRow->Cells[6]->Value);
 	String^ currentStatus = storeList->CurrentRow->Cells[5]->Value->ToString();
-
-	// Agar allaqachon tasdiqlangan bo'lsa, bekorga bazani ishlatmaymiz
-	if (currentStatus == "Tasdiqlandi") return;
+	if (currentStatus == "Tasdiqlandi") {
+		MessageBox::Show("Mahsulot allaqachon tasdiqlangan.", "Diqqat", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+		return;
+	}
+	else if (currentStatus == "Rad etildi") {
+		MessageBox::Show("Xaridni tasdiqlab  bo\'lmaydi: U rad etilgan.", "Diqqat", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		return;
+	}
 
 	String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
 	SqlConnection^ conn = gcnew SqlConnection(connString);

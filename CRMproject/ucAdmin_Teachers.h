@@ -40,7 +40,7 @@ namespace CRMproject {
         }
     private: System::Windows::Forms::DataVisualization::Charting::Chart^ chart1;
     protected:
-    private: System::Windows::Forms::PictureBox^ pictureBox1;
+
     private: System::Windows::Forms::TextBox^ searchBoxT;
 
     private: System::Windows::Forms::Label^ label1;
@@ -77,6 +77,7 @@ namespace CRMproject {
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ teacherLogin;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ teacherPassword;
     private: System::Windows::Forms::DataGridViewTextBoxColumn^ hiddenId;
+    private: System::Windows::Forms::PictureBox^ pictureBox1;
 
 
 
@@ -125,12 +126,11 @@ namespace CRMproject {
             System::Windows::Forms::DataVisualization::Charting::ChartArea^ chartArea1 = (gcnew System::Windows::Forms::DataVisualization::Charting::ChartArea());
             System::Windows::Forms::DataVisualization::Charting::Legend^ legend1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Legend());
             System::Windows::Forms::DataVisualization::Charting::Series^ series1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Series());
-            System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(ucAdmin_Teachers::typeid));
             System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
             System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
             System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+            System::ComponentModel::ComponentResourceManager^ resources = (gcnew System::ComponentModel::ComponentResourceManager(ucAdmin_Teachers::typeid));
             this->chart1 = (gcnew System::Windows::Forms::DataVisualization::Charting::Chart());
-            this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
             this->searchBoxT = (gcnew System::Windows::Forms::TextBox());
             this->label1 = (gcnew System::Windows::Forms::Label());
             this->label2 = (gcnew System::Windows::Forms::Label());
@@ -148,15 +148,14 @@ namespace CRMproject {
             this->teacherLogin = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->teacherPassword = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
             this->hiddenId = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
+            this->pictureBox1 = (gcnew System::Windows::Forms::PictureBox());
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart1))->BeginInit();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->DGV_teachersList))->BeginInit();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
             this->SuspendLayout();
             // 
             // chart1
             // 
-            this->chart1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-                static_cast<System::Int32>(static_cast<System::Byte>(46)));
             this->chart1->BorderlineDashStyle = System::Windows::Forms::DataVisualization::Charting::ChartDashStyle::Dash;
             this->chart1->BorderlineWidth = 0;
             chartArea1->AxisX->LabelStyle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
@@ -179,16 +178,18 @@ namespace CRMproject {
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
             chartArea1->AxisY2->TitleForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
                 static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            chartArea1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-                static_cast<System::Int32>(static_cast<System::Byte>(46)));
+            chartArea1->BackColor = System::Drawing::Color::White;
             chartArea1->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
                 static_cast<System::Int32>(static_cast<System::Byte>(244)));
             chartArea1->Name = L"ChartArea1";
             this->chart1->ChartAreas->Add(chartArea1);
+            legend1->BackColor = System::Drawing::Color::White;
+            legend1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
             legend1->Name = L"Legend1";
             this->chart1->Legends->Add(legend1);
-            this->chart1->Location = System::Drawing::Point(24, 36);
-            this->chart1->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+            this->chart1->Location = System::Drawing::Point(32, 44);
+            this->chart1->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
             this->chart1->Name = L"chart1";
             this->chart1->Palette = System::Windows::Forms::DataVisualization::Charting::ChartColorPalette::Berry;
             series1->BorderWidth = 3;
@@ -201,32 +202,23 @@ namespace CRMproject {
             series1->Name = L"Series1";
             series1->YValuesPerPoint = 3;
             this->chart1->Series->Add(series1);
-            this->chart1->Size = System::Drawing::Size(356, 197);
+            this->chart1->Size = System::Drawing::Size(475, 242);
             this->chart1->TabIndex = 40;
             this->chart1->Text = L"chart1";
             // 
-            // pictureBox1
-            // 
-            this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
-            this->pictureBox1->Location = System::Drawing::Point(558, 101);
-            this->pictureBox1->Name = L"pictureBox1";
-            this->pictureBox1->Size = System::Drawing::Size(30, 30);
-            this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
-            this->pictureBox1->TabIndex = 39;
-            this->pictureBox1->TabStop = false;
-            // 
             // searchBoxT
             // 
-            this->searchBoxT->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
-                static_cast<System::Int32>(static_cast<System::Byte>(56)));
-            this->searchBoxT->BorderStyle = System::Windows::Forms::BorderStyle::None;
+            this->searchBoxT->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(249)),
+                static_cast<System::Int32>(static_cast<System::Byte>(250)));
+            this->searchBoxT->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
             this->searchBoxT->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->searchBoxT->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->searchBoxT->Location = System::Drawing::Point(468, 133);
+            this->searchBoxT->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
+            this->searchBoxT->Location = System::Drawing::Point(624, 164);
+            this->searchBoxT->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
             this->searchBoxT->Name = L"searchBoxT";
-            this->searchBoxT->Size = System::Drawing::Size(134, 24);
+            this->searchBoxT->Size = System::Drawing::Size(179, 37);
             this->searchBoxT->TabIndex = 38;
             this->searchBoxT->TextChanged += gcnew System::EventHandler(this, &ucAdmin_Teachers::searchBoxT_TextChanged);
             // 
@@ -235,24 +227,26 @@ namespace CRMproject {
             this->label1->AutoSize = true;
             this->label1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label1->Location = System::Drawing::Point(473, 197);
+            this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
+            this->label1->Location = System::Drawing::Point(635, 242);
+            this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->label1->Name = L"label1";
-            this->label1->Size = System::Drawing::Size(144, 27);
+            this->label1->Size = System::Drawing::Size(185, 35);
             this->label1->TabIndex = 36;
             this->label1->Text = L"Login-parolni:";
             // 
             // label2
             // 
             this->label2->AutoSize = true;
-            this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+            this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label2->Location = System::Drawing::Point(473, 103);
+            this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
+            this->label2->Location = System::Drawing::Point(618, 124);
+            this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->label2->Name = L"label2";
-            this->label2->Size = System::Drawing::Size(89, 27);
+            this->label2->Size = System::Drawing::Size(121, 36);
             this->label2->TabIndex = 37;
             this->label2->Text = L"Qidiruv:";
             // 
@@ -261,11 +255,12 @@ namespace CRMproject {
             this->label4->AutoSize = true;
             this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label4->Location = System::Drawing::Point(12, 11);
+            this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
+            this->label4->Location = System::Drawing::Point(16, 14);
+            this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->label4->Name = L"label4";
-            this->label4->Size = System::Drawing::Size(415, 24);
+            this->label4->Size = System::Drawing::Size(523, 29);
             this->label4->TabIndex = 34;
             this->label4->Text = L"Fanlar asosida ta\'lim berayotgan o\'qituvchilar";
             // 
@@ -274,11 +269,12 @@ namespace CRMproject {
             this->label3->AutoSize = true;
             this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->label3->Location = System::Drawing::Point(508, 15);
+            this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
+            this->label3->Location = System::Drawing::Point(677, 18);
+            this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
             this->label3->Name = L"label3";
-            this->label3->Size = System::Drawing::Size(138, 24);
+            this->label3->Size = System::Drawing::Size(175, 29);
             this->label3->TabIndex = 35;
             this->label3->Text = L"Amal bajarish:";
             // 
@@ -288,11 +284,11 @@ namespace CRMproject {
             this->show_hide_btn->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
             this->show_hide_btn->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->show_hide_btn->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->show_hide_btn->Location = System::Drawing::Point(626, 194);
+            this->show_hide_btn->ForeColor = System::Drawing::Color::White;
+            this->show_hide_btn->Location = System::Drawing::Point(835, 239);
+            this->show_hide_btn->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
             this->show_hide_btn->Name = L"show_hide_btn";
-            this->show_hide_btn->Size = System::Drawing::Size(128, 36);
+            this->show_hide_btn->Size = System::Drawing::Size(171, 44);
             this->show_hide_btn->TabIndex = 32;
             this->show_hide_btn->Text = L"Ko\'rsatish";
             this->show_hide_btn->UseVisualStyleBackColor = false;
@@ -304,11 +300,11 @@ namespace CRMproject {
             this->btnDeleteTeacher->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
             this->btnDeleteTeacher->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnDeleteTeacher->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnDeleteTeacher->Location = System::Drawing::Point(626, 144);
+            this->btnDeleteTeacher->ForeColor = System::Drawing::Color::White;
+            this->btnDeleteTeacher->Location = System::Drawing::Point(835, 177);
+            this->btnDeleteTeacher->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
             this->btnDeleteTeacher->Name = L"btnDeleteTeacher";
-            this->btnDeleteTeacher->Size = System::Drawing::Size(128, 36);
+            this->btnDeleteTeacher->Size = System::Drawing::Size(171, 44);
             this->btnDeleteTeacher->TabIndex = 33;
             this->btnDeleteTeacher->Text = L"O\'chirish";
             this->btnDeleteTeacher->UseVisualStyleBackColor = false;
@@ -320,11 +316,12 @@ namespace CRMproject {
             this->btnEditTeacher->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
             this->btnEditTeacher->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnEditTeacher->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-                static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnEditTeacher->Location = System::Drawing::Point(626, 94);
+            this->btnEditTeacher->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
+            this->btnEditTeacher->Location = System::Drawing::Point(835, 116);
+            this->btnEditTeacher->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
             this->btnEditTeacher->Name = L"btnEditTeacher";
-            this->btnEditTeacher->Size = System::Drawing::Size(128, 36);
+            this->btnEditTeacher->Size = System::Drawing::Size(171, 44);
             this->btnEditTeacher->TabIndex = 31;
             this->btnEditTeacher->Text = L"Tahrirlash";
             this->btnEditTeacher->UseVisualStyleBackColor = false;
@@ -336,11 +333,11 @@ namespace CRMproject {
             this->btnAddNewTeacher->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
             this->btnAddNewTeacher->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(204)));
-            this->btnAddNewTeacher->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            this->btnAddNewTeacher->Location = System::Drawing::Point(626, 44);
+            this->btnAddNewTeacher->ForeColor = System::Drawing::Color::White;
+            this->btnAddNewTeacher->Location = System::Drawing::Point(835, 54);
+            this->btnAddNewTeacher->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
             this->btnAddNewTeacher->Name = L"btnAddNewTeacher";
-            this->btnAddNewTeacher->Size = System::Drawing::Size(128, 36);
+            this->btnAddNewTeacher->Size = System::Drawing::Size(171, 44);
             this->btnAddNewTeacher->TabIndex = 30;
             this->btnAddNewTeacher->Text = L"Qo\'shish";
             this->btnAddNewTeacher->UseVisualStyleBackColor = false;
@@ -352,31 +349,31 @@ namespace CRMproject {
             this->DGV_teachersList->AllowUserToDeleteRows = false;
             this->DGV_teachersList->AllowUserToResizeColumns = false;
             this->DGV_teachersList->AllowUserToResizeRows = false;
-            dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
-                static_cast<System::Int32>(static_cast<System::Byte>(56)));
-            dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
-                static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-            dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+            dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(244)),
+                static_cast<System::Int32>(static_cast<System::Byte>(246)), static_cast<System::Int32>(static_cast<System::Byte>(249)));
+            dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
+            dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(208)),
+                static_cast<System::Int32>(static_cast<System::Byte>(225)), static_cast<System::Int32>(static_cast<System::Byte>(249)));
+            dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+                static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(53)));
             this->DGV_teachersList->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this->DGV_teachersList->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-            this->DGV_teachersList->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
-                static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
+            this->DGV_teachersList->BackgroundColor = System::Drawing::Color::White;
             this->DGV_teachersList->BorderStyle = System::Windows::Forms::BorderStyle::None;
             this->DGV_teachersList->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
             this->DGV_teachersList->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
             dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
-                static_cast<System::Int32>(static_cast<System::Byte>(37)));
+            dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+                static_cast<System::Int32>(static_cast<System::Byte>(249)), static_cast<System::Int32>(static_cast<System::Byte>(250)));
             dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
-                static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
-            dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+            dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(73)), static_cast<System::Int32>(static_cast<System::Byte>(80)),
+                static_cast<System::Int32>(static_cast<System::Byte>(87)));
+            dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(226)),
+                static_cast<System::Int32>(static_cast<System::Byte>(232)), static_cast<System::Int32>(static_cast<System::Byte>(240)));
+            dataGridViewCellStyle2->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(73)),
+                static_cast<System::Int32>(static_cast<System::Byte>(80)), static_cast<System::Int32>(static_cast<System::Byte>(87)));
             dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
             this->DGV_teachersList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this->DGV_teachersList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
@@ -385,30 +382,29 @@ namespace CRMproject {
                     this->teacherName, this->Teacher_phone, this->teacherSubject, this->teacherLogin, this->teacherPassword, this->hiddenId
             });
             dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-            dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-                static_cast<System::Int32>(static_cast<System::Byte>(46)));
+            dataGridViewCellStyle3->BackColor = System::Drawing::Color::White;
             dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
                 System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-            dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-                static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-            dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
-                static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-            dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-                static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+            dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+                static_cast<System::Int32>(static_cast<System::Byte>(53)));
+            dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(208)),
+                static_cast<System::Int32>(static_cast<System::Byte>(225)), static_cast<System::Int32>(static_cast<System::Byte>(249)));
+            dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+                static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(53)));
             dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
             this->DGV_teachersList->DefaultCellStyle = dataGridViewCellStyle3;
             this->DGV_teachersList->EnableHeadersVisualStyles = false;
-            this->DGV_teachersList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
-                static_cast<System::Int32>(static_cast<System::Byte>(61)));
-            this->DGV_teachersList->Location = System::Drawing::Point(2, 245);
-            this->DGV_teachersList->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+            this->DGV_teachersList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)),
+                static_cast<System::Int32>(static_cast<System::Byte>(226)), static_cast<System::Int32>(static_cast<System::Byte>(230)));
+            this->DGV_teachersList->Location = System::Drawing::Point(3, 306);
+            this->DGV_teachersList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
             this->DGV_teachersList->Name = L"DGV_teachersList";
             this->DGV_teachersList->ReadOnly = true;
             this->DGV_teachersList->RowHeadersVisible = false;
             this->DGV_teachersList->RowHeadersWidth = 51;
             this->DGV_teachersList->RowTemplate->Height = 24;
             this->DGV_teachersList->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-            this->DGV_teachersList->Size = System::Drawing::Size(826, 263);
+            this->DGV_teachersList->Size = System::Drawing::Size(1101, 324);
             this->DGV_teachersList->TabIndex = 29;
             this->DGV_teachersList->CellFormatting += gcnew System::Windows::Forms::DataGridViewCellFormattingEventHandler(this, &ucAdmin_Teachers::DGV_teachersList_CellFormatting);
             // 
@@ -468,14 +464,24 @@ namespace CRMproject {
             this->hiddenId->ReadOnly = true;
             this->hiddenId->Visible = false;
             // 
+            // pictureBox1
+            // 
+            this->pictureBox1->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox1.Image")));
+            this->pictureBox1->Location = System::Drawing::Point(747, 123);
+            this->pictureBox1->Margin = System::Windows::Forms::Padding(4);
+            this->pictureBox1->Name = L"pictureBox1";
+            this->pictureBox1->Size = System::Drawing::Size(40, 37);
+            this->pictureBox1->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
+            this->pictureBox1->TabIndex = 41;
+            this->pictureBox1->TabStop = false;
+            // 
             // ucAdmin_Teachers
             // 
-            this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+            this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
             this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-            this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-                static_cast<System::Int32>(static_cast<System::Byte>(46)));
-            this->Controls->Add(this->chart1);
+            this->BackColor = System::Drawing::Color::Transparent;
             this->Controls->Add(this->pictureBox1);
+            this->Controls->Add(this->chart1);
             this->Controls->Add(this->searchBoxT);
             this->Controls->Add(this->label1);
             this->Controls->Add(this->label2);
@@ -486,12 +492,13 @@ namespace CRMproject {
             this->Controls->Add(this->btnEditTeacher);
             this->Controls->Add(this->btnAddNewTeacher);
             this->Controls->Add(this->DGV_teachersList);
+            this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
             this->Name = L"ucAdmin_Teachers";
-            this->Size = System::Drawing::Size(830, 515);
+            this->Size = System::Drawing::Size(1107, 634);
             this->Load += gcnew System::EventHandler(this, &ucAdmin_Teachers::ucAdmin_Teachers_Load);
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->chart1))->EndInit();
-            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->DGV_teachersList))->EndInit();
+            (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->EndInit();
             this->ResumeLayout(false);
             this->PerformLayout();
 

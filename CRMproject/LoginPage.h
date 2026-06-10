@@ -122,7 +122,7 @@ namespace CRMproject {
 				static_cast<System::Byte>(204)));
 			this->loginBtn->ForeColor = System::Drawing::Color::White;
 			this->loginBtn->Location = System::Drawing::Point(456, 312);
-			this->loginBtn->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->loginBtn->Margin = System::Windows::Forms::Padding(2);
 			this->loginBtn->Name = L"loginBtn";
 			this->loginBtn->Size = System::Drawing::Size(135, 31);
 			this->loginBtn->TabIndex = 0;
@@ -135,7 +135,7 @@ namespace CRMproject {
 			this->pictureBox2->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
 			this->pictureBox2->Location = System::Drawing::Point(0, 0);
-			this->pictureBox2->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->pictureBox2->Margin = System::Windows::Forms::Padding(2);
 			this->pictureBox2->Name = L"pictureBox2";
 			this->pictureBox2->Size = System::Drawing::Size(368, 370);
 			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
@@ -149,14 +149,13 @@ namespace CRMproject {
 			this->log_input->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->log_input->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 11.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->log_input->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(51)), static_cast<System::Int32>(static_cast<System::Byte>(51)),
-				static_cast<System::Int32>(static_cast<System::Byte>(51)));
+			this->log_input->ForeColor = System::Drawing::Color::Gray;
 			this->log_input->Location = System::Drawing::Point(495, 125);
-			this->log_input->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->log_input->Margin = System::Windows::Forms::Padding(2);
 			this->log_input->Name = L"log_input";
 			this->log_input->Size = System::Drawing::Size(94, 25);
 			this->log_input->TabIndex = 9;
-			this->log_input->Text = L" login";
+			this->log_input->Text = L"Login";
 			this->log_input->Enter += gcnew System::EventHandler(this, &LoginPage::TextBox1_Enter);
 			this->log_input->Leave += gcnew System::EventHandler(this, &LoginPage::TextBox1_Leave);
 			// 
@@ -167,10 +166,9 @@ namespace CRMproject {
 			this->pass_input->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->pass_input->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 11.25F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->pass_input->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(51)), static_cast<System::Int32>(static_cast<System::Byte>(51)),
-				static_cast<System::Int32>(static_cast<System::Byte>(51)));
+			this->pass_input->ForeColor = System::Drawing::Color::Gray;
 			this->pass_input->Location = System::Drawing::Point(495, 168);
-			this->pass_input->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->pass_input->Margin = System::Windows::Forms::Padding(2);
 			this->pass_input->Name = L"pass_input";
 			this->pass_input->Size = System::Drawing::Size(94, 25);
 			this->pass_input->TabIndex = 10;
@@ -233,7 +231,7 @@ namespace CRMproject {
 			this->R_teacher->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(51)), static_cast<System::Int32>(static_cast<System::Byte>(51)),
 				static_cast<System::Int32>(static_cast<System::Byte>(51)));
 			this->R_teacher->Location = System::Drawing::Point(85, 11);
-			this->R_teacher->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->R_teacher->Margin = System::Windows::Forms::Padding(2);
 			this->R_teacher->Name = L"R_teacher";
 			this->R_teacher->Size = System::Drawing::Size(80, 20);
 			this->R_teacher->TabIndex = 6;
@@ -252,7 +250,7 @@ namespace CRMproject {
 			this->R_student->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(51)), static_cast<System::Int32>(static_cast<System::Byte>(51)),
 				static_cast<System::Int32>(static_cast<System::Byte>(51)));
 			this->R_student->Location = System::Drawing::Point(173, 11);
-			this->R_student->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->R_student->Margin = System::Windows::Forms::Padding(2);
 			this->R_student->Name = L"R_student";
 			this->R_student->Size = System::Drawing::Size(67, 20);
 			this->R_student->TabIndex = 8;
@@ -287,9 +285,9 @@ namespace CRMproject {
 			this->roles->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->roles->ForeColor = System::Drawing::SystemColors::ControlLight;
 			this->roles->Location = System::Drawing::Point(391, 247);
-			this->roles->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->roles->Margin = System::Windows::Forms::Padding(2);
 			this->roles->Name = L"roles";
-			this->roles->Padding = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->roles->Padding = System::Windows::Forms::Padding(2);
 			this->roles->Size = System::Drawing::Size(245, 37);
 			this->roles->TabIndex = 14;
 			this->roles->TabStop = false;
@@ -306,7 +304,7 @@ namespace CRMproject {
 			this->R_manager->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(51)), static_cast<System::Int32>(static_cast<System::Byte>(51)),
 				static_cast<System::Int32>(static_cast<System::Byte>(51)));
 			this->R_manager->Location = System::Drawing::Point(9, 11);
-			this->R_manager->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->R_manager->Margin = System::Windows::Forms::Padding(2);
 			this->R_manager->Name = L"R_manager";
 			this->R_manager->Size = System::Drawing::Size(70, 20);
 			this->R_manager->TabIndex = 7;
@@ -330,7 +328,7 @@ namespace CRMproject {
 			// show_password
 			// 
 			this->show_password->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"show_password.Image")));
-			this->show_password->Location = System::Drawing::Point(593, 125);
+			this->show_password->Location = System::Drawing::Point(593, 168);
 			this->show_password->Name = L"show_password";
 			this->show_password->Size = System::Drawing::Size(24, 24);
 			this->show_password->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
@@ -342,7 +340,7 @@ namespace CRMproject {
 			// hide_password
 			// 
 			this->hide_password->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"hide_password.Image")));
-			this->hide_password->Location = System::Drawing::Point(593, 155);
+			this->hide_password->Location = System::Drawing::Point(593, 168);
 			this->hide_password->Name = L"hide_password";
 			this->hide_password->Size = System::Drawing::Size(24, 24);
 			this->hide_password->SizeMode = System::Windows::Forms::PictureBoxSizeMode::Zoom;
@@ -352,11 +350,10 @@ namespace CRMproject {
 			// 
 			// panel1
 			// 
-			this->panel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->panel1->BackColor = System::Drawing::Color::Transparent;
 			this->panel1->Controls->Add(this->pictureBox2);
 			this->panel1->Location = System::Drawing::Point(0, 0);
-			this->panel1->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->panel1->Margin = System::Windows::Forms::Padding(2);
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(368, 370);
 			this->panel1->TabIndex = 16;
@@ -380,7 +377,7 @@ namespace CRMproject {
 			this->Controls->Add(this->label5);
 			this->Controls->Add(this->loginBtn);
 			this->Cursor = System::Windows::Forms::Cursors::Arrow;
-			this->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->Margin = System::Windows::Forms::Padding(2);
 			this->MaximumSize = System::Drawing::Size(678, 408);
 			this->MinimumSize = System::Drawing::Size(678, 408);
 			this->Name = L"LoginPage";
@@ -401,7 +398,7 @@ namespace CRMproject {
 		}
 
 #pragma endregion
-	String^ login = " login";
+	String^ login = "Login";
 	String^ parol = "     ";
 	private: System::Void LoginPage_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
@@ -409,11 +406,11 @@ namespace CRMproject {
 		String^ txt = log_input->Text;
 		if (log_input->Text == login) {
 			log_input->Text = L"";
-			log_input->ForeColor = System::Drawing::SystemColors::ControlLight;
+			log_input->ForeColor = System::Drawing::Color::Black;
 		}
 		else {
 			log_input->Text = txt;
-			log_input->ForeColor = System::Drawing::SystemColors::ControlLight;
+			log_input->ForeColor = System::Drawing::Color::Black;
 
 		}
 	}
@@ -425,24 +422,24 @@ namespace CRMproject {
 		}
 		else {
 			log_input->Text = txt;
-			pass_input->ForeColor = System::Drawing::SystemColors::ControlLight;
+			pass_input->ForeColor = System::Drawing::Color::Black;
 		}
 	}
 	private: System::Void TextBox2_Enter(System::Object^ sender, System::EventArgs^ e) {
 		if(pass_input->Text == parol){
 			pass_input->Text = L"";
-			pass_input->ForeColor = System::Drawing::SystemColors::ControlLight;
+			pass_input->ForeColor = System::Drawing::Color::Black;
 		}
 		
 	}
 	private: System::Void TextBox2_Leave(System::Object^ sender, System::EventArgs^ e) {
-		if (pass_input->Text == parol) {
+		if (pass_input->Text == parol || pass_input->Text == L"") {
 			pass_input->Text = parol;
-			pass_input->ForeColor = System::Drawing::Color::Gray;	
+			pass_input->ForeColor = System::Drawing::Color::Gray;
 		}
-		else if (pass_input->Text == L"") {
-			pass_input->Text = parol;
-			pass_input->ForeColor = System::Drawing::Color::Gray;	
+		else {
+			pass_input->Text = pass_input->Text;
+			pass_input->ForeColor = System::Drawing::Color::Black;
 		}
 	}
 private: System::Void show_hide_btn(System::Object^ sender, System::Windows::Forms::MouseEventArgs^ e) {

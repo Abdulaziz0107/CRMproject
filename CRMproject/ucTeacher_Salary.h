@@ -38,6 +38,7 @@ namespace CRMproject {
 		}
 	public:
 		System::String^ teacherName;
+		int teacherId;
 
 	private: System::Windows::Forms::Label^ label1;
 	private: System::Windows::Forms::Label^ SubjectName;
@@ -88,6 +89,8 @@ namespace CRMproject {
 			this->label1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->label1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
+			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->label1->Location = System::Drawing::Point(747, 49);
 			this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label1->Name = L"label1";
@@ -101,6 +104,8 @@ namespace CRMproject {
 			this->SubjectName->BackColor = System::Drawing::Color::Transparent;
 			this->SubjectName->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 18, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
+			this->SubjectName->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(108)), static_cast<System::Int32>(static_cast<System::Byte>(117)),
+				static_cast<System::Int32>(static_cast<System::Byte>(125)));
 			this->SubjectName->Location = System::Drawing::Point(833, 49);
 			this->SubjectName->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->SubjectName->Name = L"SubjectName";
@@ -113,7 +118,7 @@ namespace CRMproject {
 			this->panel1->Controls->Add(this->lblSalary);
 			this->panel1->Controls->Add(this->label4);
 			this->panel1->Controls->Add(this->label3);
-			this->panel1->Location = System::Drawing::Point(659, 121);
+			this->panel1->Location = System::Drawing::Point(642, 121);
 			this->panel1->Margin = System::Windows::Forms::Padding(4);
 			this->panel1->Name = L"panel1";
 			this->panel1->Size = System::Drawing::Size(433, 319);
@@ -125,6 +130,8 @@ namespace CRMproject {
 			this->lblSalary->BackColor = System::Drawing::Color::Transparent;
 			this->lblSalary->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
+			this->lblSalary->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(108)), static_cast<System::Int32>(static_cast<System::Byte>(117)),
+				static_cast<System::Int32>(static_cast<System::Byte>(125)));
 			this->lblSalary->Location = System::Drawing::Point(199, 68);
 			this->lblSalary->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lblSalary->Name = L"lblSalary";
@@ -137,6 +144,8 @@ namespace CRMproject {
 			this->label4->AutoSize = true;
 			this->label4->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
+			this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->label4->Location = System::Drawing::Point(7, 64);
 			this->label4->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label4->Name = L"label4";
@@ -149,6 +158,8 @@ namespace CRMproject {
 			this->label3->AutoSize = true;
 			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 18, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
+			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->label3->Location = System::Drawing::Point(7, 16);
 			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label3->Name = L"label3";
@@ -168,15 +179,11 @@ namespace CRMproject {
 			// btnHiring
 			// 
 			this->btnHiring->BackColor = System::Drawing::Color::Transparent;
-			this->btnHiring->FlatAppearance->MouseDownBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
-			this->btnHiring->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
-				static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(61)));
+			this->btnHiring->FlatAppearance->BorderSize = 2;
 			this->btnHiring->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnHiring->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->btnHiring->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->btnHiring->ForeColor = System::Drawing::Color::Crimson;
 			this->btnHiring->Location = System::Drawing::Point(697, 528);
 			this->btnHiring->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->btnHiring->Name = L"btnHiring";
@@ -191,6 +198,8 @@ namespace CRMproject {
 			this->label2->AutoSize = true;
 			this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 21.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->label2->Location = System::Drawing::Point(156, 535);
 			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label2->Name = L"label2";
@@ -202,8 +211,7 @@ namespace CRMproject {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->BackColor = System::Drawing::Color::Transparent;
 			this->Controls->Add(this->label2);
 			this->Controls->Add(this->panel2);
 			this->Controls->Add(this->btnHiring);
@@ -224,10 +232,21 @@ namespace CRMproject {
 		}
 #pragma endregion
 private: System::Void ucTeacher_Salary_Load(System::Object^ sender, System::EventArgs^ e) {
+	DateTime today = System::DateTime::Now;
+	int daysOfMonth = DateTime::DaysInMonth(today.Year, today.Month);
 	String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
 	SqlConnection^ conn = gcnew SqlConnection(connString);
 	try {
 		conn->Open();
+		// Total lessons
+		String^ queryL = "SELECT COUNT(Name) FROM Groups WHERE TeacherId =@id";
+		SqlCommand^ command = gcnew SqlCommand(queryL, conn);
+		command->Parameters->AddWithValue("@id", teacherId);
+		Object^ result = command->ExecuteScalar();
+		int groups = (result != nullptr) ? Convert::ToInt32(result) : 0;
+		int totalLessons = (daysOfMonth / 7) * 3 * groups;
+		label3->Text = "Shu oydagi darslar soni: " + totalLessons.ToString() + "ta";
+
 		String^ query = "SELECT t.Id, t.Salary as Oylik, s.SubjectName FROM Teachers t INNER JOIN Subjects s ON t.SubjectId = s.Id WHERE t.Name = @TeacherName";
 		SqlCommand^ cmd = gcnew SqlCommand(query, conn);
 		cmd->Parameters->AddWithValue("@TeacherName", teacherName);

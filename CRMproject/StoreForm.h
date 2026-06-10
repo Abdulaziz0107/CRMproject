@@ -166,8 +166,8 @@ void InitializeComponent(void)
     // 
     // pnlHeader
     // 
-    this->pnlHeader->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(26)), static_cast<System::Int32>(static_cast<System::Byte>(32)),
-        static_cast<System::Int32>(static_cast<System::Byte>(51)));
+    this->pnlHeader->BackColor = System::Drawing::Color::White;
+    this->pnlHeader->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
     this->pnlHeader->Controls->Add(this->coinsBalance);
     this->pnlHeader->Controls->Add(this->lblTitle);
     this->pnlHeader->Dock = System::Windows::Forms::DockStyle::Top;
@@ -181,8 +181,7 @@ void InitializeComponent(void)
     this->coinsBalance->AutoSize = true;
     this->coinsBalance->Font = (gcnew System::Drawing::Font(L"Segoe UI", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->coinsBalance->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(193)),
-        static_cast<System::Int32>(static_cast<System::Byte>(7)));
+    this->coinsBalance->ForeColor = System::Drawing::Color::DarkGoldenrod;
     this->coinsBalance->Location = System::Drawing::Point(976, 23);
     this->coinsBalance->Name = L"coinsBalance";
     this->coinsBalance->Size = System::Drawing::Size(118, 38);
@@ -192,7 +191,8 @@ void InitializeComponent(void)
     // lblTitle
     // 
     this->lblTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold));
-    this->lblTitle->ForeColor = System::Drawing::Color::White;
+    this->lblTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->lblTitle->Location = System::Drawing::Point(30, 20);
     this->lblTitle->Name = L"lblTitle";
     this->lblTitle->Size = System::Drawing::Size(400, 40);
@@ -202,7 +202,8 @@ void InitializeComponent(void)
     // lblProductsTitle
     // 
     this->lblProductsTitle->Font = (gcnew System::Drawing::Font(L"Segoe UI", 14, System::Drawing::FontStyle::Bold));
-    this->lblProductsTitle->ForeColor = System::Drawing::Color::White;
+    this->lblProductsTitle->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->lblProductsTitle->Location = System::Drawing::Point(35, 110);
     this->lblProductsTitle->Name = L"lblProductsTitle";
     this->lblProductsTitle->Size = System::Drawing::Size(300, 30);
@@ -211,8 +212,9 @@ void InitializeComponent(void)
     // 
     // pnlItem1
     // 
-    this->pnlItem1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(26)), static_cast<System::Int32>(static_cast<System::Byte>(32)),
-        static_cast<System::Int32>(static_cast<System::Byte>(51)));
+    this->pnlItem1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)), static_cast<System::Int32>(static_cast<System::Byte>(226)),
+        static_cast<System::Int32>(static_cast<System::Byte>(230)));
+    this->pnlItem1->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
     this->pnlItem1->Controls->Add(this->label7);
     this->pnlItem1->Controls->Add(this->button6);
     this->pnlItem1->Controls->Add(this->pictureBox1);
@@ -227,8 +229,8 @@ void InitializeComponent(void)
     this->label7->AutoSize = true;
     this->label7->Font = (gcnew System::Drawing::Font(L"Segoe UI", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label7->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-        static_cast<System::Int32>(static_cast<System::Byte>(244)));
+    this->label7->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->label7->Location = System::Drawing::Point(152, 13);
     this->label7->Name = L"label7";
     this->label7->Size = System::Drawing::Size(157, 62);
@@ -237,8 +239,10 @@ void InitializeComponent(void)
     // 
     // button6
     // 
-    this->button6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(122)),
-        static_cast<System::Int32>(static_cast<System::Byte>(255)));
+    this->button6->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(13)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+        static_cast<System::Int32>(static_cast<System::Byte>(253)));
+    this->button6->FlatAppearance->BorderSize = 0;
+    this->button6->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
     this->button6->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.2F, System::Drawing::FontStyle::Bold));
     this->button6->ForeColor = System::Drawing::Color::White;
     this->button6->Location = System::Drawing::Point(12, 185);
@@ -261,10 +265,11 @@ void InitializeComponent(void)
     // 
     // label_shirt
     // 
-    this->label_shirt->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
-    this->label_shirt->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
-        static_cast<System::Int32>(static_cast<System::Byte>(120)));
-    this->label_shirt->Location = System::Drawing::Point(160, 98);
+    this->label_shirt->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+        static_cast<System::Byte>(204)));
+    this->label_shirt->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(135)),
+        static_cast<System::Int32>(static_cast<System::Byte>(84)));
+    this->label_shirt->Location = System::Drawing::Point(150, 98);
     this->label_shirt->Name = L"label_shirt";
     this->label_shirt->Size = System::Drawing::Size(185, 32);
     this->label_shirt->TabIndex = 15;
@@ -272,8 +277,9 @@ void InitializeComponent(void)
     // 
     // pnlItem2
     // 
-    this->pnlItem2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(26)), static_cast<System::Int32>(static_cast<System::Byte>(32)),
-        static_cast<System::Int32>(static_cast<System::Byte>(51)));
+    this->pnlItem2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)), static_cast<System::Int32>(static_cast<System::Byte>(226)),
+        static_cast<System::Int32>(static_cast<System::Byte>(230)));
+    this->pnlItem2->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
     this->pnlItem2->Controls->Add(this->label2);
     this->pnlItem2->Controls->Add(this->button5);
     this->pnlItem2->Controls->Add(this->pictureBox2);
@@ -288,8 +294,8 @@ void InitializeComponent(void)
     this->label2->AutoSize = true;
     this->label2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-        static_cast<System::Int32>(static_cast<System::Byte>(244)));
+    this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->label2->Location = System::Drawing::Point(159, 13);
     this->label2->Name = L"label2";
     this->label2->Size = System::Drawing::Size(165, 62);
@@ -298,8 +304,10 @@ void InitializeComponent(void)
     // 
     // button5
     // 
-    this->button5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(122)),
-        static_cast<System::Int32>(static_cast<System::Byte>(255)));
+    this->button5->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(13)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+        static_cast<System::Int32>(static_cast<System::Byte>(253)));
+    this->button5->FlatAppearance->BorderSize = 0;
+    this->button5->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
     this->button5->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.2F, System::Drawing::FontStyle::Bold));
     this->button5->ForeColor = System::Drawing::Color::White;
     this->button5->Location = System::Drawing::Point(15, 185);
@@ -322,10 +330,11 @@ void InitializeComponent(void)
     // 
     // label_note
     // 
-    this->label_note->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
-    this->label_note->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
-        static_cast<System::Int32>(static_cast<System::Byte>(120)));
-    this->label_note->Location = System::Drawing::Point(163, 98);
+    this->label_note->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+        static_cast<System::Byte>(204)));
+    this->label_note->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(135)),
+        static_cast<System::Int32>(static_cast<System::Byte>(84)));
+    this->label_note->Location = System::Drawing::Point(145, 98);
     this->label_note->Name = L"label_note";
     this->label_note->Size = System::Drawing::Size(182, 32);
     this->label_note->TabIndex = 2;
@@ -333,8 +342,9 @@ void InitializeComponent(void)
     // 
     // pnlItem3
     // 
-    this->pnlItem3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(26)), static_cast<System::Int32>(static_cast<System::Byte>(32)),
-        static_cast<System::Int32>(static_cast<System::Byte>(51)));
+    this->pnlItem3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)), static_cast<System::Int32>(static_cast<System::Byte>(226)),
+        static_cast<System::Int32>(static_cast<System::Byte>(230)));
+    this->pnlItem3->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
     this->pnlItem3->Controls->Add(this->discount_50);
     this->pnlItem3->Controls->Add(this->label1);
     this->pnlItem3->Controls->Add(this->label10);
@@ -348,26 +358,26 @@ void InitializeComponent(void)
     // discount_50
     // 
     this->discount_50->AutoSize = true;
-    this->discount_50->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+    this->discount_50->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->discount_50->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
-        static_cast<System::Int32>(static_cast<System::Byte>(120)));
-    this->discount_50->Location = System::Drawing::Point(160, 98);
+    this->discount_50->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(135)),
+        static_cast<System::Int32>(static_cast<System::Byte>(84)));
+    this->discount_50->Location = System::Drawing::Point(140, 98);
     this->discount_50->Name = L"discount_50";
-    this->discount_50->Size = System::Drawing::Size(70, 28);
+    this->discount_50->Size = System::Drawing::Size(94, 36);
     this->discount_50->TabIndex = 17;
     this->discount_50->Text = L"Narxi:";
     // 
     // label1
     // 
     this->label1->AutoSize = true;
-    this->label1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+    this->label1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
-        static_cast<System::Int32>(static_cast<System::Byte>(120)));
+    this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(108)), static_cast<System::Int32>(static_cast<System::Byte>(117)),
+        static_cast<System::Int32>(static_cast<System::Byte>(125)));
     this->label1->Location = System::Drawing::Point(154, 146);
     this->label1->Name = L"label1";
-    this->label1->Size = System::Drawing::Size(123, 17);
+    this->label1->Size = System::Drawing::Size(158, 23);
     this->label1->TabIndex = 17;
     this->label1->Text = L"*kurs narxiga qarab";
     // 
@@ -376,8 +386,8 @@ void InitializeComponent(void)
     this->label10->AutoSize = true;
     this->label10->Font = (gcnew System::Drawing::Font(L"Segoe UI", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label10->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-        static_cast<System::Int32>(static_cast<System::Byte>(244)));
+    this->label10->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->label10->Location = System::Drawing::Point(159, 13);
     this->label10->Name = L"label10";
     this->label10->Size = System::Drawing::Size(160, 62);
@@ -396,8 +406,10 @@ void InitializeComponent(void)
     // 
     // button4
     // 
-    this->button4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(122)),
-        static_cast<System::Int32>(static_cast<System::Byte>(255)));
+    this->button4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(13)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+        static_cast<System::Int32>(static_cast<System::Byte>(253)));
+    this->button4->FlatAppearance->BorderSize = 0;
+    this->button4->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
     this->button4->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.2F, System::Drawing::FontStyle::Bold));
     this->button4->ForeColor = System::Drawing::Color::White;
     this->button4->Location = System::Drawing::Point(15, 185);
@@ -412,6 +424,7 @@ void InitializeComponent(void)
     // 
     this->btnClose->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(220)), static_cast<System::Int32>(static_cast<System::Byte>(53)),
         static_cast<System::Int32>(static_cast<System::Byte>(69)));
+    this->btnClose->FlatAppearance->BorderSize = 0;
     this->btnClose->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
     this->btnClose->Font = (gcnew System::Drawing::Font(L"Segoe UI", 11, System::Drawing::FontStyle::Bold));
     this->btnClose->ForeColor = System::Drawing::Color::White;
@@ -425,8 +438,9 @@ void InitializeComponent(void)
     // 
     // panel1
     // 
-    this->panel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(26)), static_cast<System::Int32>(static_cast<System::Byte>(32)),
-        static_cast<System::Int32>(static_cast<System::Byte>(51)));
+    this->panel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)), static_cast<System::Int32>(static_cast<System::Byte>(226)),
+        static_cast<System::Int32>(static_cast<System::Byte>(230)));
+    this->panel1->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
     this->panel1->Controls->Add(this->discount_100);
     this->panel1->Controls->Add(this->label4);
     this->panel1->Controls->Add(this->label8);
@@ -440,26 +454,26 @@ void InitializeComponent(void)
     // discount_100
     // 
     this->discount_100->AutoSize = true;
-    this->discount_100->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+    this->discount_100->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->discount_100->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
-        static_cast<System::Int32>(static_cast<System::Byte>(120)));
-    this->discount_100->Location = System::Drawing::Point(160, 98);
+    this->discount_100->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(135)),
+        static_cast<System::Int32>(static_cast<System::Byte>(84)));
+    this->discount_100->Location = System::Drawing::Point(140, 98);
     this->discount_100->Name = L"discount_100";
-    this->discount_100->Size = System::Drawing::Size(70, 28);
+    this->discount_100->Size = System::Drawing::Size(94, 36);
     this->discount_100->TabIndex = 17;
     this->discount_100->Text = L"Narxi:";
     // 
     // label4
     // 
     this->label4->AutoSize = true;
-    this->label4->Font = (gcnew System::Drawing::Font(L"Segoe UI", 7.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+    this->label4->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
-        static_cast<System::Int32>(static_cast<System::Byte>(120)));
+    this->label4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(108)), static_cast<System::Int32>(static_cast<System::Byte>(117)),
+        static_cast<System::Int32>(static_cast<System::Byte>(125)));
     this->label4->Location = System::Drawing::Point(154, 146);
     this->label4->Name = L"label4";
-    this->label4->Size = System::Drawing::Size(123, 17);
+    this->label4->Size = System::Drawing::Size(158, 23);
     this->label4->TabIndex = 17;
     this->label4->Text = L"*kurs narxiga qarab";
     // 
@@ -468,8 +482,8 @@ void InitializeComponent(void)
     this->label8->AutoSize = true;
     this->label8->Font = (gcnew System::Drawing::Font(L"Segoe UI", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label8->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-        static_cast<System::Int32>(static_cast<System::Byte>(244)));
+    this->label8->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->label8->Location = System::Drawing::Point(151, 9);
     this->label8->Name = L"label8";
     this->label8->Size = System::Drawing::Size(160, 62);
@@ -488,8 +502,10 @@ void InitializeComponent(void)
     // 
     // button1
     // 
-    this->button1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(122)),
-        static_cast<System::Int32>(static_cast<System::Byte>(255)));
+    this->button1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(13)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+        static_cast<System::Int32>(static_cast<System::Byte>(253)));
+    this->button1->FlatAppearance->BorderSize = 0;
+    this->button1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
     this->button1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
     this->button1->ForeColor = System::Drawing::Color::White;
     this->button1->Location = System::Drawing::Point(15, 185);
@@ -502,8 +518,9 @@ void InitializeComponent(void)
     // 
     // panel2
     // 
-    this->panel2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(26)), static_cast<System::Int32>(static_cast<System::Byte>(32)),
-        static_cast<System::Int32>(static_cast<System::Byte>(51)));
+    this->panel2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)), static_cast<System::Int32>(static_cast<System::Byte>(226)),
+        static_cast<System::Int32>(static_cast<System::Byte>(230)));
+    this->panel2->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
     this->panel2->Controls->Add(this->label6);
     this->panel2->Controls->Add(this->pictureBox5);
     this->panel2->Controls->Add(this->button2);
@@ -518,8 +535,8 @@ void InitializeComponent(void)
     this->label6->AutoSize = true;
     this->label6->Font = (gcnew System::Drawing::Font(L"Segoe UI", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-        static_cast<System::Int32>(static_cast<System::Byte>(244)));
+    this->label6->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->label6->Location = System::Drawing::Point(159, 9);
     this->label6->Name = L"label6";
     this->label6->Size = System::Drawing::Size(111, 31);
@@ -538,8 +555,10 @@ void InitializeComponent(void)
     // 
     // button2
     // 
-    this->button2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(122)),
-        static_cast<System::Int32>(static_cast<System::Byte>(255)));
+    this->button2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(13)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+        static_cast<System::Int32>(static_cast<System::Byte>(253)));
+    this->button2->FlatAppearance->BorderSize = 0;
+    this->button2->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
     this->button2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
     this->button2->ForeColor = System::Drawing::Color::White;
     this->button2->Location = System::Drawing::Point(15, 185);
@@ -552,10 +571,11 @@ void InitializeComponent(void)
     // 
     // label_watch
     // 
-    this->label_watch->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
-    this->label_watch->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
-        static_cast<System::Int32>(static_cast<System::Byte>(120)));
-    this->label_watch->Location = System::Drawing::Point(160, 98);
+    this->label_watch->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+        static_cast<System::Byte>(204)));
+    this->label_watch->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(135)),
+        static_cast<System::Int32>(static_cast<System::Byte>(84)));
+    this->label_watch->Location = System::Drawing::Point(149, 98);
     this->label_watch->Name = L"label_watch";
     this->label_watch->Size = System::Drawing::Size(181, 32);
     this->label_watch->TabIndex = 2;
@@ -563,8 +583,9 @@ void InitializeComponent(void)
     // 
     // panel3
     // 
-    this->panel3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(26)), static_cast<System::Int32>(static_cast<System::Byte>(32)),
-        static_cast<System::Int32>(static_cast<System::Byte>(51)));
+    this->panel3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)), static_cast<System::Int32>(static_cast<System::Byte>(226)),
+        static_cast<System::Int32>(static_cast<System::Byte>(230)));
+    this->panel3->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
     this->panel3->Controls->Add(this->label3);
     this->panel3->Controls->Add(this->label9);
     this->panel3->Controls->Add(this->pictureBox6);
@@ -577,13 +598,13 @@ void InitializeComponent(void)
     // label3
     // 
     this->label3->AutoSize = true;
-    this->label3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+    this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(192)),
-        static_cast<System::Int32>(static_cast<System::Byte>(120)));
-    this->label3->Location = System::Drawing::Point(163, 98);
+    this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(135)),
+        static_cast<System::Int32>(static_cast<System::Byte>(84)));
+    this->label3->Location = System::Drawing::Point(145, 98);
     this->label3->Name = L"label3";
-    this->label3->Size = System::Drawing::Size(160, 28);
+    this->label3->Size = System::Drawing::Size(214, 36);
     this->label3->TabIndex = 17;
     this->label3->Text = L"Narxi: 50 tanga";
     // 
@@ -592,8 +613,8 @@ void InitializeComponent(void)
     this->label9->AutoSize = true;
     this->label9->Font = (gcnew System::Drawing::Font(L"Segoe UI", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label9->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-        static_cast<System::Int32>(static_cast<System::Byte>(244)));
+    this->label9->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->label9->Location = System::Drawing::Point(159, 13);
     this->label9->Name = L"label9";
     this->label9->Size = System::Drawing::Size(93, 31);
@@ -612,8 +633,10 @@ void InitializeComponent(void)
     // 
     // button3
     // 
-    this->button3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)), static_cast<System::Int32>(static_cast<System::Byte>(122)),
-        static_cast<System::Int32>(static_cast<System::Byte>(255)));
+    this->button3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(13)), static_cast<System::Int32>(static_cast<System::Byte>(110)),
+        static_cast<System::Int32>(static_cast<System::Byte>(253)));
+    this->button3->FlatAppearance->BorderSize = 0;
+    this->button3->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
     this->button3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10, System::Drawing::FontStyle::Bold));
     this->button3->ForeColor = System::Drawing::Color::White;
     this->button3->Location = System::Drawing::Point(15, 185);
@@ -626,13 +649,12 @@ void InitializeComponent(void)
     // 
     // comboBox1
     // 
-    this->comboBox1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-        static_cast<System::Int32>(static_cast<System::Byte>(46)));
+    this->comboBox1->BackColor = System::Drawing::Color::White;
     this->comboBox1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
     this->comboBox1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->comboBox1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-        static_cast<System::Int32>(static_cast<System::Byte>(244)));
+    this->comboBox1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->comboBox1->FormattingEnabled = true;
     this->comboBox1->Location = System::Drawing::Point(848, 100);
     this->comboBox1->Name = L"comboBox1";
@@ -646,8 +668,8 @@ void InitializeComponent(void)
     this->label5->AutoSize = true;
     this->label5->Font = (gcnew System::Drawing::Font(L"Segoe UI", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
         static_cast<System::Byte>(204)));
-    this->label5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-        static_cast<System::Int32>(static_cast<System::Byte>(244)));
+    this->label5->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+        static_cast<System::Int32>(static_cast<System::Byte>(53)));
     this->label5->Location = System::Drawing::Point(676, 102);
     this->label5->Name = L"label5";
     this->label5->Size = System::Drawing::Size(166, 31);
@@ -656,8 +678,8 @@ void InitializeComponent(void)
     // 
     // StoreForm
     // 
-    this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(16)), static_cast<System::Int32>(static_cast<System::Byte>(22)),
-        static_cast<System::Int32>(static_cast<System::Byte>(35)));
+    this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(244)), static_cast<System::Int32>(static_cast<System::Byte>(246)),
+        static_cast<System::Int32>(static_cast<System::Byte>(249)));
     this->ClientSize = System::Drawing::Size(1280, 750);
     this->Controls->Add(this->label5);
     this->Controls->Add(this->comboBox1);
@@ -670,6 +692,10 @@ void InitializeComponent(void)
     this->Controls->Add(this->pnlItem1);
     this->Controls->Add(this->lblProductsTitle);
     this->Controls->Add(this->pnlHeader);
+    this->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 16.2F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+        static_cast<System::Byte>(204)));
+    this->MaximumSize = System::Drawing::Size(1298, 797);
+    this->MinimumSize = System::Drawing::Size(1298, 797);
     this->Name = L"StoreForm";
     this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;
     this->Text = L"CRM Tangalar Do\'koni";

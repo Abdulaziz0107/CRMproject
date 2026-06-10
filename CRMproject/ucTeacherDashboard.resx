@@ -140,15 +140,12 @@
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        DAAACwwBP0AiyAAAAdRJREFUaEPtmjFOw0AURFMgISEqoEDiBnACrkDLPeg4BJciHcJiQ0CyTYgoaegg
-        u1DQGG8yBiNNMZHi+K+UJ71m/TU7K9tK4Qw2pMZ0Wm27wl+MSn/rSh9GZaj6FLWWY/z8eVSXf2CBfYlq
-        OvM7YewQUdTTWTxOPKxPUU+nficyFtS3qKfjyuBZUN+ing4LsSDq6bAQC6KeDgtpe5O/72F0pWTlxz7b
-        rxFjOiykLcY6ge3XiBEdFtIWY53A9mvEiA4LaYuxTmD7NWJEh4W0xVgnsP0aMaLDQtrGlxKjK2XtL3tf
-        op4OC7Eg6umwEAuing4LsSDq6bAQC6KeDguxIOrpsBALop4OC7Eg6umwEAuing4LsSDq6bAQC6KeDgux
-        IOrpsBALop4OC7Eg6umwEAuing4LsSDq6bAQC6KeDguxIOrpsBALop4OC7Eg6umwEAuing4LsSDq6bAQ
-        C6Kezv8An90V4cxNZge4nA6/hyjC9XBYbWE5PZqD3OezYyylSf04fceDxK+7WEqT+hAvi7vydYqlNHGl
-        v4oHcUV4dK7awXJ6xE9rrvCv87tShMnoaXae5eEQl9NiXPiTv0fMhqi2PHn+tls/XpfxtyTZP9VsWDuD
-        wQ9IFB/quVJlXAAAAABJRU5ErkJggg==
+        EQAACxEBf2RfkQAAAUZJREFUaEPt2jFKg0EYhOEUgiBWaiF4Az2BV7D1HnYewktZa6edhaU30MpG5wss
+        bPE2E9jsLOSFp0jAWRYTLH43hxbsWB7kRX7kb7KdupI3ocFZ7Oo3kXaJYlcfJxqaze5VaGg2u2+hodns
+        aCSBHY0ksKOR3pmM6FzovMaORnojo/MaOxrpjYzOa+xopDcyOq+xo5HeyOi8xo5GevWlHNHev+yz2NFI
+        AjsaSWBHIwnsaCSBHY0ksKORBHY0ksCORhLY0UgCOxpJYEcjCexoJIEdjSSwo5EEdjSSwI5GEtjRSAI7
+        GklgRyMJ7GgkgR2NJLCjkQR2/Q/XQ587uZDlapd4lqN6Y9XaRa63rxbuV+oi9XR36T6lLnK7fbVwT1IX
+        eZeTemPV6tHal9RlPuReLmXJbqR9xFLs3Kk8Sv0tWfafag7tt83mH06HQIt4kfUrAAAAAElFTkSuQmCC
 </value>
   </data>
   <metadata name="ActiveStudentsID.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

@@ -37,6 +37,26 @@ namespace CRMproject {
 	private: System::Windows::Forms::DataGridViewButtonColumn^ btnAllCoins;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colStudentId;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 	public:
 
 
@@ -141,8 +161,8 @@ namespace CRMproject {
 			this->label1->AutoSize = true;
 			this->label1->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->label1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(108)), static_cast<System::Int32>(static_cast<System::Byte>(117)),
+				static_cast<System::Int32>(static_cast<System::Byte>(125)));
 			this->label1->Location = System::Drawing::Point(35, 139);
 			this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label1->Name = L"label1";
@@ -152,18 +172,20 @@ namespace CRMproject {
 			// 
 			// GroupsListBox
 			// 
-			this->GroupsListBox->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->GroupsListBox->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)), static_cast<System::Int32>(static_cast<System::Byte>(249)),
+				static_cast<System::Int32>(static_cast<System::Byte>(250)));
+			this->GroupsListBox->DropDownStyle = System::Windows::Forms::ComboBoxStyle::DropDownList;
 			this->GroupsListBox->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->GroupsListBox->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->GroupsListBox->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(204)));
+			this->GroupsListBox->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->GroupsListBox->FormattingEnabled = true;
 			this->GroupsListBox->Location = System::Drawing::Point(40, 172);
 			this->GroupsListBox->Margin = System::Windows::Forms::Padding(4);
 			this->GroupsListBox->Name = L"GroupsListBox";
-			this->GroupsListBox->Size = System::Drawing::Size(160, 24);
+			this->GroupsListBox->Size = System::Drawing::Size(196, 34);
 			this->GroupsListBox->TabIndex = 1;
-			this->GroupsListBox->Text = L"...";
 			this->GroupsListBox->SelectedIndexChanged += gcnew System::EventHandler(this, &ucTeacher_Classes::GroupsListBox_SelectedIndexChanged);
 			// 
 			// label2
@@ -171,8 +193,8 @@ namespace CRMproject {
 			this->label2->AutoSize = true;
 			this->label2->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 14.25F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(108)), static_cast<System::Int32>(static_cast<System::Byte>(117)),
+				static_cast<System::Int32>(static_cast<System::Byte>(125)));
 			this->label2->Location = System::Drawing::Point(337, 139);
 			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label2->Name = L"label2";
@@ -183,8 +205,8 @@ namespace CRMproject {
 			// checkBox1
 			// 
 			this->checkBox1->AutoSize = true;
-			this->checkBox1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->checkBox1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(108)), static_cast<System::Int32>(static_cast<System::Byte>(117)),
+				static_cast<System::Int32>(static_cast<System::Byte>(125)));
 			this->checkBox1->Location = System::Drawing::Point(515, 278);
 			this->checkBox1->Margin = System::Windows::Forms::Padding(4);
 			this->checkBox1->Name = L"checkBox1";
@@ -196,16 +218,18 @@ namespace CRMproject {
 			// 
 			// button1
 			// 
+			this->button1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(226)), static_cast<System::Int32>(static_cast<System::Byte>(230)),
+				static_cast<System::Int32>(static_cast<System::Byte>(234)));
 			this->button1->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->button1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->button1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->button1->Location = System::Drawing::Point(861, 273);
 			this->button1->Margin = System::Windows::Forms::Padding(4);
 			this->button1->Name = L"button1";
 			this->button1->Size = System::Drawing::Size(155, 28);
 			this->button1->TabIndex = 8;
 			this->button1->Text = L"Barchasiga bosish";
-			this->button1->UseVisualStyleBackColor = true;
+			this->button1->UseVisualStyleBackColor = false;
 			this->button1->Click += gcnew System::EventHandler(this, &ucTeacher_Classes::button1_Click);
 			// 
 			// TeacherGroupList
@@ -214,31 +238,31 @@ namespace CRMproject {
 			this->TeacherGroupList->AllowUserToDeleteRows = false;
 			this->TeacherGroupList->AllowUserToResizeColumns = false;
 			this->TeacherGroupList->AllowUserToResizeRows = false;
-			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
-				static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(246)), static_cast<System::Int32>(static_cast<System::Byte>(249)));
+			dataGridViewCellStyle1->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(246)), static_cast<System::Int32>(static_cast<System::Byte>(249)));
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->TeacherGroupList->AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
 			this->TeacherGroupList->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
-			this->TeacherGroupList->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)),
-				static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(56)));
+			this->TeacherGroupList->BackgroundColor = System::Drawing::Color::White;
 			this->TeacherGroupList->BorderStyle = System::Windows::Forms::BorderStyle::None;
 			this->TeacherGroupList->CellBorderStyle = System::Windows::Forms::DataGridViewCellBorderStyle::RaisedHorizontal;
 			this->TeacherGroupList->ColumnHeadersBorderStyle = System::Windows::Forms::DataGridViewHeaderBorderStyle::None;
 			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(24)),
-				static_cast<System::Int32>(static_cast<System::Byte>(37)));
+			dataGridViewCellStyle2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+				static_cast<System::Int32>(static_cast<System::Byte>(249)), static_cast<System::Int32>(static_cast<System::Byte>(250)));
 			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
-				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(37)));
-			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(73)), static_cast<System::Int32>(static_cast<System::Byte>(80)),
+				static_cast<System::Int32>(static_cast<System::Byte>(87)));
+			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(248)),
+				static_cast<System::Int32>(static_cast<System::Byte>(249)), static_cast<System::Int32>(static_cast<System::Byte>(250)));
+			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(73)),
+				static_cast<System::Int32>(static_cast<System::Byte>(80)), static_cast<System::Int32>(static_cast<System::Byte>(87)));
 			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
 			this->TeacherGroupList->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
 			this->TeacherGroupList->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
@@ -247,21 +271,20 @@ namespace CRMproject {
 					this->GrStudentName, this->checkAllBox, this->btnAllCoins, this->colStudentId
 			});
 			dataGridViewCellStyle4->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle4->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			dataGridViewCellStyle4->BackColor = System::Drawing::Color::White;
 			dataGridViewCellStyle4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 8.25F, System::Drawing::FontStyle::Regular,
 				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(204)));
-			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)),
-				static_cast<System::Int32>(static_cast<System::Byte>(214)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(45)),
-				static_cast<System::Int32>(static_cast<System::Byte>(45)), static_cast<System::Int32>(static_cast<System::Byte>(65)));
-			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			dataGridViewCellStyle4->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
+			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(244)),
+				static_cast<System::Int32>(static_cast<System::Byte>(246)), static_cast<System::Int32>(static_cast<System::Byte>(249)));
+			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)),
+				static_cast<System::Int32>(static_cast<System::Byte>(48)), static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			dataGridViewCellStyle4->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
 			this->TeacherGroupList->DefaultCellStyle = dataGridViewCellStyle4;
 			this->TeacherGroupList->EnableHeadersVisualStyles = false;
-			this->TeacherGroupList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(43)),
-				static_cast<System::Int32>(static_cast<System::Byte>(61)));
+			this->TeacherGroupList->GridColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(222)),
+				static_cast<System::Int32>(static_cast<System::Byte>(226)), static_cast<System::Int32>(static_cast<System::Byte>(230)));
 			this->TeacherGroupList->Location = System::Drawing::Point(3, 308);
 			this->TeacherGroupList->Margin = System::Windows::Forms::Padding(3, 2, 3, 2);
 			this->TeacherGroupList->Name = L"TeacherGroupList";
@@ -301,20 +324,13 @@ namespace CRMproject {
 			// btnAllCoins
 			// 
 			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleCenter;
-			dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(38)), static_cast<System::Int32>(static_cast<System::Byte>(38)),
-				static_cast<System::Int32>(static_cast<System::Byte>(56)));
-			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(204)),
-				static_cast<System::Int32>(static_cast<System::Byte>(215)), static_cast<System::Int32>(static_cast<System::Byte>(244)));
-			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(24)),
-				static_cast<System::Int32>(static_cast<System::Byte>(24)), static_cast<System::Int32>(static_cast<System::Byte>(45)));
-			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(0)),
-				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(210)));
+			dataGridViewCellStyle3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(135)),
+				static_cast<System::Int32>(static_cast<System::Byte>(84)));
 			this->btnAllCoins->DefaultCellStyle = dataGridViewCellStyle3;
 			this->btnAllCoins->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->btnAllCoins->HeaderText = L"Tanga";
 			this->btnAllCoins->MinimumWidth = 6;
 			this->btnAllCoins->Name = L"btnAllCoins";
-			this->btnAllCoins->ReadOnly = true;
 			this->btnAllCoins->Text = L"+10";
 			this->btnAllCoins->UseColumnTextForButtonValue = true;
 			// 
@@ -332,8 +348,8 @@ namespace CRMproject {
 			this->dateLabel->AutoSize = true;
 			this->dateLabel->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->dateLabel->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->dateLabel->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->dateLabel->Location = System::Drawing::Point(360, 172);
 			this->dateLabel->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->dateLabel->Name = L"dateLabel";
@@ -346,8 +362,8 @@ namespace CRMproject {
 			this->label3->AutoSize = true;
 			this->label3->Font = (gcnew System::Drawing::Font(L"Trebuchet MS", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(204)));
-			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(43)), static_cast<System::Int32>(static_cast<System::Byte>(48)),
+				static_cast<System::Int32>(static_cast<System::Byte>(53)));
 			this->label3->Location = System::Drawing::Point(32, 32);
 			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label3->Name = L"label3";
@@ -357,24 +373,24 @@ namespace CRMproject {
 			// 
 			// button2
 			// 
+			this->button2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(25)), static_cast<System::Int32>(static_cast<System::Byte>(135)),
+				static_cast<System::Int32>(static_cast<System::Byte>(84)));
 			this->button2->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->button2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(205)), static_cast<System::Int32>(static_cast<System::Byte>(214)),
-				static_cast<System::Int32>(static_cast<System::Byte>(244)));
+			this->button2->ForeColor = System::Drawing::Color::White;
 			this->button2->Location = System::Drawing::Point(673, 273);
 			this->button2->Margin = System::Windows::Forms::Padding(4);
 			this->button2->Name = L"button2";
 			this->button2->Size = System::Drawing::Size(114, 28);
 			this->button2->TabIndex = 8;
 			this->button2->Text = L"Yuborish";
-			this->button2->UseVisualStyleBackColor = true;
+			this->button2->UseVisualStyleBackColor = false;
 			this->button2->Click += gcnew System::EventHandler(this, &ucTeacher_Classes::button2_Click);
 			// 
 			// ucTeacher_Classes
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(30)), static_cast<System::Int32>(static_cast<System::Byte>(30)),
-				static_cast<System::Int32>(static_cast<System::Byte>(46)));
+			this->BackColor = System::Drawing::Color::Transparent;
 			this->Controls->Add(this->label3);
 			this->Controls->Add(this->dateLabel);
 			this->Controls->Add(this->TeacherGroupList);
@@ -433,35 +449,29 @@ private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e
 	try {
 		conn->Open();
 		int muvaffaqiyatliSoni = 0;
+		int groupId = Convert::ToInt32(GroupsListBox->SelectedValue);
+
 		for (int i = 0; i < TeacherGroupList->Rows->Count; i++) {
 			if (TeacherGroupList->Rows[i]->IsNewRow) continue;
 			int studentId = Convert::ToInt32(TeacherGroupList->Rows[i]->Cells["colStudentId"]->Value);
-			String^ getGroupIdQuery = "SELECT TOP 1 GroupId FROM GroupStudents WHERE StudentId = @StudentId";
-			SqlCommand^ cmdGroupId = gcnew SqlCommand(getGroupIdQuery, conn);
-			cmdGroupId->Parameters->AddWithValue("@StudentId", studentId);
-
-			Object^ groupIdObj = cmdGroupId->ExecuteScalar();
-			int groupId = 0;
-			if (groupIdObj != nullptr) {
-				groupId = Convert::ToInt32(groupIdObj);
-			}
-			else {
-				continue;
-			}
-			String^ queryCoin = "UPDATE Students SET Coins = ISNULL(Coins, 0) + 10";
-			SqlCommand^ cmd = gcnew SqlCommand(queryCoin, conn);
-			cmd->ExecuteNonQuery();
-			groupId = Convert::ToInt32(GroupsListBox->SelectedValue);
-
+			String^ queryCoin = "UPDATE Students SET Coins = ISNULL(Coins, 0) + 10 WHERE Id = @StudentId";
+			SqlCommand^ cmdCoin = gcnew SqlCommand(queryCoin, conn);
+			cmdCoin->Parameters->AddWithValue("@StudentId", studentId);
+			cmdCoin->ExecuteNonQuery();
 			String^ queryHistory = "INSERT INTO CoinHistory (StudentId, GroupId, Amount, Date) VALUES (@StudentId, @GroupId, 10, @Date)";
 			SqlCommand^ cmdHistory = gcnew SqlCommand(queryHistory, conn);
 			cmdHistory->Parameters->AddWithValue("@StudentId", studentId);
 			cmdHistory->Parameters->AddWithValue("@GroupId", groupId);
 			cmdHistory->Parameters->AddWithValue("@Date", DateTime::Now);
 			cmdHistory->ExecuteNonQuery();
+
 			muvaffaqiyatliSoni++;
+			 TeacherGroupList->Rows[i]->Cells["btnAllCoins"]->Value = "Qo'shildi";
+			 TeacherGroupList->Rows[i]->Cells["btnAllCoins"]->ReadOnly = true;
+			 TeacherGroupList->Rows[i]->Cells["btnAllCoins"]->Style->BackColor = System::Drawing::Color::FromArgb(226, 232, 240);
+			 TeacherGroupList->Rows[i]->Cells["btnAllCoins"]->Style->ForeColor = System::Drawing::Color::Gray;
 		}
-		MessageBox::Show("Jami: " + muvaffaqiyatliSoni.ToString() + " ta o\'quvchiga 10 tanga qo\'shildi.", "Muvaffaqiyat", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		MessageBox::Show("Jami: " + muvaffaqiyatliSoni.ToString() + " ta o'quvchiga 10 tanga qo'shildi.", "Muvaffaqiyat", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	}
 	catch (Exception^ ex) {
 		MessageBox::Show("Tanga qo'shishda xatolik: " + ex->Message);
@@ -469,6 +479,7 @@ private: System::Void button1_Click(System::Object^ sender, System::EventArgs^ e
 	finally {
 		conn->Close();
 	}
+	//ucTeacher_Classes_Load(sender, e);w
 }
 private: System::Void GroupsListBox_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
 	if (GroupsListBox->SelectedValue == nullptr) return;
@@ -516,46 +527,55 @@ private: System::Void GroupsListBox_SelectedIndexChanged(System::Object^ sender,
 }
 private: System::Void TeacherGroupList_CellContentClick(System::Object^ sender, System::Windows::Forms::DataGridViewCellEventArgs^ e) {
 	if (e->ColumnIndex == 3 && e->RowIndex >= 0) {
-		int studentId = Convert::ToInt32(TeacherGroupList->Rows[e->RowIndex]->Cells["colStudentId"]->Value);
-		String^ oquvchiIsmi = TeacherGroupList->Rows[e->RowIndex]->Cells[1]->Value->ToString(); // F.I.Sh ustuni (1-indeks)
-		String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
-		SqlConnection^ conn = gcnew SqlConnection(connString);
-		try {
-			conn->Open();
-			String^ getGroupIdQuery = "SELECT TOP 1 GroupId FROM GroupStudents WHERE StudentId = @StudentId";
-			SqlCommand^ cmdGroupId = gcnew SqlCommand(getGroupIdQuery, conn);
-			cmdGroupId->Parameters->AddWithValue("@StudentId", studentId);
-			Object^ groupIdObj = cmdGroupId->ExecuteScalar();
-			int groupId = 0;
-			if (groupIdObj != nullptr) {
-				groupId = Convert::ToInt32(groupIdObj);
-			}
-			else {
-				MessageBox::Show("O'quvchining guruhi topilmadi!", "Xato", MessageBoxButtons::OK, MessageBoxIcon::Error);
-				return;
-			}
-			String^ queryCoin = "UPDATE Students SET Coins = ISNULL(Coins, 0) + 10 WHERE Id = @StudentId";
-			SqlCommand^ cmd = gcnew SqlCommand(queryCoin, conn);
-			cmd->Parameters->AddWithValue("@StudentId", studentId);
-			cmd->ExecuteNonQuery();
-			MessageBox::Show(oquvchiIsmi + " ga 10 tanga qo'shildi!", "Muvaffaqiyat", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		if (!TeacherGroupList->Rows[e->RowIndex]->Cells[e->ColumnIndex]->ReadOnly) {
+			int studentId = Convert::ToInt32(TeacherGroupList->Rows[e->RowIndex]->Cells["colStudentId"]->Value);
+			String^ oquvchiIsmi = TeacherGroupList->Rows[e->RowIndex]->Cells[1]->Value->ToString(); // F.I.Sh ustuni (1-indeks)
+			String^ connString = "Data Source=(localdb)\\MSSQLLocalDB;Initial Catalog=MainDB;Integrated Security=True;";
+			SqlConnection^ conn = gcnew SqlConnection(connString);
+			try {
+				conn->Open();
+				String^ getGroupIdQuery = "SELECT TOP 1 GroupId FROM GroupStudents WHERE StudentId = @StudentId";
+				SqlCommand^ cmdGroupId = gcnew SqlCommand(getGroupIdQuery, conn);
+				cmdGroupId->Parameters->AddWithValue("@StudentId", studentId);
+				Object^ groupIdObj = cmdGroupId->ExecuteScalar();
+				int groupId = 0;
+				if (groupIdObj != nullptr) {
+					groupId = Convert::ToInt32(groupIdObj);
+				}
+				else {
+					MessageBox::Show("O'quvchining guruhi topilmadi!", "Xato", MessageBoxButtons::OK, MessageBoxIcon::Error);
+					return;
+				}
+				String^ queryCoin = "UPDATE Students SET Coins = ISNULL(Coins, 0) + 10 WHERE Id = @StudentId";
+				SqlCommand^ cmd = gcnew SqlCommand(queryCoin, conn);
+				cmd->Parameters->AddWithValue("@StudentId", studentId);
+				cmd->ExecuteNonQuery();
+				MessageBox::Show(oquvchiIsmi + " ga 10 tanga qo'shildi!", "Muvaffaqiyat", MessageBoxButtons::OK, MessageBoxIcon::Information);
 
-			// Adding to the CoinsHistory
-			String^ query = "INSERT INTO CoinHistory (StudentId, GroupId, Amount, Date) VALUES (@StudentId, @GroupId, @Coins, @Date)";
-			SqlCommand^ cmdHistory = gcnew SqlCommand(query, conn);
-			cmdHistory->Parameters->AddWithValue("@StudentId", studentId);
-			cmdHistory->Parameters->AddWithValue("@GroupId", groupId);
-			cmdHistory->Parameters->AddWithValue("@Coins", 10);
-			cmdHistory->Parameters->AddWithValue("@Date", System::DateTime::Now);
-			cmdHistory->ExecuteNonQuery();
-		}
-		catch (Exception^ ex) {
-			MessageBox::Show("Tanga qo'shishda xatolik: " + ex->Message);
-		}
-		finally {
-			conn->Close();
+				// Adding to the CoinsHistory
+				String^ query = "INSERT INTO CoinHistory (StudentId, GroupId, Amount, Date) VALUES (@StudentId, @GroupId, @Coins, @Date)";
+				SqlCommand^ cmdHistory = gcnew SqlCommand(query, conn);
+				cmdHistory->Parameters->AddWithValue("@StudentId", studentId);
+				cmdHistory->Parameters->AddWithValue("@GroupId", groupId);
+				cmdHistory->Parameters->AddWithValue("@Coins", 10);
+				cmdHistory->Parameters->AddWithValue("@Date", System::DateTime::Now);
+				cmdHistory->ExecuteNonQuery();
+
+				TeacherGroupList->Rows[e->RowIndex]->Cells[e->ColumnIndex]->ReadOnly = true;
+				TeacherGroupList->Rows[e->RowIndex]->Cells[e->ColumnIndex]->Value = "Qo'shildi";
+				TeacherGroupList->Rows[e->RowIndex]->Cells[e->ColumnIndex]->Style->BackColor = System::Drawing::Color::FromArgb(226, 232, 240); // Och kulrang fon
+				TeacherGroupList->Rows[e->RowIndex]->Cells[e->ColumnIndex]->Style->ForeColor = System::Drawing::Color::Gray; // Kulrang yozuv
+
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Tanga qo'shishda xatolik: " + ex->Message);
+			}
+			finally {
+				conn->Close();
+			}
 		}
 	}
+	//ucTeacher_Classes_Load(sender, e);
 }
 private: System::Void TeacherGroupList_CellFormatting(System::Object^ sender, System::Windows::Forms::DataGridViewCellFormattingEventArgs^ e) {
 	if (e->ColumnIndex == 0 && e->RowIndex >= 0) {
